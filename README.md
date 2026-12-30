@@ -1,5 +1,14 @@
 # TFT Intelligence Lab ｜ 云顶之弈数值研究与 AI 助手
 
+## 下载 TFT Assist v0.5.0 · S19 离线练习
+
+**[下载浏览器插件 ZIP](https://github.com/fbz321/tft-assist/raw/refs/heads/main/downloads/TFT-Assist-MV3.zip)**　｜　**[下载单文件离线版 HTML](https://github.com/fbz321/tft-assist/raw/refs/heads/main/downloads/TFT-Assist.html)**
+
+- **Chrome / Edge 插件**　解压 ZIP 并保留文件夹。打开 `chrome://extensions` 或 `edge://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择含 `manifest.json` 的文件夹。点击插件图标开始练习。
+- **免安装体验**　将 HTML 保存到本地，用浏览器打开。两种版本都已包含运行所需的英雄、海克斯图标和数据快照，无需配置 Python 或数据库。
+
+本版本为离线练习原型，阵容与强化建议仍在调整。素材版权归 Riot Games 所有，本项目为非官方作品。
+
 给定同一局面，把金币用于刷新还是升级？本项目从经济与战力两方面比较阵容路线，用离线模拟和赛后复盘检验判断。
 
 **离线经济模型 · 端游 S19**　[项目立项书](docs/charter.md) · [公开数据登记表](data/S19/sources.md)
