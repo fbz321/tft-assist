@@ -1,5 +1,6 @@
 """Generate an unpacked MV3 extension and a standalone offline preview."""
 import json
+import meta
 import re
 from base64 import b64encode
 from assist_icons import local, sources, valid
@@ -64,6 +65,11 @@ def build():
         data = export(db)
     finally:
         db.close()
+    data["meta"] = meta.load()
+    for team in data["meta"]["teams"]:
+        units = team["units"]
+        if len(set(units)) != len(units) or set(units).difference(data["heroes"]):
+            raise ValueError("Check S19 lineup: " + team["name"])
     benchmark(data["heroes"])
     paths = {x["icon"] for x in [*data["heroes"].values(), *data["augments"]]}
     embedded = {}

@@ -61,3 +61,19 @@ test("art gallery, search and enlarged image",()=>{
   click("close");click("new");
   assert.equal(get("#roster").querySelectorAll(".portrait").length,94);
 });
+test("public stats stay with presets, copied teams remain manual and old locks expire",()=>{
+  const {get,click,read}=boot();
+  click("library");
+  assert.equal(get(".qualified").children.length,6);
+  assert.match(get(".qualified .stats").textContent,/129.40.*53.7%.*20.3%.*1,219/);
+  click("edit","t4");click("save");
+  const saved=JSON.parse(read());
+  assert.ok(!saved.custom[0].meta);
+  assert.match(get(".ranklist .active").textContent,/无公开统计/);
+  get('[data-act="focus"][data-val=""]').click();
+  assert.doesNotMatch(get(".ranklist").textContent,/自建/);
+  saved.s.focus="t0";
+  const restored=boot(JSON.stringify(saved));
+  assert.equal(JSON.parse(restored.read()).s.focus,"");
+  assert.equal(JSON.parse(restored.read()).custom.length,1);
+});

@@ -2,16 +2,7 @@
 const lab = (() => {
   const {heroes,recipes} = catalog;
   const parts = ["暴风大剑","反曲之弓","无用大棒","女神之泪","拳套","锁子甲","负极斗篷","巨人腰带","金铲铲","金锅锅"];
-  const templates = [
-    ["法师 · 玛尔扎哈","玛尔扎哈 阿木木 拉露恩 艾克 布隆 蕾欧娜",7],
-    ["迅击 · 艾希","艾希 安妮 璐璐 扎克 塔里克 约里克",6],
-    ["格斗 · 佛耶戈","佛耶戈 盖伦 阿木木 贝蕾亚 亚索 永恩",7],
-    ["后排 · 霞","霞 孙悟空 李青 迦娜 厄运小姐 蒙多医生",8],
-    ["编舞 · 阿狸","阿狸 盖伦 奈德丽 蒙多医生 芮尔 蕾欧娜",9],
-    ["双核 · 德莱文","德莱文 布隆 卡莎 斯维因 崔斯特 薇恩",7],
-    ["护卫 · 萨勒芬妮","萨勒芬妮 内瑟斯 贾克斯 蔚 蕾欧娜 奎桑提",6],
-    ["K/DA · 奇亚娜","奇亚娜 古拉加斯 伊芙琳 阿萝拉 格雷福斯 艾克",6]
-  ].map(([name,list,level],i)=>({id:"t"+i,name,units:list.split(" "),level}));
+  const templates = catalog.meta.teams;
   const kits = {
     法术:"朔极之矛 珠光护手 大天使之杖 蓝霸符 灭世者的死亡之帽 海克斯科技枪刃 虚空之杖",
     攻速:"鬼索的狂暴之刃 海妖之怒 最后的轻语 无尽之刃 巨人杀手 红霸符",
@@ -140,7 +131,7 @@ const lab = (() => {
       const core=held.reduce((n,u)=>n+(u===t.units[0]?10:u===t.units[1]?6:2),0);
       const synergy=Object.values(s.picks).reduce((sum,p)=>sum+fit(t,p,s),0);
       return {...t,plan,held,gear:Math.round(score),core,synergy,total:Math.round(score)+core+synergy};
-    }).sort((a,b)=>b.total-a.total);
+    }).sort((a,b)=>b.total-a.total||(b.meta?.score||0)-(a.meta?.score||0));
   }
   return {parts,templates,augments,stages,starts,start,advance,choose,consume,craft,rank,fit,type,gear};
 })();

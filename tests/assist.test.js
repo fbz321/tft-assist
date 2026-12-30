@@ -55,3 +55,17 @@ test("all S19 icons map to packaged PNGs and retain distinct IDs",()=>{
   }
   for(const n of Object.keys(lab.augments))assert.ok(catalog.augments.some(a=>a.name===n));
 });
+test("only qualified teams ship, ordered by normalized strength at equal fit",()=>{
+  const {meta}=catalog;
+  assert.equal(meta.total,30);
+  assert.equal(meta.teams.length,6);
+  let previous=Infinity;
+  for(const {meta:m} of lab.templates){
+    assert.ok(m.sample>=1000 && m.top>=50 && m.win>=12.5 && m.score>=105);
+    assert.ok(Math.abs(m.score-(1.2*m.top+3.2*m.win))<1e-8);
+    assert.ok(m.score<=previous);
+    previous=m.score;
+  }
+  const empty={...lab.start(),bag:[],held:[]};
+  assert.deepEqual(lab.rank(empty,lab.templates.slice().reverse()).map(t=>t.id),lab.templates.map(t=>t.id));
+});

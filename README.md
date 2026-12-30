@@ -39,4 +39,4 @@ python3 -m unittest discover -s tests -v
 
 ## 离线训练插件
 
-[体验与构建说明](docs/assist.md) · `python3 build_assist.py` 从本地 S19 库生成单文件预览和 Manifest V3 扩展。提供队伍编辑、强化选择、模拟掉装与装备组合比较。
+[体验与构建说明](docs/assist.md) · `python3 build_assist.py` 从本地 S19 库和 TFT Desk 排位快照生成单文件预览和 Manifest V3 扩展。按前四率、登顶率与样本量筛选强势阵容，提供队伍编辑、强化选择、模拟掉装与装备组合比较。

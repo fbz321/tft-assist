@@ -56,6 +56,12 @@ function enlarge(id){
 const pill=(n)=>`<span class="chip">${heroes[n]?portrait(n):byName.has(n)?sigil(byName.get(n)):""}${escapeText(n)}</span>`;
 const cost=n=>`<i class="cost c${heroes[n].cost}">${heroes[n].cost}</i>`;
 const teams=()=>[...custom,...templates];
+const number=n=>n.toLocaleString("zh-CN");
+function stats(t){
+  const m=t.meta;
+  if(!m)return '<small>自建队伍 · 无公开统计</small>';
+  return `<div class="stats"><b>强度 ${m.score.toFixed(2)}</b><span>前四率 ${m.top.toFixed(1)}%</span><span>登顶率 ${m.win.toFixed(1)}%</span><span>样本 ${number(m.sample)}</span></div>`;
+}
 function save(){
   try{localStorage.setItem(key,JSON.stringify({s,custom,historyStack}))}
   catch{message="本次浏览器不允许保存，关闭后进度会丢失。"}
@@ -72,18 +78,19 @@ function augCards(t,event){
   return `<div class="augs">${event[2].map((name,i)=>{
     const [tag,desc,why]=augments[name];
     const fit=lab.fit(t,name,s);
-    const options=chosen?[]:lab.rank(lab.choose(s,name),teams());
+    const options=chosen?[]:lab.rank(lab.choose(s,name),s.focus?[t]:templates);
     const after=s.focus?options.find(x=>x.id===s.focus):options[0];
     return btn(`<div class="spread"><em>0${i+1} / ${tag}</em><span>${chosen===name?"✓ 已选":fit>=5?"契合当前路线":"备选"}</span></div>
       <div class="crest">${sigil(byName.get(name))}</div><h3>${name}</h3><p>${desc}</p><small>${why}</small>
-      ${after?`<div class="hint">${s.focus?"锁定队伍":"选后首位"} · ${escapeText(after.name)} ${after.total} 分</div>`:""}`,"pick",name,"aug "+(chosen===name?"chosen":""),!!chosen);
+      ${after?`<div class="hint">${s.focus?"锁定队伍":"选后首位"} · ${escapeText(after.name)} · 适配 ${after.total}</div>`:""}`,"pick",name,"aug "+(chosen===name?"chosen":""),!!chosen);
   }).join("")}</div>`;
 }
 function render(){
-  const event=stages[s.index],done=!event, rows=lab.rank(s,teams());
-  const team=rows.find(t=>t.id===s.focus)||rows[0];
+  if(s.focus&&!teams().some(t=>t.id===s.focus)){s.focus="";save()}
+  const event=stages[s.index],done=!event, rows=lab.rank(s,templates);
+  const team=rows.find(t=>t.id===s.focus)||lab.rank(s,custom.filter(t=>t.id===s.focus))[0]||rows[0];
   const last=historyStack.at(-1);
-  const prior=last&&last.scenario===s.scenario?lab.rank(last,teams())[0]:null;
+  const prior=last&&last.scenario===s.scenario?lab.rank(last,templates)[0]:null;
   const shift=prior&&prior.id!==rows[0].id?
     `<div class="guide">首位变化 · ${escapeText(prior.name)} → ${escapeText(rows[0].name)}<small>新首位的持牌 ${rows[0].core} 分、装备 ${rows[0].gear} 分、强化 ${rows[0].synergy} 分</small></div>`:"";
   const shown=[...rows.slice(0,3)];
@@ -101,17 +108,17 @@ function render(){
     pick?augCards(team,event):`<div class="drop"><strong>本轮掉落</strong>${s.loot.map(pill).join("")}<span>已放入散件栏</span>${s.newUnits?.length?"<small>模拟新增持牌 · "+s.newUnits.join("、")+"</small>":""}</div>`;
   root.innerHTML=`
     <nav><div class="brand"><b>◈</b> TFT Assist <em>S19</em></div>
-    <div class="tools"><span>离线训练</span>${btn("图鉴","atlas","augments")}${btn("队伍库 · "+teams().length,"library")}${btn("＋ 新建队伍","new","","mint")}</div></nav>
+    <div class="tools"><span>离线训练</span>${btn("图鉴","atlas","augments")}${btn("队伍库","library")}${btn("＋ 新建队伍","new","","mint")}</div></nav>
     <div class="spread intro"><div><small>模拟对局 / ${lab.starts[s.scenario][0]}</small><h1>${stage}　${done?"路线回顾":pick?"选择强化符文":"野怪掉装"}</h1></div>
     <div class="tools">${btn("换开局","restart")}${btn("↶ 撤销","undo","","",!historyStack.length)}
     ${btn(done?"再练一次":locked?"请先选择强化":s.index===stages.length-1?"查看回顾 →":"前往 "+stages[s.index+1][0]+" →","next","","mint",locked)}</div></div>
     <div class="rail">${stages.map(([rid,,options],i)=>`<div class="${i===s.index?"current":i<s.index?"past":""}">${rid}<small>${s.picks[i]||(options?"强化":"掉落")}</small></div>`).join("")}</div>
-    <div class="notice">${message||"模拟题使用预设掉落与强化组合，不连接游戏。分数用于解释路线差异，不代表胜率。"}</div>
+    <div class="notice">${message||"模拟题使用预设掉落与强化组合，不连接游戏。自动推荐只比较入选阵容，按本局适配分排序，同分时优先选版本强度高的阵容。"}</div>
     ${main}${shift}
     <div class="grid"><div>
-    ${section("阵容比较",btn("查看全部","library","","link"),`
-      <div class="ranklist">${shown.map(t=>btn(`<div class="spread"><strong>${escapeText(t.name)}</strong><b>${t.total} 分</b></div>
-      ${lineup(t)}<div class="bar"><div style="width:${Math.min(t.total,100)}%"></div></div>
+    ${section("本局适配",btn(catalog.meta.patch+" 强势榜 · "+templates.length+" 套","library","","link"),`
+      <div class="ranklist">${shown.map(t=>btn(`<div class="spread"><strong>${escapeText(t.name)}</strong><b>适配 ${t.total}</b></div>
+      ${stats(t)}${lineup(t)}<div class="bar"><div style="width:${Math.min(t.total,100)}%"></div></div>
       <small>持牌 ${t.core}　装备 ${t.gear}　强化 ${t.synergy}　·　${t.level} 级</small>`,"focus",t.id,"row "+(t.id===team.id?"active":""))).join("")}</div>
       <div class="spread foot">${s.focus?btn("取消锁定，跟随首位","focus","","link"):"<small>随资源自动切换首位</small>"}${btn("调整队伍","edit",team.id,"link")}</div>`)}
     ${section("本局资源","已选强化 "+selected.length+"/3",`
@@ -119,7 +126,7 @@ function render(){
       <p>强化符文</p><div class="wrap">${selected.map(pill).join("")||"<small>暂未选择</small>"}</div>`)}
     </div><div>
     ${section(escapeText(team.name),s.focus?"已锁定路线":"当前首位",`
-      <div class="board">${team.units.map((n,i)=>`<div class="unit ${team.held.includes(n)?"have":""}"><div class="frame">${portrait(n)}${cost(n)}</div><b>${n}</b><small>${i===0?"主 C":i===1?"前排":heroes[n].locked?"需解锁":"可选"} ${team.held.includes(n)?"✓":""}</small></div>`).join("")}</div>
+      <div class="board count${team.units.length}">${team.units.map((n,i)=>`<div class="unit ${team.held.includes(n)?"have":""}"><div class="frame">${portrait(n)}${cost(n)}</div><b>${n}</b><small>${i===0?"主 C":i===1?"前排":heroes[n].locked?"需解锁":"可选"} ${team.held.includes(n)?"✓":""}</small></div>`).join("")}</div>
       <p class="guide">${early?"前期思路":"运营思路"} · ${tip} ${heroes[lead].locked?"该主 C 需要先解锁。":""}
       ${early?"优先给"+tank+"留防装，输出散件可先等下一轮。":"先确认前排能否站住，再决定是否追星。"}</p>`)}
     ${section("装备合成",lab.type(lead)+"主 C · "+tank+"前排",`
@@ -141,9 +148,23 @@ function popup(content){
   if(!editor.open)editor.showModal();
 }
 function library(){
-  popup(`<header><h2>队伍库</h2>${btn("关闭","close")}</header>
-    <p>选择后将锁定这条路线。修改预设会另存为自己的队伍。</p>
-    ${lab.rank(s,teams()).map(t=>`<div class="recipe"><div><strong>${escapeText(t.name)} · ${t.total} 分</strong>${lineup(t)}<small>${t.units.join(" / ")}</small></div><div class="tools">${btn("编辑","edit",t.id)}${btn("选择","focus",t.id)}</div></div>`).join("")}`);
+  const {patch,date,regions,total,source,limits,boards}=catalog.meta;
+  function entry(t,i){
+    return `<div class="recipe listing"><div><strong>${t.meta?i+1+". ":""}${escapeText(t.name)}</strong>
+      ${stats(t)}${lineup(t)}<small>${t.units.join(" / ")}</small></div>
+      <div class="tools">${t.meta?`<a href="${escapeText(t.meta.url)}" target="_blank" rel="noopener noreferrer">来源 ↗</a>`:""}
+      ${btn(t.meta?"复制":"编辑","edit",t.id)}${btn("选择","focus",t.id)}</div></div>`;
+  }
+  popup(`<header><h2>${patch} 强势榜 · ${templates.length} / ${total} 套入选</h2>${btn("关闭","close")}</header>
+    <p><a href="${source}" target="_blank" rel="noopener noreferrer">TFT Desk ↗</a> · ${escapeText(date)} 快照 · 白金及以上 · ${escapeText(regions.join(" / "))}</p>
+    <small>全站本期共 ${number(boards)} 条棋盘记录。各阵容样本量见下方，数据不含国服。</small>
+    <details><summary>评分规则 · 样本 ≥ ${number(limits.games)}，强度 ≥ ${limits.index}</summary>
+      <p>八人局平均强度为 100。强度 = 100 × (60% × 前四率 / 50% + 40% × 登顶率 / 12.5%)。</p>
+      <small>还需前四率 ≥ ${limits.top}%，登顶率 ≥ ${limits.win}%。登顶也计入前四。成型阵容统计受成型难度影响，无法直接预测开局胜率。</small>
+    </details>
+    <p>按版本强度排序。选择后锁定路线，复制可另存为自建队伍。</p>
+    <div class="qualified">${templates.map(entry).join("")}</div>
+    ${custom.length?`<h3>自建队伍 · 仅手动选择</h3>${custom.map(entry).join("")}`:""}`);
 }
 function editTeam(){
   popup(`<header><h2>编辑队伍</h2>${btn("关闭","close")}</header>
@@ -181,7 +202,7 @@ document.addEventListener("click",ev=>{
   if(a==="focus"){editor.close();change({...s,focus:v});return}
   if(a==="new"||a==="edit"){
     draft=a==="new"?{name:"",level:8,units:[]}:structuredClone(teams().find(t=>t.id===v));
-    if(draft.id?.startsWith("t")){delete draft.id; draft.name+=" · 自建"}
+    if(draft.id?.startsWith("t")){delete draft.id; delete draft.meta; draft.name+=" · 自建"}
     return editTeam();
   }
   if(a==="save"){
