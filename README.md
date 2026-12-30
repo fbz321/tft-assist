@@ -20,3 +20,7 @@ python3 -m unittest discover -s tests -v
 ## 研究边界
 
 只处理模拟局面与已结束的对局，不连接运行中的客户端。已完成 [S19 中文 SQLite 数据库](data/S19/sources.md) 的首版导入和关联验证。概率示例仍使用合成参数，尚未训练模型。
+
+## 经济系统
+
+运行 `python3 economy.py` 对比存钱、刷新和买经验。[源码调研与实验口径](docs/economy.md)
