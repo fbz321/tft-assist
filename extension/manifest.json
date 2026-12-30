@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "TFT Assist · 阵容推演",
+  "version": "0.1.0",
+  "description": "S19 赛前队伍编辑和离线模拟练习。无需访问游戏或网页。",
+  "action": {"default_title": "打开阵容推演"},
+  "background": {"service_worker": "open.js"}
+}
