@@ -1,6 +1,7 @@
 """Generate an unpacked MV3 extension and a standalone offline preview."""
 import json
 import meta
+import augment_guide
 import re
 from base64 import b64encode
 from assist_icons import local, sources, valid
@@ -63,6 +64,7 @@ def build():
     db = sqlite3.connect((ROOT / "data/S19/tft.sqlite").as_uri()+"?mode=ro",uri=True)
     try:
         data = export(db)
+        data["guide"] = augment_guide.guide(db)
     finally:
         db.close()
     data["meta"] = meta.load()
@@ -70,6 +72,7 @@ def build():
         units = team["units"]
         if len(set(units)) != len(units) or set(units).difference(data["heroes"]):
             raise ValueError("Check S19 lineup: " + team["name"])
+    augment_guide.report(data["guide"],data["meta"]["teams"],OUT)
     benchmark(data["heroes"])
     paths = {x["icon"] for x in [*data["heroes"].values(), *data["augments"]]}
     embedded = {}

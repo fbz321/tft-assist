@@ -73,17 +73,82 @@ function change(next){
 function section(title,hint,body){
   return `<section><header><h2>${title}</h2><small>${hint}</small></header>${body}</section>`;
 }
-function augCards(t,event){
+function augCards(){
   const chosen=s.picks[s.index];
-  return `<div class="augs">${event[2].map((name,i)=>{
-    const [tag,desc,why]=augments[name];
-    const fit=lab.fit(t,name,s);
-    const options=chosen?[]:lab.rank(lab.choose(s,name),s.focus?[t]:templates);
-    const after=s.focus?options.find(x=>x.id===s.focus):options[0];
-    return btn(`<div class="spread"><em>0${i+1} / ${tag}</em><span>${chosen===name?"✓ 已选":fit>=5?"契合当前路线":"备选"}</span></div>
-      <div class="crest">${sigil(byName.get(name))}</div><h3>${name}</h3><p>${desc}</p><small>${why}</small>
-      ${after?`<div class="hint">${s.focus?"锁定队伍":"选后首位"} · ${escapeText(after.name)} · 适配 ${after.total}</div>`:""}`,"pick",name,"aug "+(chosen===name?"chosen":""),!!chosen);
-  }).join("")}</div>`;
+  if(chosen&&!s.beforePick)return `<div class="guide">旧版练习已选 · ${pill(chosen)}　可继续前往下一轮。</div>`;
+  const state={...s,...s.beforePick,picks:{...s.picks}};
+  delete state.picks[s.index];
+  const names=lab.offers(state),g=catalog.guide;
+  const cards=names.map(name=>{
+    const a=augments[name],r=lab.advise(state,name);
+    return btn(`<div class="spread"><span class="verdict">${r.label}</span><em>${chosen===name?"✓ 已选 · ":""}${a.tag} / ${a.rarity}</em></div>
+      <div class="crest">${sigil(byName.get(name))}</div>
+      <h3>${escapeText(name)}</h3>
+      <div class="evidence">MetaBot ${a.grade} 级 · ${r.note}</div>
+      <p>${escapeText(a.desc)}</p><small>${a.why}</small>
+      <div class="paths"><div>可玩阵容 <span>按本局适配排序</span></div>
+      ${r.routes.map(t=>`<div class="route">${portrait(t.units[0])}${portrait(t.units[1])}<strong>${escapeText(t.name)}</strong>${state.focus===t.id?"<em>锁定</em>":""}</div>`).join("")||"<small>当前强势库没有适配阵容</small>"}</div>`,
+      "pick",name,"aug advice"+r.tier+(chosen===name?" chosen":""),!!chosen);
+  }).join("");
+  return `<div class="spread guidebar"><strong>海克斯三选一</strong>
+    <div class="tools">${btn("高质量池 · "+g.high,"shortlist","","link")}${chosen?"":btn("调整三选一","offers")}</div></div>
+    <div class="augs">${cards}</div>
+    <details class="method"><summary>S19 赛季评级与推荐规则 · ${g.high} 个高质量海克斯</summary>
+    <p><a href="${g.source}" target="_blank" rel="noopener noreferrer">MetaBot 赛季评级 ↗</a> · 采集于 ${g.date} · ${g.total} 个有评级，${Object.keys(augments).length} 个可匹配。<a href="${g.roundSource}" target="_blank" rel="noopener noreferrer">TFT Desk 轮次 ↗</a></p>
+    <small>S / A 优先拿，有额外前提、偏离锁定预设或适配损失至少 10 分时降为看条件。B 看条件。C / D 或没有匹配阵容时不推荐。三张独立判断。</small>
+    <small>平台评级来自赛季对局名次。可玩阵容按效果和本局资源推算，最多展示两套。自建队伍不参与匹配。仅模拟部分固定散件，随机奖励、金币和经验不会自动结算。</small></details>`;
+}
+function shortlist(){
+  const groups=["2-1","3-2","4-2"];
+  popup(`<header><h2>高质量海克斯 · ${catalog.guide.high} 个</h2>${btn("关闭","close")}</header>
+    <p>MetaBot S19 赛季 S / A 级 · 按可选轮次展示，同一海克斯可跨轮出现。</p>
+    <div class="wrap">${groups.map(round=>btn(round,"poolStage",round)).join("")}</div>
+    <div id="qualityPool"></div>`);
+  showPool(stages[s.index][0]);
+}
+function showPool(round){
+  editor.querySelectorAll('[data-act="poolStage"]').forEach(b=>b.classList.toggle("mint",b.dataset.val===round));
+  const pool=Object.entries(augments).filter(([,a])=>a.quality&&a.rounds.includes(round))
+    .sort(([,a],[,b])=>b.grade.localeCompare(a.grade));
+  editor.querySelector("#qualityPool").innerHTML=pool.map(([name,a])=>{
+    const suited=templates.filter(t=>!a.routes||a.routes.includes(t.id));
+    return `<div class="recipe poolrow">${sigil(byName.get(name))}
+      <div><strong>${a.grade} · ${escapeText(name)}</strong>　<em>${a.rarity} / ${a.tag}</em>
+      <small>${a.why}</small><small>${a.routes?suited.map(t=>t.name).join("、"):"通用 · 可随持牌和装备选阵容"}</small></div></div>`;
+  }).join("");
+}
+function editOffers(){
+  let choices=lab.offers(s).slice(),slot=0;
+  const available=lab.available(s);
+  popup(`<header><h2>${stages[s.index][0]} · 调整三选一</h2>${btn("取消","close")}</header>
+    <p>先选要替换的位置，再选下方海克斯。切换稀有度会清空这三个临时选项。</p>
+    <div class="slots"></div><div class="wrap">
+    <select id="rarity" aria-label="稀有度">${["白银","黄金","棱彩"].map(v=>`<option ${v===augments[choices[0]].rarity?"selected":""}>${v}</option>`).join("")}</select>
+    <input id="augSearch" placeholder="搜索名称、效果、方向">
+    <label><input id="onlyHigh" type="checkbox"> 只看 S / A</label></div>
+    <div class="choicegrid"></div><header><small id="found"></small><button id="applyPicks" class="mint">查看建议</button></header>`);
+  const el=q=>editor.querySelector(q);
+  function redraw(){
+    el(".slots").innerHTML=choices.map((n,i)=>`<button class="${slot===i?"currentSlot":""}">${i+1} · ${escapeText(n||"待选择")}</button>`).join("");
+    el(".slots").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{slot=i;redraw()});
+    const q=el("#augSearch").value.trim().toLowerCase();
+    const matched=available.filter(n=>{
+      const a=augments[n];
+      return a.rarity===el("#rarity").value&&(!el("#onlyHigh").checked||a.quality)&&
+        (n+a.tag+a.desc).toLowerCase().includes(q);
+    }).sort((a,b)=>"SABCD".indexOf(augments[a].grade)-"SABCD".indexOf(augments[b].grade));
+    el(".choicegrid").innerHTML=matched.map(n=>`<button title="${escapeText(augments[n].desc)}" ${choices.includes(n)?"disabled":""}>${sigil(byName.get(n))}<span>${escapeText(n)}<small>${augments[n].grade} 级 · ${augments[n].tag}</small></span></button>`).join("");
+    el(".choicegrid").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{
+      choices[slot]=matched[i];slot=choices.includes("")?choices.indexOf(""):(slot+1)%3;
+      el("#augSearch").value="";redraw();
+    });
+    el("#found").textContent=matched.length+" 个匹配 · 仅列有评级且本轮可选的强化";
+    el("#applyPicks").disabled=choices.includes("");
+  }
+  el("#rarity").onchange=()=>{choices=["","",""];slot=0;el("#augSearch").value="";redraw()};
+  el("#augSearch").oninput=el("#onlyHigh").onchange=redraw;
+  el("#applyPicks").onclick=()=>{const next=lab.setOffers(s,choices);editor.close();change(next)};
+  redraw();
 }
 function render(){
   if(s.focus&&!teams().some(t=>t.id===s.focus)){s.focus="";save()}
@@ -105,7 +170,7 @@ function render(){
   const bench=heroes[lead].benchmark;
   const ref=Object.keys(bench).map(l=>`<span class="${+l===team.level?"mark":""}">${l} 级<b>${bench[l]}%</b></span>`).join("");
   const main=done?`<p>本次练习已完成。你选择了 ${selected.join("、")}，合成了 ${s.made.length} 件装备。可撤销回到前一节点，尝试另一条路线。</p>`:
-    pick?augCards(team,event):`<div class="drop"><strong>本轮掉落</strong>${s.loot.map(pill).join("")}<span>已放入散件栏</span>${s.newUnits?.length?"<small>模拟新增持牌 · "+s.newUnits.join("、")+"</small>":""}</div>`;
+    pick?augCards():`<div class="drop"><strong>本轮掉落</strong>${s.loot.map(pill).join("")}<span>已放入散件栏</span>${s.newUnits?.length?"<small>模拟新增持牌 · "+s.newUnits.join("、")+"</small>":""}</div>`;
   root.innerHTML=`
     <nav><div class="brand"><b>◈</b> TFT Assist <em>S19</em></div>
     <div class="tools"><span>离线训练</span>${btn("图鉴","atlas","augments")}${btn("队伍库","library")}${btn("＋ 新建队伍","new","","mint")}</div></nav>
@@ -195,6 +260,9 @@ document.addEventListener("click",ev=>{
   if(a==="close")return editor.close();
   if(a==="restart")return scenarios();
   if(a==="scenario"){editor.close();change(lab.start(+v,0));return}
+  if(a==="offers")return editOffers();
+  if(a==="shortlist")return shortlist();
+  if(a==="poolStage")return showPool(v);
   if(a==="pick")return change(lab.choose(s,v));
   if(a==="craft")return change(lab.craft(s,v));
   if(a==="undo"){s=historyStack.pop();save();render();return}

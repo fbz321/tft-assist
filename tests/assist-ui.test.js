@@ -77,3 +77,30 @@ test("public stats stay with presets, copied teams remain manual and old locks e
   assert.equal(JSON.parse(restored.read()).s.focus,"");
   assert.equal(JSON.parse(restored.read()).custom.length,1);
 });
+test("three grades, quality pool, custom options, preview, pin and undo",()=>{
+  const {get,click,read}=boot();
+  const cards=get(".augs");
+  assert.deepEqual(Array.from(cards.querySelectorAll(".verdict"),b=>b.textContent),["优先拿","看条件","不推荐"]);
+  for(const card of cards.children)assert.ok(card.querySelector(".route .portrait"));
+  click("shortlist");click("poolStage","4-2");
+  assert.ok(get("#qualityPool").children.length>0);
+  for(const row of get("#qualityPool").children)assert.match(row.textContent.trim(),/^[SA] ·/);
+  click("close");click("offers");
+  get("#onlyHigh").click();
+  for(const b of get(".choicegrid").children)assert.match(b.textContent,/[SA] 级/);
+  get("#onlyHigh").click();
+  const rarity=get("#rarity");rarity.value="棱彩";rarity.onchange();
+  assert.ok(get("#applyPicks").disabled);
+  for(const n of ["克隆","对冲基金","升级咯！"]){
+    const input=get("#augSearch");input.value=n;input.oninput();
+    assert.ok(get(".choicegrid button"),n);get(".choicegrid button").click();
+  }
+  get("#applyPicks").click();
+  assert.deepEqual(JSON.parse(read()).s.offers[3],["克隆","对冲基金","升级咯！"]);
+  click("pick","克隆");
+  assert.ok(get(".chosen .route")&&!get('[data-act="offers"]'));
+  click("undo");
+  assert.equal(get(".aug h3").textContent,"克隆");
+  click("undo");
+  assert.equal(get(".aug h3").textContent,"潘朵拉的装备 II");
+});

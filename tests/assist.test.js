@@ -69,3 +69,46 @@ test("only qualified teams ship, ordered by normalized strength at equal fit",()
   const empty={...lab.start(),bag:[],held:[]};
   assert.deepEqual(lab.rank(empty,lab.templates.slice().reverse()).map(t=>t.id),lab.templates.map(t=>t.id));
 });
+test("every rated option can be reviewed at its listed stages, with no state mutation",()=>{
+  const {pool,high}=catalog.guide;
+  assert.equal(Object.keys(pool).length,175);
+  assert.equal(Object.values(pool).filter(a=>a.quality).length,high);
+  assert.equal(high,44);
+  for(const index of [3,5,7]){
+    const base=lab.start(0,index);
+    const offered=lab.offers(base);
+    assert.equal(new Set(offered.map(n=>pool[n].rarity)).size,1);
+    assert.ok(offered.every(n=>lab.available(base).includes(n)));
+    for(const name of lab.available(base)){
+      const others=lab.available(base).filter(n=>name!==n&&pool[n].rarity===pool[name].rarity);
+      const s=lab.setOffers(base,[name,...others.slice(0,2)]);
+      const before=JSON.stringify(s);
+      const r=lab.advise(s,name);
+      assert.ok([0,1,2].includes(r.tier));
+      if(!r.tier)assert.ok(pool[name].quality);
+      if(!r.routes.length||"CD".includes(pool[name].grade))assert.equal(r.tier,2);
+      assert.ok(r.routes.length<=2&&r.routes.every(t=>t.meta&&lab.fit(t,name)>0));
+      assert.equal(before,JSON.stringify(s));
+      assert.ok(pool[name].desc&&!/[@{}<>]/.test(pool[name].desc));
+    }
+  }
+});
+test("rarity, stage, excluded routes, replay and pinned choices",()=>{
+  const s=lab.start();
+  assert.throws(()=>lab.setOffers(s,["时间跳跃","时间跳跃","DD街区"]));
+  assert.throws(()=>lab.setOffers(s,["时间跳跃","飞升","DD街区"]));
+  assert.throws(()=>lab.setOffers(s,["时间跳跃","对冲基金","DD街区"]));
+  assert.deepEqual(Array.from(lab.offers(s),n=>lab.advise(s,n).tier),[0,1,2]);
+  const a=lab.start(1,5);
+  assert.equal(lab.advise({...a,focus:"t5"},"叫嚣着狂乱的极致").tier,1);
+  assert.equal(lab.advise({...a,focus:"t7"},"叫嚣着狂乱的极致").tier,0);
+  const b=lab.setOffers(a,["大剑溢流","法杖溢流","男爵幻域"]);
+  const c=lab.choose(b,"法杖溢流");
+  assert.equal(c.bag.length,b.bag.length+4);
+  assert.throws(()=>lab.choose(c,"男爵幻域"));
+  const d=lab.advance(lab.advance(c));
+  assert.ok(!lab.offers(d).includes("法杖溢流"));
+  const e=lab.setOffers(s,["风暴聚集","存心失利","时间跳跃"]);
+  assert.equal(lab.advise(e,"风暴聚集").routes.length,0);
+  assert.equal(lab.advise(e,"存心失利").tier,1);
+});

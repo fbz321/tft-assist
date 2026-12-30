@@ -18,22 +18,12 @@ const lab = (() => {
     if(role==="ADCarry")return "攻速";
     return role.startsWith("AD")?"物理":"法术";
   }
-  const augments = {
-    "耐心学习":["升级","赢得 2 经验，输得 3 经验。","适合需要尽快提升人口的路线。"],
-    "DD街区":["追星","每轮一次免费刷新，获得 2 金。","适合在低等级持续寻找同名牌。"],
-    "存心失利":["过渡","失败后获得 2 金和一次免费刷新。","只有输掉对战才有补偿，需留意血量。"],
-    "投资策略 II":["升级","获得 6 金，利息上限增加 2。","适合有空间存钱、需要更高人口的队伍。"],
-    "连败连胜才能连鸡":["过渡","连胜或连败计数翻倍，获得 2 金。","适合观察战斗节奏，切勿把连胜视作必然。"],
-    "法杖溢流":["法系","获得 4 个无用大棒，另有攻速效果。","偏向能消化大棒的法系路线。"],
-    "升级咯！":["升级","立刻获得 8 经验，买经验额外获得 2 点。","尚需多次买经验时更有用。"],
-    "棱彩门票":["追星","每次刷新有 45% 概率获得免费刷新。","手里已有多张同名牌时可继续追星。"],
-    "对冲基金":["储蓄","获得 22 金，利息上限提高到 10。","能保留高额存款时更容易发挥。"]
-  };
+  const augments = catalog.guide.pool;
   const stages=[
     ["1-2",[2]],["1-3",[3]],["1-4",[7]],
-    ["2-1",null,["耐心学习","DD街区","存心失利"]],
-    ["2-7",[0,4]],["3-2",null,["投资策略 II","连败连胜才能连鸡","法杖溢流"]],
-    ["3-7",[5,6]],["4-2",null,["升级咯！","棱彩门票","对冲基金"]],
+    ["2-1",null,["潘朵拉的装备 II","时间跳跃","DD街区"]],
+    ["2-7",[0,4]],["3-2",null,["飞升","玻璃大炮 II","叫嚣着狂乱的极致"]],
+    ["3-7",[5,6]],["4-2",null,["男爵幻域","法杖溢流","大剑溢流"]],
     ["4-7",[2,1]],["5-7",[0,3]],["6-7",[5,7]]
   ];
   const starts = [
@@ -51,6 +41,7 @@ const lab = (() => {
   function advance(state){
     const next=structuredClone(state);
     next.index++;
+    delete next.beforePick;
     const event=stages[next.index];
     if(!event)return next;
     next.newUnits=additions[next.index]?.[next.scenario].split(" ")||[];
@@ -67,11 +58,35 @@ const lab = (() => {
     while(s.index<index)s=advance(s);
     return s;
   }
+  function offers(s){
+    if(s.offers?.[s.index])return s.offers[s.index];
+    const defaults=stages[s.index]?.[2]||[];
+    const pool=available(s);
+    const used=new Set(defaults);
+    return defaults.map(n=>{
+      if(pool.includes(n))return n;
+      const replacement=pool.find(k=>!used.has(k)&&augments[k].rarity===augments[n].rarity);
+      used.add(replacement);
+      return replacement;
+    });
+  }
+  function available(s){
+    const round=stages[s.index]?.[0];
+    const used=Object.entries(s.picks).filter(([i])=>+i!==s.index).map(([,n])=>n);
+    return Object.keys(augments).filter(n=>augments[n].rounds.includes(round)&&!used.includes(n));
+  }
+  function setOffers(s,names){
+    if(s.picks[s.index]||names.length!==3||new Set(names).size!==3||
+       !names.every(n=>available(s).includes(n))||new Set(names.map(n=>augments[n].rarity)).size!==1)
+      throw Error("请选择当前轮次三个不同的同级强化");
+    return {...s,offers:{...s.offers,[s.index]:names.slice()}};
+  }
   function choose(s,name){
-    if(!stages[s.index]?.[2]?.includes(name)||s.picks[s.index])throw Error("强化选择无效");
+    if(!offers(s).includes(name)||s.picks[s.index])throw Error("强化选择无效");
     const out=structuredClone(s);
+    out.beforePick={bag:s.bag.slice(),made:s.made.slice(),focus:s.focus};
     out.picks[s.index]=name;
-    if(name==="法杖溢流")out.bag.push(...Array(4).fill(parts[2]));
+    out.bag.push(...augments[name].grants.map(i=>parts[i]));
     return out;
   }
   function consume(bag,item){
@@ -116,14 +131,28 @@ const lab = (() => {
     search(0,s.bag,s.made,[],0,[0,0]);
     return best;
   }
-  function fit(t,pick,s){
-    const tag=augments[pick][0], high=t.level>=8;
-    if(tag==="追星")return high?1:6;
-    if(tag==="升级")return high?6:2;
-    if(tag==="法系")return ["法系","法术","法战"].includes(type(t.units[0]))?6:1;
-    if(tag==="储蓄")return high?5:3;
-    if(pick==="存心失利")return s.index===3?3:1;
-    return 3;
+  function fit(t,pick){
+    const a=augments[pick];
+    if(!a)return 0; // old practice saves
+    if(!a.routes)return 3;
+    if(t.id.startsWith("u"))return 0;
+    return a.routes.includes(t.id)?6:0;
+  }
+  function advise(s,name){
+    const a=augments[name];
+    const after=choose(s,name);
+    const routes=rank(after,templates.filter(t=>fit(t,name)>0));
+    const pinned=templates.find(t=>t.id===s.focus);
+    const mismatch=pinned&&!fit(pinned,name);
+    // Compare the opportunity cost before granting any components.
+    const baseline=rank(s,templates);
+    const viable=baseline.find(t=>fit(t,name)>0);
+    const pivot=!pinned&&viable&&baseline[0].total-viable.total>=10;
+    const low="CD".includes(a.grade);
+    const tier=!routes.length||low?2:!a.quality||a.conditional||mismatch||pivot?1:0;
+    const note=!routes.length?"强势库暂无匹配":mismatch?"偏离锁定阵容":pivot?"转阵成本高":
+      low?"赛季表现偏低":a.conditional?"有额外前提":a.quality?"赛季表现靠前":"赛季表现居中";
+    return {tier,label:["优先拿","看条件","不推荐"][tier],note,routes:routes.slice(0,2)};
   }
   function rank(s,teams){
     return teams.map(t=>{
@@ -133,5 +162,5 @@ const lab = (() => {
       return {...t,plan,held,gear:Math.round(score),core,synergy,total:Math.round(score)+core+synergy};
     }).sort((a,b)=>b.total-a.total||(b.meta?.score||0)-(a.meta?.score||0));
   }
-  return {parts,templates,augments,stages,starts,start,advance,choose,consume,craft,rank,fit,type,gear};
+  return {parts,templates,augments,stages,starts,start,advance,offers,setOffers,available,advise,choose,consume,craft,rank,fit,type,gear};
 })();
