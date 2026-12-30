@@ -64,8 +64,8 @@ test("art gallery, search and enlarged image",()=>{
 test("public stats stay with presets, copied teams remain manual and old locks expire",()=>{
   const {get,click,read}=boot();
   click("library");
-  assert.equal(get(".qualified").children.length,6);
-  assert.match(get(".qualified .stats").textContent,/129.40.*53.7%.*20.3%.*1,219/);
+  assert.equal(get(".qualified").children.length,9);
+  assert.match(get(".qualified .stats").textContent,/117.56.*52.1%.*17.2%.*4.4%/);
   click("edit","t4");click("save");
   const saved=JSON.parse(read());
   assert.ok(!saved.custom[0].meta);
@@ -80,7 +80,7 @@ test("public stats stay with presets, copied teams remain manual and old locks e
 test("three grades, quality pool, custom options, preview, pin and undo",()=>{
   const {get,click,read}=boot();
   const cards=get(".augs");
-  assert.deepEqual(Array.from(cards.querySelectorAll(".verdict"),b=>b.textContent),["优先拿","看条件","不推荐"]);
+  assert.deepEqual(Array.from(cards.querySelectorAll(".verdict"),b=>b.textContent),["优先拿","看条件","看条件"]);
   for(const card of cards.children)assert.ok(card.querySelector(".route .portrait"));
   click("shortlist");click("poolStage","4-2");
   assert.ok(get("#qualityPool").children.length>0);
@@ -103,4 +103,18 @@ test("three grades, quality pool, custom options, preview, pin and undo",()=>{
   assert.equal(get(".aug h3").textContent,"克隆");
   click("undo");
   assert.equal(get(".aug h3").textContent,"潘朵拉的装备 II");
+});
+
+test("DD is conditional before direction and prioritized on matching CN rerolls",()=>{
+  const {get,click}=boot();
+  const dd=()=>get('[data-act="pick"][data-val="DD街区"]');
+  assert.match(dd().textContent,/看条件/);
+  assert.match(dd().textContent,/非主流奇亚娜/);
+  assert.match(dd().textContent,/护卫贾克斯/);
+  click("library");click("focus","t6");
+  assert.equal(dd().querySelector(".verdict").textContent,"优先拿");
+  assert.match(dd().querySelector(".route").textContent,/护卫贾克斯.*77 分/);
+  click("pick","DD街区");
+  assert.equal(get(".board .unit b").textContent,"贾克斯");
+  assert.match(get(".method").textContent,/轮次评级/);
 });

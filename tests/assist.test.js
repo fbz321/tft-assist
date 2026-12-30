@@ -57,11 +57,11 @@ test("all S19 icons map to packaged PNGs and retain distinct IDs",()=>{
 });
 test("only qualified teams ship, ordered by normalized strength at equal fit",()=>{
   const {meta}=catalog;
-  assert.equal(meta.total,30);
-  assert.equal(meta.teams.length,6);
+  assert.equal(meta.total,27);
+  assert.equal(meta.teams.length,9);
   let previous=Infinity;
   for(const {meta:m} of lab.templates){
-    assert.ok(m.sample>=1000 && m.top>=50 && m.win>=12.5 && m.score>=105);
+    assert.ok(m.pick>=1 && m.top>=50 && m.win>=12.5 && m.score>=105);
     assert.ok(Math.abs(m.score-(1.2*m.top+3.2*m.win))<1e-8);
     assert.ok(m.score<=previous);
     previous=m.score;
@@ -73,7 +73,7 @@ test("every rated option can be reviewed at its listed stages, with no state mut
   const {pool,high}=catalog.guide;
   assert.equal(Object.keys(pool).length,175);
   assert.equal(Object.values(pool).filter(a=>a.quality).length,high);
-  assert.equal(high,44);
+  assert.equal(high,91);
   for(const index of [3,5,7]){
     const base=lab.start(0,index);
     const offered=lab.offers(base);
@@ -85,8 +85,8 @@ test("every rated option can be reviewed at its listed stages, with no state mut
       const before=JSON.stringify(s);
       const r=lab.advise(s,name);
       assert.ok([0,1,2].includes(r.tier));
-      if(!r.tier)assert.ok(pool[name].quality);
-      if(!r.routes.length||"CD".includes(pool[name].grade))assert.equal(r.tier,2);
+      if(!r.tier)assert.ok("SA".includes(r.grade)||pool[name].links);
+      if(!r.routes.length||"CD".includes(r.grade))assert.equal(r.tier,2);
       assert.ok(r.routes.length<=2&&r.routes.every(t=>t.meta&&lab.fit(t,name)>0));
       assert.equal(before,JSON.stringify(s));
       assert.ok(pool[name].desc&&!/[@{}<>]/.test(pool[name].desc));
@@ -98,17 +98,44 @@ test("rarity, stage, excluded routes, replay and pinned choices",()=>{
   assert.throws(()=>lab.setOffers(s,["时间跳跃","时间跳跃","DD街区"]));
   assert.throws(()=>lab.setOffers(s,["时间跳跃","飞升","DD街区"]));
   assert.throws(()=>lab.setOffers(s,["时间跳跃","对冲基金","DD街区"]));
-  assert.deepEqual(Array.from(lab.offers(s),n=>lab.advise(s,n).tier),[0,1,2]);
+  assert.deepEqual(Array.from(lab.offers(s),n=>lab.advise(s,n).tier),[0,1,1]);
   const a=lab.start(1,5);
   assert.equal(lab.advise({...a,focus:"t5"},"叫嚣着狂乱的极致").tier,1);
-  assert.equal(lab.advise({...a,focus:"t7"},"叫嚣着狂乱的极致").tier,0);
+  assert.equal(lab.advise({...a,focus:"t7"},"叫嚣着狂乱的极致").tier,1);
   const b=lab.setOffers(a,["大剑溢流","法杖溢流","男爵幻域"]);
   const c=lab.choose(b,"法杖溢流");
   assert.equal(c.bag.length,b.bag.length+4);
   assert.throws(()=>lab.choose(c,"男爵幻域"));
   const d=lab.advance(lab.advance(c));
   assert.ok(!lab.offers(d).includes("法杖溢流"));
-  const e=lab.setOffers(s,["风暴聚集","存心失利","时间跳跃"]);
-  assert.equal(lab.advise(e,"风暴聚集").routes.length,0);
+  const e=lab.setOffers(s,["救生员值班中","存心失利","时间跳跃"]);
+  assert.equal(lab.advise(e,"救生员值班中").routes.length,0);
   assert.equal(lab.advise(e,"存心失利").tier,1);
+});
+
+test("Trade Sector and its plus variant are distinct, mutually exclusive stage choices",()=>{
+  const s=lab.start();
+  assert.equal(lab.augments["DD街区"].stage["2-1"],"B");
+  assert.equal(lab.augments["DD街区"].grade,"D");
+  assert.ok(!lab.available(s).includes("DD街区+"));
+  assert.equal(lab.advise(lab.start(2),"DD街区").tier,0);
+  assert.equal(lab.advise({...s,focus:"t7"},"DD街区").tier,0);
+  assert.equal(lab.advise({...s,focus:"t3"},"DD街区").tier,1);
+  const next=lab.advance(lab.advance(lab.choose(s,"DD街区")));
+  assert.ok(!lab.available(next).includes("DD街区+"));
+  const normal=lab.setOffers(lab.start(0,5),["DD街区+","飞升","玻璃大炮 II"]);
+  assert.equal(lab.advise({...normal,focus:"t6"},"DD街区+").tier,0);
+  assert.equal(lab.augments["飞升"].stage["4-2"],"A");
+  assert.equal(lab.augments["飞升"].stage["3-2"],"B");
+});
+test("CN preset roles and gear come from the matched core",()=>{
+  const team=lab.templates.find(t=>t.id==="t6");
+  assert.deepEqual(Array.from(team.units.slice(0,2)),["贾克斯","内瑟斯"]);
+  assert.ok(team.units.includes("萨勒芬妮")&&!team.units.includes("蔚"));
+  assert.equal(team.level,6);
+  const s={...lab.start(),bag:["锁子甲","反曲之弓"]};
+  assert.equal(lab.gear(s,team).plan[0].item,"泰坦的坚决");
+  assert.equal(lab.gear(s,team).plan[0].hero,"贾克斯");
+  for(const a of Object.values(lab.augments))for(const id of a.routes||[])
+    assert.ok(lab.templates.some(t=>t.id===id),id);
 });

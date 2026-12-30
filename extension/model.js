@@ -29,12 +29,12 @@ const lab = (() => {
   const starts = [
     ["法系开局","阿木木 妮蔻 佐伊 璐璐", [2,3,7]],
     ["物理开局","韦鲁斯 布隆 卡莎 卢锡安",[0,4,1]],
-    ["前排开局","阿木木 奥拉夫 瑟提 佛耶戈",[5,6,0]]
+    ["护卫追三","贾克斯 内瑟斯 莉莉娅 凯南",[5,6,0]]
   ];
   // Scripted snapshots update the practice inventory between checkpoints.
   const additions = {
-    4:["拉露恩 艾克","德莱文 斯维因","贝蕾亚 亚索"],
-    6:["阿狸 盖伦","薇恩 霞","盖伦 永恩"],
+    4:["拉露恩 艾克","德莱文 斯维因","萨勒芬妮 奎桑提"],
+    6:["阿狸 盖伦","薇恩 霞","蕾欧娜 蔚"],
     8:["玛尔扎哈 蕾欧娜","孙悟空 迦娜","洛克 奎桑提"],
     9:["蒙多医生 芮尔","厄运小姐 蒙多医生","扎克 约里克"]
   };
@@ -73,7 +73,9 @@ const lab = (() => {
   function available(s){
     const round=stages[s.index]?.[0];
     const used=Object.entries(s.picks).filter(([i])=>+i!==s.index).map(([,n])=>n);
-    return Object.keys(augments).filter(n=>augments[n].rounds.includes(round)&&!used.includes(n));
+    const incompatible=["DD街区","DD街区+","贸易中心"];
+    return Object.keys(augments).filter(n=>augments[n].rounds.includes(round)&&!used.includes(n)&&
+      !(incompatible.includes(n)&&used.some(p=>incompatible.includes(p))));
   }
   function setOffers(s,names){
     if(s.picks[s.index]||names.length!==3||new Set(names).size!==3||
@@ -107,7 +109,9 @@ const lab = (() => {
   function gear(s,t){
     const options=[];
     for(let k=0;k<2;k++){
-      kits[k===0?type(t.units[0]):"坦克"].split(" ").forEach((item,i)=>{
+      const preferred=t.meta?.gear[k]||[];
+      const fallback=kits[k===0?type(t.units[0]):"坦克"].split(" ");
+      Array.from(new Set([...preferred,...fallback])).filter(item=>recipes[item]).forEach((item,i)=>{
         if(s.made.includes(item)||consume(s.bag,item)){
           options.push({item,slot:k,hero:t.units[k],value:(k?8:12)-i*.6});
         }
@@ -136,6 +140,7 @@ const lab = (() => {
     if(!a)return 0; // old practice saves
     if(!a.routes)return 3;
     if(t.id.startsWith("u"))return 0;
+    if(a.links)return a.links[t.id]>=75?10:0;
     return a.routes.includes(t.id)?6:0;
   }
   function advise(s,name){
@@ -148,11 +153,21 @@ const lab = (() => {
     const baseline=rank(s,templates);
     const viable=baseline.find(t=>fit(t,name)>0);
     const pivot=!pinned&&viable&&baseline[0].total-viable.total>=10;
-    const low="CD".includes(a.grade);
-    const tier=!routes.length||low?2:!a.quality||a.conditional||mismatch||pivot?1:0;
+    const round=stages[s.index][0],grade=a.stage[round];
+    if(a.links){
+      const supported=routes.filter(t=>a.links[t.id]>=75);
+      const match=supported.find(t=>pinned?t.id===pinned.id:s.held.includes(t.units[0]));
+      if(match)supported.sort((x,y)=>Number(y===match)-Number(x===match));
+      else supported.sort((x,y)=>a.links[y.id]-a.links[x.id]);
+      const tier=!supported.length?2:match?0:1;
+      const note=match?"追三星 · "+match.name:mismatch?"锁定路线不靠低费追三":"二费追三优先";
+      return {tier,label:["优先拿","看条件","不推荐"][tier],grade,note,routes:supported.slice(0,2)};
+    }
+    const low=grade==="C";
+    const tier=!routes.length||low?2:grade==="B"||a.conditional||mismatch||pivot?1:0;
     const note=!routes.length?"强势库暂无匹配":mismatch?"偏离锁定阵容":pivot?"转阵成本高":
-      low?"赛季表现偏低":a.conditional?"有额外前提":a.quality?"赛季表现靠前":"赛季表现居中";
-    return {tier,label:["优先拿","看条件","不推荐"][tier],note,routes:routes.slice(0,2)};
+      low?"本轮评级偏低":a.conditional?"有额外前提":grade==="B"?"按阵容选择":"本轮评级靠前";
+    return {tier,label:["优先拿","看条件","不推荐"][tier],grade,note,routes:routes.slice(0,2)};
   }
   function rank(s,teams){
     return teams.map(t=>{

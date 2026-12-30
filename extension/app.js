@@ -56,11 +56,10 @@ function enlarge(id){
 const pill=(n)=>`<span class="chip">${heroes[n]?portrait(n):byName.has(n)?sigil(byName.get(n)):""}${escapeText(n)}</span>`;
 const cost=n=>`<i class="cost c${heroes[n].cost}">${heroes[n].cost}</i>`;
 const teams=()=>[...custom,...templates];
-const number=n=>n.toLocaleString("zh-CN");
 function stats(t){
   const m=t.meta;
   if(!m)return '<small>自建队伍 · 无公开统计</small>';
-  return `<div class="stats"><b>强度 ${m.score.toFixed(2)}</b><span>前四率 ${m.top.toFixed(1)}%</span><span>登顶率 ${m.win.toFixed(1)}%</span><span>样本 ${number(m.sample)}</span></div>`;
+  return `<div class="stats"><b>强度 ${m.score.toFixed(2)}</b><span>前四率 ${m.top.toFixed(1)}%</span><span>登顶率 ${m.win.toFixed(1)}%</span><span>国服出场率 ${m.pick.toFixed(1)}%</span></div>`;
 }
 function save(){
   try{localStorage.setItem(key,JSON.stringify({s,custom,historyStack}))}
@@ -84,42 +83,43 @@ function augCards(){
     return btn(`<div class="spread"><span class="verdict">${r.label}</span><em>${chosen===name?"✓ 已选 · ":""}${a.tag} / ${a.rarity}</em></div>
       <div class="crest">${sigil(byName.get(name))}</div>
       <h3>${escapeText(name)}</h3>
-      <div class="evidence">MetaBot ${a.grade} 级 · ${r.note}</div>
+      <div class="evidence">${stages[state.index][0]} · ${r.grade} 级 · ${r.note}</div>
       <p>${escapeText(a.desc)}</p><small>${a.why}</small>
-      <div class="paths"><div>可玩阵容 <span>按本局适配排序</span></div>
-      ${r.routes.map(t=>`<div class="route">${portrait(t.units[0])}${portrait(t.units[1])}<strong>${escapeText(t.name)}</strong>${state.focus===t.id?"<em>锁定</em>":""}</div>`).join("")||"<small>当前强势库没有适配阵容</small>"}</div>`,
+      <div class="paths"><div>可玩阵容 <span>${a.links?"TFT Desk 追三适配":"按本局适配排序"}</span></div>
+      ${r.routes.map(t=>`<div class="route">${portrait(t.units[0])}${portrait(t.units[1])}<strong>${escapeText(t.name)}</strong>${a.links?`<em>${a.links[t.id]} 分</em>`:state.focus===t.id?"<em>锁定</em>":""}</div>`).join("")||"<small>当前强势库没有适配阵容</small>"}</div>`,
       "pick",name,"aug advice"+r.tier+(chosen===name?" chosen":""),!!chosen);
   }).join("");
   return `<div class="spread guidebar"><strong>海克斯三选一</strong>
     <div class="tools">${btn("高质量池 · "+g.high,"shortlist","","link")}${chosen?"":btn("调整三选一","offers")}</div></div>
     <div class="augs">${cards}</div>
-    <details class="method"><summary>S19 赛季评级与推荐规则 · ${g.high} 个高质量海克斯</summary>
-    <p><a href="${g.source}" target="_blank" rel="noopener noreferrer">MetaBot 赛季评级 ↗</a> · 采集于 ${g.date} · ${g.total} 个有评级，${Object.keys(augments).length} 个可匹配。<a href="${g.roundSource}" target="_blank" rel="noopener noreferrer">TFT Desk 轮次 ↗</a></p>
-    <small>S / A 优先拿，有额外前提、偏离锁定预设或适配损失至少 10 分时降为看条件。B 看条件。C / D 或没有匹配阵容时不推荐。三张独立判断。</small>
-    <small>平台评级来自赛季对局名次。可玩阵容按效果和本局资源推算，最多展示两套。自建队伍不参与匹配。仅模拟部分固定散件，随机奖励、金币和经验不会自动结算。</small></details>`;
+    <details class="method"><summary>19.2b 轮次评级与推荐规则 · ${g.high} 个高质量海克斯</summary>
+    <p><a href="${g.roundSource}" target="_blank" rel="noopener noreferrer">TFT Desk 轮次评级 ↗</a> · ${g.date} · <a href="${g.source}" target="_blank" rel="noopener noreferrer">MetaBot 赛季对照 ↗</a></p>
+    <small>三档建议按本轮评级与资源判断。S / A 优先，额外前提、锁定冲突或转阵损失至少 10 分时看条件。B 看条件，C 或缺少合适阵容时不推荐。</small>
+    <small>DD街区与 DD街区+ 按各自轮次判断。锁定或持有高适配二费主 C 时优先拿。分值表示阵容适配度，不代表胜率。赛季评级仅供对照。</small>
+    <small>阵容取自 Hexdata 国服榜。普通适配由插件按效果推算，自建队伍不参与。仅模拟部分固定散件，随机奖励、金币和经验不会自动结算。</small></details>`;
 }
 function shortlist(){
   const groups=["2-1","3-2","4-2"];
   popup(`<header><h2>高质量海克斯 · ${catalog.guide.high} 个</h2>${btn("关闭","close")}</header>
-    <p>MetaBot S19 赛季 S / A 级 · 按可选轮次展示，同一海克斯可跨轮出现。</p>
+    <p>TFT Desk 19.2b 本轮 S / A 级 · 按可选轮次展示，同一海克斯可跨轮出现。</p>
     <div class="wrap">${groups.map(round=>btn(round,"poolStage",round)).join("")}</div>
     <div id="qualityPool"></div>`);
   showPool(stages[s.index][0]);
 }
 function showPool(round){
   editor.querySelectorAll('[data-act="poolStage"]').forEach(b=>b.classList.toggle("mint",b.dataset.val===round));
-  const pool=Object.entries(augments).filter(([,a])=>a.quality&&a.rounds.includes(round))
-    .sort(([,a],[,b])=>b.grade.localeCompare(a.grade));
+  const pool=Object.entries(augments).filter(([,a])=>["S","A"].includes(a.stage[round]))
+    .sort(([,a],[,b])=>b.stage[round].localeCompare(a.stage[round]));
   editor.querySelector("#qualityPool").innerHTML=pool.map(([name,a])=>{
     const suited=templates.filter(t=>!a.routes||a.routes.includes(t.id));
     return `<div class="recipe poolrow">${sigil(byName.get(name))}
-      <div><strong>${a.grade} · ${escapeText(name)}</strong>　<em>${a.rarity} / ${a.tag}</em>
+      <div><strong>${a.stage[round]} · ${escapeText(name)}</strong>　<em>${a.rarity} / ${a.tag}</em>
       <small>${a.why}</small><small>${a.routes?suited.map(t=>t.name).join("、"):"通用 · 可随持牌和装备选阵容"}</small></div></div>`;
   }).join("");
 }
 function editOffers(){
   let choices=lab.offers(s).slice(),slot=0;
-  const available=lab.available(s);
+  const available=lab.available(s),round=stages[s.index][0];
   popup(`<header><h2>${stages[s.index][0]} · 调整三选一</h2>${btn("取消","close")}</header>
     <p>先选要替换的位置，再选下方海克斯。切换稀有度会清空这三个临时选项。</p>
     <div class="slots"></div><div class="wrap">
@@ -134,10 +134,10 @@ function editOffers(){
     const q=el("#augSearch").value.trim().toLowerCase();
     const matched=available.filter(n=>{
       const a=augments[n];
-      return a.rarity===el("#rarity").value&&(!el("#onlyHigh").checked||a.quality)&&
+      return a.rarity===el("#rarity").value&&(!el("#onlyHigh").checked||["S","A"].includes(a.stage[round]))&&
         (n+a.tag+a.desc).toLowerCase().includes(q);
-    }).sort((a,b)=>"SABCD".indexOf(augments[a].grade)-"SABCD".indexOf(augments[b].grade));
-    el(".choicegrid").innerHTML=matched.map(n=>`<button title="${escapeText(augments[n].desc)}" ${choices.includes(n)?"disabled":""}>${sigil(byName.get(n))}<span>${escapeText(n)}<small>${augments[n].grade} 级 · ${augments[n].tag}</small></span></button>`).join("");
+    }).sort((a,b)=>"SABCD".indexOf(augments[a].stage[round])-"SABCD".indexOf(augments[b].stage[round]));
+    el(".choicegrid").innerHTML=matched.map(n=>`<button title="${escapeText(augments[n].desc)}" ${choices.includes(n)?"disabled":""}>${sigil(byName.get(n))}<span>${escapeText(n)}<small>${augments[n].stage[round]} 级 · ${augments[n].tag}</small></span></button>`).join("");
     el(".choicegrid").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{
       choices[slot]=matched[i];slot=choices.includes("")?choices.indexOf(""):(slot+1)%3;
       el("#augSearch").value="";redraw();
@@ -204,7 +204,7 @@ function render(){
       <div class="odds">${ref}</div>
       <small>统一假设已有 1 张，30 金含买牌费用，无场外占用。目标已解锁，无额外解锁和保底。未扣升级费，独立于当前练习的持牌与强化。</small>`)}
     </div></div>
-    <footer>S19 训练样例　·　核心模板不含完整站位　·　装备按角色定位估计，可自由改选　·　图源 CommunityDragon · Riot Games　·　非 Riot 官方产品</footer>`;
+    <footer>国服核心阵容　·　不含完整站位　·　装备参考国服常见出装与角色定位，可自由改选　·　图源 CommunityDragon · Riot Games　·　非 Riot 官方产品</footer>`;
   const rail=root.querySelector(".rail"), marker=rail.querySelector(".current");
   if(marker)rail.scrollLeft=marker.offsetLeft-rail.offsetLeft-rail.clientWidth/2;
 }
@@ -213,17 +213,19 @@ function popup(content){
   if(!editor.open)editor.showModal();
 }
 function library(){
-  const {patch,date,regions,total,source,limits,boards}=catalog.meta;
+  const {patch,window:period,total,source,limits,volume}=catalog.meta;
   function entry(t,i){
     return `<div class="recipe listing"><div><strong>${t.meta?i+1+". ":""}${escapeText(t.name)}</strong>
-      ${stats(t)}${lineup(t)}<small>${t.units.join(" / ")}</small></div>
+      ${stats(t)}${lineup(t)}
+      ${t.meta?`<small>主 C · ${t.units[0]}　${t.level} 级找牌　${t.meta.gear[0].join(" / ")}</small>`:""}
+      <small>${t.units.join(" / ")}</small></div>
       <div class="tools">${t.meta?`<a href="${escapeText(t.meta.url)}" target="_blank" rel="noopener noreferrer">来源 ↗</a>`:""}
       ${btn(t.meta?"复制":"编辑","edit",t.id)}${btn("选择","focus",t.id)}</div></div>`;
   }
   popup(`<header><h2>${patch} 强势榜 · ${templates.length} / ${total} 套入选</h2>${btn("关闭","close")}</header>
-    <p><a href="${source}" target="_blank" rel="noopener noreferrer">TFT Desk ↗</a> · ${escapeText(date)} 快照 · 白金及以上 · ${escapeText(regions.join(" / "))}</p>
-    <small>全站本期共 ${number(boards)} 条棋盘记录。各阵容样本量见下方，数据不含国服。</small>
-    <details><summary>评分规则 · 样本 ≥ ${number(limits.games)}，强度 ≥ ${limits.index}</summary>
+    <p><a href="${source}" target="_blank" rel="noopener noreferrer">Hexdata 国服排位 ↗</a> · ${period} · ${volume}</p>
+    <small>展示各阵容详情页列出的核心棋子。主 C 来自平台，前排和找牌等级为训练建议。</small>
+    <details><summary>评分规则 · 出场率 ≥ ${limits.pick}%，强度 ≥ ${limits.index}</summary>
       <p>八人局平均强度为 100。强度 = 100 × (60% × 前四率 / 50% + 40% × 登顶率 / 12.5%)。</p>
       <small>还需前四率 ≥ ${limits.top}%，登顶率 ≥ ${limits.win}%。登顶也计入前四。成型阵容统计受成型难度影响，无法直接预测开局胜率。</small>
     </details>

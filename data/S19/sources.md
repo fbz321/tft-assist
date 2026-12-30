@@ -1,6 +1,6 @@
 # S19 公开数据登记表
 
-首版静态数据来自 CommunityDragon 的中文 S19 快照，阵容核心样本来自 TFT Desk 19.2b。其他来源待接入。每次导入前复核补丁和使用条件。
+首版静态数据来自 CommunityDragon 的中文 S19 快照，阵容核心样本来自 TFT Desk 19.2b。插件 0.5 的阵容与常见装备取 [Hexdata 国服排位](https://hexdata.com.cn/tft/comps)，海克斯对照 [MetaBot 赛季榜](https://metabot.gg/zh_CN/TFT/19/augments) 与 [TFT Desk 轮次评级](https://tftdesk.com/en/augments/)。每次导入前复核补丁和使用条件。
 
 | 来源 | 用途 | 校验重点 |
 | --- | --- | --- |

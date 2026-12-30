@@ -1,6 +1,6 @@
 """Generate an unpacked MV3 extension and a standalone offline preview."""
 import json
-import meta
+import live_s19
 import augment_guide
 import re
 from base64 import b64encode
@@ -67,7 +67,9 @@ def build():
         data["guide"] = augment_guide.guide(db)
     finally:
         db.close()
-    data["meta"] = meta.load()
+    current = live_s19.load()
+    data["meta"] = current["meta"]
+    live_s19.report(current,OUT)
     for team in data["meta"]["teams"]:
         units = team["units"]
         if len(set(units)) != len(units) or set(units).difference(data["heroes"]):

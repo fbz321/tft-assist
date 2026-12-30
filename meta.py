@@ -108,7 +108,7 @@ if __name__=='__main__':
         SNAPSHOT.write_text(json.dumps(data,ensure_ascii=False,indent=2))
     out=ROOT/'outputs'
     out.mkdir(exist_ok=True)
-    with (out/'TFT-19.2b-阵容评分.csv').open('w',encoding='utf-8-sig',newline='') as f:
+    with (out/'TFT-19.2b-海外历史评分.csv').open('w',encoding='utf-8-sig',newline='') as f:
         writer=csv.writer(f)
         writer.writerow(['补丁','快照','插件名称','平台阵容','前四率(%)','登顶率(%)','样本量','强度指数','筛选','来源'])
         for r in sorted(rows,key=lambda x:bool(x['reason'])):
