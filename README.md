@@ -2,7 +2,13 @@
 
 给定同一局面，把金币用于刷新还是升级？本项目从经济与战力两方面比较阵容路线，用离线模拟和赛后复盘检验判断。
 
-**立项阶段 · 端游 S19**　[项目立项书](docs/charter.md) · [公开数据登记表](data/S19/sources.md)
+**离线经济模型 · 端游 S19**　[项目立项书](docs/charter.md) · [公开数据登记表](data/S19/sources.md)
+
+## E4–E7 成型成本与跨回合决策
+
+[模型说明与使用示例](docs/planning.md) · [成型预算](docs/formation.csv) · [路线比较](docs/routes.csv) · [血量价值](docs/marginals.csv) · [首步比较](docs/actions.csv)
+
+在本地生成 data/S19/tft.sqlite 后，执行 `python3 planning_experiment.py` 重建四张表。示例战斗参数为合成假设，可以用回调替换。尚无数据库时可运行下方独立示例和单元测试。
 
 ## 第一个可复现实验
 
