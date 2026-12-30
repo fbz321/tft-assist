@@ -68,7 +68,7 @@ const hexUI=(()=>{
   }
   function header(title="海克斯助手"){
     return `<header><h2>${title}</h2><div class="tools">
-      ${btn("↶ 撤销","hex-undo","","link",!stack.length)}${btn("关闭","close")}</div></header>`;
+      ${btn("评级库","hex-grades","quick","link")}${btn("↶ 撤销","hex-undo","","link",!stack.length)}${btn("关闭","close")}</div></header>`;
   }
   function context(b){
     const prior=Object.values(b.picks);
@@ -95,15 +95,16 @@ const hexUI=(()=>{
         const tag=picked?(c.name===picked?"已选":""):p.next===i?"建议先刷":tied?"并列首选":best?"当前首选":"";
         return `<article class="hx-card ${(picked?c.name===picked:c.score===p.base)?"hx-best":""}">
           <div class="hx-rank"><span>${label(i)}　${tag}</span><b>${c.score} 分</b></div>
-          <div class="hx-name">${icon(c.name)}<div><strong>${esc(c.name)}</strong><small>${a.rarity} · ${a.stage[round(b)]} 级 · ${a.tag}</small></div></div>
+          <div class="hx-name">${icon(c.name)}<div><strong>${esc(c.name)}</strong><small>${a.rarity} · ${a.stage[round(b)]} 级${a.desk[round(b)]?"":"（推算）"} · ${a.tag}</small></div></div>
           <p>${esc(a.desc)}</p><div class="hx-reasons">${c.reasons.map(t=>`<small>${esc(t)}</small>`).join("")}</div>
+          <details class="hg-reason"><summary>评级依据 · 基础 ${a.scores[round(b)]} 分</summary>${hexGrades.breakdown(a)}
+            ${c.factors.map(f=>`<small>${f.delta>0?"+":""}${f.delta}　${esc(f.text)}</small>`).join("")}
+            ${c.factors.length?`<small>合计 ${c.score} 分 · 范围 0 至 100</small>`:""}</details>
           ${picked?"":btn("选定"+label(i),"hex-pick",i,c.score===p.base&&i!==p.next?"mint":"")+controls(p,i,true)}</article>`;
       }).join("")}</div>
       <div class="hx-foot"><small>S19 · 19.2b　适配分用于比较，刷新概率为收录池内估算。</small>
         <div class="tools">${p.history.length||picked?"":btn("修改三项","hex-edit","","link")}${btn("换一组","hex-clear","","link")}${btn("新一局","hex-reset","","link")}</div></div>
-      <details class="hx-about"><summary>评分和数据来源</summary>
-        <small>以 <a href="${catalog.guide.roundSource}" target="_blank" rel="noreferrer">TFT Desk</a> 的本轮评级为基础，参考 <a href="${catalog.guide.source}" target="_blank" rel="noreferrer">MetaBot</a> 赛季收录和国服阵容库。S / A / B / C 基础分依次为 88 / 75 / 59 / 35。已选强化会影响互斥和联动。补充局面后，再根据血量、预算、持牌、装备和场外占牌调整。</small>
-        <small>仅支持分轮评级库内的 ${Object.keys(lab.augments).length} 项。每个位置每轮可刷新一次，录入或模拟都会用掉该格机会，不消耗商店刷新。关闭助手可回到模拟局。</small></details>
+      ${hexGrades.method()}
       </div>`);
   }
   function enter(){
@@ -176,14 +177,17 @@ const hexUI=(()=>{
       const matches=available.filter(n=>{
         const a=lab.augments[n];
         return (!selected||selected==="全部"||tier(n)===selected)&&(!el("#onlyHigh").checked||"SA".includes(a.stage[id]))&&
-          clean(n+a.tag+a.desc).includes(q);
+          clean(n+a.tag+a.desc+(a.traits||[]).join("")).includes(q);
       });
+      const exact=q&&catalog.augments.find(x=>clean(x.name)===q);
+      const known=exact&&lab.augments[exact.name];
+      const unavailable=exact?.inactive||(known&&!known.stage[id]?"「"+exact.name+"」只在 "+known.rounds.join("、")+" 可选。":"");
       const priority=n=>clean(n)===q?-20:clean(n).startsWith(q)?-10:0;
       const rating=n=>"SABCD".indexOf(lab.augments[n].stage[id]);
-      matches.sort((a,b)=>priority(a)-priority(b)||rating(a)-rating(b));
+      matches.sort((a,b)=>priority(a)-priority(b)||rating(a)-rating(b)||lab.augments[b].scores[id]-lab.augments[a].scores[id]);
       el(".choicegrid").innerHTML=matches.map(n=>`<button title="${esc(lab.augments[n].desc)}" data-name="${esc(n)}" ${choices.includes(n)||old.includes(n)?"disabled":""}>
-          ${icon(n)}<span>${esc(n)}<small>${lab.augments[n].stage[id]} 级 · ${tier(n)} · ${lab.augments[n].tag}</small></span></button>`).join("")||
-        '<small class="hx-empty">没有匹配项。请核对轮次、稀有度和筛选条件。已选、互斥或本轮刷过的选项不可重复录入。</small>';
+          ${icon(n)}<span>${esc(n)}<small>${lab.augments[n].stage[id]} 级${lab.augments[n].desk[id]?"":"（推算）"} · ${tier(n)} · ${lab.augments[n].tag}</small></span></button>`).join("")||
+        `<small class="hx-empty">${esc(unavailable||"没有匹配项。请核对轮次、稀有度和筛选条件。已选、互斥或本轮刷过的选项不可重复录入。")}</small>`;
       el(".choicegrid").scrollTop=0;
       for(const button of el(".choicegrid").querySelectorAll("button")){
         button.onclick=()=>{
@@ -196,7 +200,7 @@ const hexUI=(()=>{
           else el("#applyPicks").focus({preventScroll:true});
         };
       }
-      el("#found").textContent=matches.length+" 项匹配 · "+(single?"仅列本轮未出现的同级强化":"分轮评级库共 "+Object.keys(lab.augments).length+" 项");
+      el("#found").textContent=matches.length+" 项匹配 · "+(single?"仅列本轮未出现的同级强化":id+" 可选 "+available.length+" 项，库内共 "+catalog.guide.total+" 项");
       if(!single)el("#applyPicks").disabled=choices.includes("");
     }
     search.oninput=el("#onlyHigh").onchange=redraw;
@@ -222,6 +226,7 @@ const hexUI=(()=>{
     }});
   }
   function handle(a,v){
+    if(a==="hex-grades")return hexGrades.open(v==="quick");
     if(a==="hex-enter")return simulator(+v);
     if(a==="hex-mode"&&v==="main"){mainProtect=!mainProtect;render();return}
     load();
@@ -261,4 +266,74 @@ const hexUI=(()=>{
     }
   }
   return {open,handle,banner,history,controls,simulator,plan:b=>hexPlan.analyze(b,mainProtect)};
+})();
+
+// Compare rounds without changing the active entry, its history or RNG.
+const hexGrades=(()=>{
+  const stages=["2-1","3-2","4-2"],{sources,pool}=catalog.guide;
+  const esc=t=>escapeText(t);
+  const link=(name,url)=>`<a href="${esc(url)}" target="_blank" rel="noreferrer">${esc(name)}</a>`;
+  function method(){
+    return `<details class="hx-about"><summary>评分和数据来源 · 19.2b</summary>
+      <small>轮次取自 ${link("Tactics.tools","https://tactics.tools/zh/info/augments")}，互斥参考 ${link("LoLCHESS","https://lolchess.gg/augments/set19?hl=en")} 与 ${link("TFTIQ","https://www.tftiq.com/en/tables/exclusive-augments")}。只列出普通模式可选项。</small>
+      <small>${link("TFT Desk",catalog.guide.roundSource)} 本轮占 70%，综合榜中位分占 30%，修正最多 10 分。S / A / B / C / D 对应 88 / 75 / 59 / 35 / 22 分。合成后取最近档，同距取低档。缺少可靠轮次分时只用综合榜，标为「推算」。</small>
+      <small>综合榜来源　${Object.values(sources).map(x=>link(...x)).join(" · ")}。AlphaSim 仅使用战斗和英雄模拟评级。各站口径不同，分数用于比较，不代表胜率。</small>
+      <small>单项参考按本轮同阶其他选项等概率计算，未验证的专属条件先扣 6 分。若其他项平均分更高，标「优先刷」。录入三项后，以保留选项、剩余刷新、已选互斥及实际局面重算。</small></details>`;
+  }
+  function breakdown(a){
+    const grades=Object.entries(sources).filter(([key])=>a.platforms[key]);
+    const spread=grades.map(([key])=>"SABCD".indexOf(a.platforms[key]));
+    return `<div class="hg-proof">
+      <small>分轮基础分　${a.rounds.map(k=>k+" "+a.stage[k]+" · "+a.scores[k]+" 分"+(a.desk[k]?"（Desk "+a.desk[k]+"）":"（推算）")).join("　")}</small>
+      <small>综合评级 · ${grades.length} 站${Math.max(...spread)-Math.min(...spread)>=2?" · 分歧较大":""}</small>
+      <div>${grades.map(([k,[title]])=>`<span>${title} <b>${a.platforms[k]}</b></span>`).join("")}</div></div>`;
+  }
+  function detail(a){
+    return `<p>${esc(a.desc)}</p><small>${esc(a.why)}</small>${breakdown(a)}
+      ${a.rounds.map(k=>{
+        const h=a.hints[k];
+        return `<small>${k}　${h.action} · 同阶另有 ${h.total} 项，其中 ${h.better} 项分数更高</small>`;
+      }).join("")}`;
+  }
+  function open(back){
+    popup(`<div class="hx hg"><header><h2>海克斯评级库</h2>${btn(back?"返回助手":"关闭",back?"hex-open":"close")}</header>
+      <div class="hg-filter"><input id="hgSearch" type="search" placeholder="搜名称、羁绊、英雄或效果" aria-label="搜索评级库">
+        <select id="hgPhase" aria-label="可选回合"><option value="">全部回合</option>${stages.map(k=>`<option>${k}</option>`).join("")}</select>
+        <select id="hgRarity" aria-label="选择品阶"><option value="">全部品阶</option><option>白银</option><option>黄金</option><option>棱彩</option></select>
+        <select id="hgKind" aria-label="强化类型"><option value="">全部类型</option><option value="isHero">英雄强化</option><option value="isEmblem">指定纹章</option><option value="isTour">棱彩巡演</option><option value="estimate">含推算</option></select>
+      </div><small id="hgCount" role="status"></small>
+      <div class="hg-grid hg-top"><b>强化 / 品阶</b>${stages.map(k=>`<b>${k}</b>`).join("")}</div>
+      <div id="hgList"></div><small>横线表示本轮不出现。单项刷新仅供初筛，三选一时优先看助手给出的逐格建议。</small>
+      ${method()}</div>`);
+    const el=q=>editor.querySelector(q);
+    const clean=t=>t.normalize("NFKC").toLowerCase().replace(/[\s·，。、！!]/g,"");
+    const list=el("#hgList");
+    const cell=(a,k)=>{
+      if(!a.stage[k])return '<span class="hg-empty">—</span>';
+      return `<span><b class="hg-${a.stage[k]}">${a.stage[k]}${a.desk[k]?"":" · 推算"}</b><small>${a.hints[k].action}</small></span>`;
+    };
+    function draw(){
+      const q=clean(el("#hgSearch").value),r=el("#hgPhase").value;
+      const t=el("#hgRarity").value,type=el("#hgKind").value;
+      const rows=Object.values(pool).filter(a=>(!r||a.stage[r])&&(!t||t===a.rarity)
+        &&(!type||(type==="estimate"?a.rounds.some(k=>!a.desk[k]):a[type]))
+        &&clean(a.name+a.tag+a.desc+a.id).includes(q));
+      const score=a=>r?a.scores[r]:Math.max(...Object.values(a.scores));
+      rows.sort((a,b)=>Number(clean(b.name)===q)-Number(clean(a.name)===q)||score(b)-score(a)||a.name.localeCompare(b.name,"zh"));
+      el("#hgCount").textContent=rows.length+" / "+catalog.guide.total+" 项 · 按"+(r||"最高轮次")+"基础分排序，展开查看各站评级";
+      list.innerHTML=rows.map(a=>`<details class="hg-row"><summary class="hg-grid">
+        <span class="hg-name">${sigil(byName.get(a.name))}<span>${esc(a.name)}<small>${a.rarity} · ${esc(a.tag)}</small></span></span>
+        ${stages.map(k=>cell(a,k)).join("")}</summary><div data-grade="${esc(a.name)}"></div></details>`).join("")||'<p>暂无匹配结果，请尝试其他回合或品阶。</p>';
+      list.scrollTop=0;
+    }
+    list.addEventListener("toggle",e=>{
+      if(!e.target.open)return;
+      const target=e.target.querySelector("[data-grade]");
+      if(target&&!target.childElementCount)target.innerHTML=detail(pool[target.dataset.grade]);
+    },true);
+    el("#hgSearch").oninput=draw;
+    for(const field of editor.querySelectorAll(".hg-filter select"))field.onchange=draw;
+    draw();
+  }
+  return {open,detail,breakdown,method};
 })();

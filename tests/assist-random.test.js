@@ -212,7 +212,7 @@ test("all immediate gifts resolve after picking and never bias the preview with 
     assert.deepEqual(lab.advise(s,name),lab.advise({...s,giftSeed:9,seed:88},name));
     const actual=lab.choose(s,name);
     assert.deepEqual(stable(s),frozen);
-    for(const n of e.units||[])assert.equal(copies(actual,n),copies(s,n)+1);
+    for(const n of new Set(e.units||[]))assert.equal(copies(actual,n),copies(s,n)+e.units.filter(x=>x===n).length);
     for(const item of e.items||[])assert.ok([...actual.bag,...actual.made,...actual.tools].includes(item));
     for(const n of actual.held)assert.ok(catalog.heroes[n]&&rounds.available(actual,n)>=0);
     for(const item of [...actual.bag,...actual.made,...actual.tools,...actual.anvils.flat()])assert.ok(catalog.items[item]);
@@ -222,7 +222,7 @@ test("all immediate gifts resolve after picking and never bias the preview with 
   }
 });
 test("a loan lowers the next tier, an eliminated account cannot redeem an anvil",()=>{
-  let s=wave(rounds.randomStart(126),3);
+  let s=wave(rounds.randomStart(85),3);
   s=lab.choose(s,"高级贷款");
   while(!rounds.pending(s)){
     const r=lab.stages[s.index];

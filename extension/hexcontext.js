@@ -59,7 +59,7 @@ const hexContext=(()=>{
           <div class="hc-counts"></div>
           <input type="search" aria-label="搜索棋子" placeholder="搜索棋子或羁绊，点头像加一张">
           <div class="hc-grid"></div></details>
-        <details class="hc-items"><summary>散件与成装</summary>
+        <details class="hc-items"><summary>散件、成装与纹章</summary>
           <small>点下方装备添加，点已选装备移除一件。已合成的装备无需再填散件。</small>
           <div class="hc-equipped"></div>
           <input type="search" aria-label="搜索装备" placeholder="搜索装备名称">
@@ -171,14 +171,14 @@ const hexContext=(()=>{
         const out=el(".hc-equipped");
         out.innerHTML=[...new Set(all)].map(n=>`<button type="button" data-remove="${esc(n)}" aria-label="移除一件${esc(n)}">
           ${itemIcon(n)} ×${all.filter(i=>i===n).length} −</button>`).join("");
-        el(".hc-items summary").textContent=label("散件与成装",all.length?all.length+" 件":"");
+        el(".hc-items summary").textContent=label("散件、成装与纹章",all.length?all.length+" 件":"");
       }
       function bagFor(n){return rounds.parts.includes(n)?s.bag:s.made}
       el(".hc-equipped").onclick=e=>{
         const n=e.target.closest("[data-remove]")?.dataset.remove;
         if(n){const list=bagFor(n);list.splice(list.indexOf(n),1);showGear()}
       };
-      const gear=[...rounds.parts,...Object.keys(catalog.items).filter(n=>["成装","光明"].includes(catalog.items[n].kind))];
+      const gear=[...rounds.parts,...Object.keys(catalog.items).filter(n=>["成装","光明","纹章"].includes(catalog.items[n].kind))];
       picker(".hc-items",gear,n=>catalog.items[n].kind,itemIcon,n=>{bagFor(n).push(n);showGear()});
       showGear();
       form.onsubmit=e=>{

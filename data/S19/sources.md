@@ -95,3 +95,29 @@ FROM cores JOIN champions c ON c.id=cores.champion GROUP BY comp;
 - [Riot 单格重掷说明](https://teamfighttactics.leagueoflegends.com/en-gb/news/game-updates/runeterra-reforged-mechanics-overview/)核对分格刷新。使用仓库原有的每格一次规则，未沿用旧赛季的英雄传说之力。
 - [TFTIQ 19.2 互斥表](https://www.tftiq.com/en/tables/exclusive-augments)用于补充分轮评级库中能匹配的互斥关系。具体组见 `extension/rounds.js`。仅对前轮实际选定的强化应用排除，刷走不触发整组互斥。
 - [Tactics.tools S19 中文强化表](https://tactics.tools/zh/info/augments)用于核对强化之能量的下轮升档。沿用现有 MetaBot 匹配范围、TFT Desk 19.2b 轮次评级以及 Hexdata 国服阵容数据。选择分与刷新概率为离线模型的输出，公开评级不能提供每个海克斯的条件发放权重。
+
+### 0.13.0 全量分轮评级
+
+快照按 2026 年 12 月 30 日发布的 S19 19.2b 数据核对。`data/S19/augments-19.2b.json` 保存用于计算的原始档位，`assist_augments.py` 在打包时生成显示档、分数、单项刷新提示和 CSV。离线构建不请求外部服务。
+
+| 来源 | 采用的字段 | 本版使用范围 |
+| --- | --- | --- |
+| [Riot Data Dragon 16.24.1](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/zh_CN/tft-augments.json) 与本地 S19 数据库 | 标识、效果和图标 | 并入稀有珍藏、能量圣杯、兰顿之兆、基克的先驱，独立保留黄金蘑菇大礼包 II |
+| [Tactics.tools](https://tactics.tools/zh/info/augments) | 中文效果、品阶、亮起的出现回合 | 350 个普通模式选项，不含双人作战、无轮次项和停用项 |
+| [TFT Desk 目录](https://data.tftdesk.com/data/catalog/16.24.1-0ef99f4a0879.json) 与 [19.2b 评级](https://data.tftdesk.com/data/patches/19.2/1798612312226-38a1b717.augments.json) | 匹配到实际效果及合法轮次的 `stageGrades` | 470 个强化与轮次组合 |
+| [PivotTFT](https://www.pivottft.com/augments/) | 19.2b 编辑评级 | 350 项 |
+| [TFT Build](https://tft.build/augments/) | 19.2 综合评级 | 344 项 |
+| [TFT Guide 银](https://tftguide.org/en/augments/silver)、[金](https://tftguide.org/en/augments/gold)、[彩](https://tftguide.org/en/augments/prism) | 19.2b 分品阶榜，同站只计一次 | 349 项 |
+| [AlphaSim](https://tftalphasim.com/en/augments) | 19.2 模拟分档 | 200 项战斗强化与 7 项英雄强化，剔除版本号为 19.1 的经济模型 |
+| [MetaBot](https://metabot.gg/zh_CN/TFT/19/augments) | 中文名称对齐的 S19 综合评级 | 179 项 |
+| [TFTIQ](https://www.tftiq.com/en/tables/exclusive-augments) 和 [LoLCHESS](https://lolchess.gg/augments/set19?hl=en) | 已选强化对后续选项的有向排除 | 按 ID 保存，只有实际选择才触发，不做传递闭包 |
+
+综合榜可能共享资料，不能将多站覆盖当作独立的对局样本。评级聚合与刷新策略见[使用说明](../../docs/assist.md)。
+
+#### ID 及版本差异
+
+- [Riot 19.2 更新公告](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/)明确暂停 Star Power。巨星能量和 `DA_19_PyramidScheme_Level2` 至 `Level8` 只留在图鉴。
+- 同名盲盒按 Tactics.tools 和 LoLCHESS 的轮次、品阶和扣金区分。白银在 2-1、3-2、4-2 分别扣 5、8、14 金。黄金在 2-1 和 3-2 分别扣 8、12 金。`DA_VIPAccess*` 对应 `DA_BlindBox*`。忽略另外三个变体错误的 2-1 评级。
+- `DA_DangerousDuet*` 对应 `DA_StrangeDuet*`，`DA_Steamroll` 对应 `DA_KeepingTempo`，`DA_KnowledgeDownload` 对应白银 `DA_KnowledgeDownloadI`。同一内部 ID 跨数据源出现不同效果时，同时核对说明、数值和品阶。TFT Build 的 `DA_CritQuintessence`、`DA_FeelingLucky` 和 `DA_GainGold` 评级按实际含义分别归到暴击符文+、手气不错+、知识下载 II。
+- 除三个盲盒外，闪若金鳞+、白银蘑菇大礼包、暴击符文与其加强版、手气不错与其加强版、获得21金币、获得28金币和知识下载 II 也仅用综合榜推算。其余 470 个组合有明确的 Desk 轮次原档。
+- `downloads/TFT-S19-Augments.zip` 内含 Data Dragon 中文目录对应的 5 张 PNG，以及 Tactics.tools 上的暴击符文+、手气不错+、获得28金币和知识下载 II 四张图标的 PNG 格式副本。原有银色蘑菇大礼包继续使用快照内的图标。图标版权归 Riot Games 所有。

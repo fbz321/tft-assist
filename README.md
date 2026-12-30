@@ -1,14 +1,27 @@
 # TFT Intelligence Lab ｜ 云顶之弈数值研究与 AI 助手
 
-## TFT Assist v0.12.0 · 海克斯助手
+## TFT Assist v0.13.0 · 海克斯助手
 
-**[下载海克斯助手离线版 HTML](https://github.com/fbz321/tft-assist/raw/refs/heads/main/downloads/TFT-Hextech-0.12.0.html)**　｜　**[下载 Chrome / Edge 扩展 ZIP](https://github.com/fbz321/tft-assist/raw/refs/heads/main/downloads/TFT-Assist-MV3-0.12.0.zip)**
+**[下载离线版 HTML](https://github.com/fbz321/tft-assist/raw/refs/heads/main/downloads/TFT-Hextech-0.13.0.html)**　｜　**[下载 Chrome / Edge 扩展 ZIP](https://github.com/fbz321/tft-assist/raw/refs/heads/main/downloads/TFT-Assist-MV3-0.13.0.zip)**　｜　**[下载分轮评级表 CSV](https://github.com/fbz321/tft-assist/raw/refs/heads/main/downloads/TFT-Augments-S19-0.13.0.csv)**
 
 下载 HTML 后直接用浏览器打开。扩展版解压后，在浏览器扩展管理页开启开发者模式，加载包含 manifest.json 的目录。关闭海克斯助手即可进入八人模拟。
 
+「评级库」覆盖普通模式 350 项强化，可对照三个回合的评级、刷新参考和各站分歧。2-1 可选 175 项，3-2 可选 171 项，4-2 可选 136 项。按轮次和品阶搜索后，展开条目查看各平台原档。12 个缺少可靠轮次分的变体以综合榜推算。
+
+<details>
+<summary>离线构建与旧版下载</summary>
+
+运行 `python3 build_assist.py --snapshot`，打开 `outputs/TFT-Hextech.html`。扩展安装包和完整评级表分别生成到 `outputs/TFT-Assist-MV3.zip`、`outputs/TFT-S19-海克斯评级.csv`。构建可离线完成。
+
+v0.12.0　[离线版 HTML](https://github.com/fbz321/tft-assist/raw/refs/heads/main/downloads/TFT-Hextech-0.12.0.html)　｜　[扩展 ZIP](https://github.com/fbz321/tft-assist/raw/refs/heads/main/downloads/TFT-Assist-MV3-0.12.0.zip)
+
+</details>
+
+### 录入和刷新
+
 用浏览器打开 `outputs/TFT-Hextech.html` 或点击扩展图标，直接比较海克斯。先选 2-1、3-2 或 4-2，再从左到右录入三个同级选项。点击「查看建议」可看到当前首选、先刷哪一格、保留哪一格，以及每刷一次后如何调整。输入前轮已选强化、持牌、场外张数、装备和经济可以细化比较。只在离线练习中使用。
 
-每格可「录入刷新结果」或「模拟刷新」一次。中途开始可标记已刷位置。「保住首选」默认保留一个最高分选项，「按期望」允许在风险可见的情况下刷新最后的首选。计算仅覆盖 19.2b 分轮评级库的 175 项，假设同级候选等概率且本轮不放回。分数和概率用于练习。[选项示例与计算方法](docs/assist.md)
+每格可「录入刷新结果」或「模拟刷新」一次。中途开始可标记已刷位置。「保住首选」默认保留一个最高分选项，「按期望」允许在风险可见的情况下刷新最后的首选。按 19.2b 同轮同阶的剩余候选等概率、不放回估算，实际投放权重未知。分数和概率用于练习。[选项示例与计算方法](docs/assist.md)
 
 ### 八人共享卡池与逐轮血量
 

@@ -27,10 +27,10 @@ const rivals=(()=>{
     throw Error("仅玩家对战可匹配陪练");
   }
   const best=(choices,value)=>choices.slice().sort((a,b)=>value(b)-value(a))[0];
-  function augment(name){
+  function augment(s,name){
     const a=lab.augments[name];
     const resources=rounds.effects[name]||rounds.gifts[name]||a.grants.length;
-    return ({S:4,A:3,B:2,C:1}[a.grade]||0)+Number(!!resources)*2-Number(!!a.conditional);
+    return ({S:4,A:3,B:2,C:1}[a.stage[opening.stage(s)]]||0)+Number(!!resources)*2-Number(!!a.conditional);
   }
   const lines=lab.templates.filter(t=>cost(t.units[0])<=3);
   const lineById=Object.fromEntries(lines.map(t=>[t.id,t]));
@@ -140,7 +140,7 @@ const rivals=(()=>{
     }
     return trim(s);
   }
-  const pick=s=>best(lab.offers(s),name=>augment(name)+Number(!!s.seat&&lines.some(t=>
+  const pick=s=>best(lab.offers(s),name=>augment(s,name)+Number(!!s.seat&&lines.some(t=>
     s.owned[t.units[0]]>=2&&opening.supports(name,t.id)))*2);
   function gearValue(s,item){
     const team=s.seat&&lineById[s.chase?.id];

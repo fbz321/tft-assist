@@ -62,7 +62,7 @@ test("art gallery, search and enlarged image",()=>{
   assert.ok(get(".crest .sigil"));
   assert.ok(get(".prior-hand .portrait"));
   click("atlas","augments");
-  assert.equal(get(".atlas").children.length,349);
+  assert.equal(get(".atlas").children.length,358);
   const input=get("#filterArt");
   input.value="耐心学习"; input.oninput();
   assert.equal(get(".atlas").children.length,1);
@@ -479,7 +479,7 @@ test("direct assistant rerolls one recorded option at a time without changing th
   for(const n of ["贾克斯","贾克斯","内瑟斯","莉莉娅","锁子甲","反曲之弓","暴风大剑"])
     get('[data-add="'+n+'"]').click();
   get(".hc [type=submit]").click();
-  assert.match(body(),/刷中格.*DD街区/);
+  assert.match(body(),/直接选「DD街区」.*无法提高预期得分/);
   assert.match(get(".hx-best .hx-reasons").textContent,/贾克斯/);
   click("hex-record","1");input("贪财");
   assert.match(get(".hx-trace").textContent,/时间跳跃 → 贪财/);
@@ -528,4 +528,30 @@ test("recorded refresh in simulation locks editing until undo and preserves the 
   click("undo");
   assert.deepEqual(JSON.parse(read()).s,JSON.parse(initial).s);
   assert.ok(get('[data-act="offers"]'));
+});
+
+test("searching the round library preserves partial input and exposes missing grades",()=>{
+  const {click,get,read}=boot(),simulation=read();
+  click("hex-open");
+  get('[data-name="时间跳跃"]').click();
+  click("hex-grades","quick");
+  assert.equal(get("#hgList").children.length,350);
+  const menu=get("#hgKind");
+  menu.value="estimate";menu.onchange();
+  assert.equal(get("#hgList").children.length,12);
+  const search=get("#hgSearch");
+  search.value="盲盒";search.oninput();
+  assert.equal(get("#hgList").children.length,3);
+  const round=get("#hgPhase");
+  round.value="4-2";round.onchange();
+  assert.equal(get("#hgList").children.length,1);
+  assert.match(get("#hgList").textContent,/扣14金.*推算/s);
+  get("dialog [data-act=hex-open]").click();
+  assert.match(get(".slots").textContent,/时间跳跃/);
+  const input=get("#augSearch");
+  input.value="巨星能量";input.oninput();
+  assert.match(get(".hx-empty").textContent,/暂停投放/);
+  input.value="闪若金鳞+";input.oninput();
+  assert.match(get(".hx-empty").textContent,/3-2/);
+  assert.equal(read(),simulation);
 });

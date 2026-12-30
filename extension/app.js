@@ -60,7 +60,7 @@ function gallery(tab="augments"){
     const term=input.value.trim().toLowerCase();
     const matched=all.filter(x=>(!kind?.value||kind.value===x.kind)&&
       [x.name,x.id,x.traits||"",...(isItem?recipes[x.name]||[]:[])].join(" ").toLowerCase().includes(term));
-    editor.querySelector(".atlas-stat").textContent=`共 ${matched.length} 条 · 点击查看${isItem?"配方与搭配":"大图"}`;
+    editor.querySelector(".atlas-stat").textContent=`共 ${matched.length} 条 · 点击查看${isItem?"配方与搭配":isAug?"评级与效果":"大图"}`;
     body.innerHTML=matched.map(x=>btn((isAug?sigil(x):isItem?itemIcon(x.name):portrait(x.name))+`<span>${escapeText(x.name)}</span>`,"enlarge",x.id,"art")).join("");
     body.scrollTop=0;
   }
@@ -94,9 +94,10 @@ function enlarge(id){
   const item=inventory.find(x=>x.id===id);
   const name=a?.name||item?.name||Object.keys(heroes).find(n=>heroes[n].id===id);
   const pane=document.createElement("dialog");
-  pane.className="zoom"+(item?" item-zoom":"");
+  pane.className="zoom"+(item?" item-zoom":a?" hg-art":"");
   pane.innerHTML=`<div class="hero-art">${a?sigil(a):item?itemIcon(name):portrait(name)}</div><h2>${escapeText(name)}</h2>
     ${item?itemInfo(name):`<small>${a?escapeText(id):heroes[name].cost+" 费 · "+heroes[name].traits}</small>`}
+    ${a?a.inactive?`<small>${escapeText(a.inactive)}</small>`:hexGrades.detail(augments[name]):""}
     <button>${item?"返回":"返回图鉴"}</button>`;
   pane.querySelector("button").onclick=()=>pane.close();
   pane.onclose=()=>pane.remove();
@@ -173,7 +174,7 @@ function augCards(){
     const card=btn(`<div class="spread"><span class="verdict">${r.label}</span>${plan?`<b class="hx-score">${i===plan.best?"首选 · ":""}${plan.cards[i].score} 分</b>`:""}<em>${chosen===name?"✓ 已选 · ":""}${a.tag} / ${a.rarity}</em></div>
       <div class="crest">${sigil(byName.get(name))}</div>
       <h3>${escapeText(name)}</h3>
-      <div class="evidence">${stages[state.index].id} · ${r.grade} 级 · ${r.note}</div>
+      <div class="evidence">${stages[state.index].id} · ${r.grade} 级${a.desk[stages[state.index].id]?"":"（推算）"} · ${r.note}</div>
       ${plan?`<small class="hx-reason">${escapeText(plan.cards[i].reasons.filter(t=>t!==r.note&&t!==a.why).join(" · "))}</small>`:""}
       <p>${escapeText(a.desc)}</p>${a.grants.length?`<div class="grants">${a.grants.map(i=>itemIcon(lab.parts[i])).join("")}</div>`:""}<small>${a.why}</small>
       <div class="paths"><div>条件预览 <span>${a.links?"TFT Desk 适配":"选择后再判断"}</span></div>
@@ -183,18 +184,18 @@ function augCards(){
     return `<div class="offer-slot ${i===plan.best?"hx-best":""}">${card}${hexUI.controls(plan,i)}</div>`;
   }).join("");
   return `<div class="spread guidebar"><strong>海克斯三选一</strong>
-    <div class="tools">${btn("高质量池 · "+g.high,"shortlist","","link")}${chosen||plan.history.length?"":btn("调整三选一","offers")}</div></div>
+    <div class="tools">${btn("评级库","hex-grades","","link")}${btn("高质量池 · "+g.high,"shortlist","","link")}${chosen||plan.history.length?"":btn("调整三选一","offers")}</div></div>
     ${plan?hexUI.banner(plan):hexUI.history(rounds.refreshHistory(state))}
     <div class="augs">${cards}</div>
     <details class="method"><summary>19.2b 轮次评级与推荐规则 · ${g.high} 个高质量海克斯</summary>
-    <p><a href="${g.roundSource}" target="_blank" rel="noopener noreferrer">TFT Desk 轮次评级 ↗</a> · ${g.date} · <a href="${g.source}" target="_blank" rel="noopener noreferrer">MetaBot 赛季对照 ↗</a></p>
+    ${hexGrades.method()}
     <small>选择前只看已持有的资源与强化的固定收益。B 级通常看条件，C 级不优先。DD街区要有对应持牌、搭档和装备才提高建议。选定后显示商店，买下的牌才算持有。</small>
     <small>阵容取自 Hexdata 国服榜。普通适配由插件按效果推算，自建队伍不参与。随机奖励在确认强化后生成。只有已配置的奖励入账，战力和未配置的特殊效果不自动结算。</small></details>`;
 }
 function shortlist(){
   const groups=["2-1","3-2","4-2"];
   popup(`<header><h2>高质量海克斯 · ${catalog.guide.high} 个</h2>${btn("关闭","close")}</header>
-    <p>TFT Desk 19.2b 本轮 S / A 级 · 按可选轮次展示，同一海克斯可跨轮出现。</p>
+    <p>19.2b 本轮综合 S / A 级 · 按可选轮次展示，同一海克斯可跨轮出现。</p>
     <div class="wrap">${groups.map(round=>btn(round,"poolStage",round)).join("")}</div>
     <div id="qualityPool"></div>`);
   showPool(stages[s.index].id);

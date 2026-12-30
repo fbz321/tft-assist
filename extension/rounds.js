@@ -68,6 +68,8 @@ const rounds = (() => {
   // Immediate rewards only. Names are keyed to the bundled Chinese tooltips.
   // Random outcomes have their own stream and are NEVER sampled by advise().
   const gifts={
+    "暴击符文":{gold:8},"暴击符文+":{gold:14},"手气不错+":{gold:18,flip:6},
+    "获得28金币":{gold:28},"知识下载":{xp:20},"知识下载 II":{xp:30},
     "一枝独秀":{units:["瑟提","凯隐","伊泽瑞尔"]},
     "风暴聚集":{units:["奥拉夫","纳尔","卡尔萨斯"]},
     "丶掷骰犭王人灬":{units:["奇亚娜"]},
@@ -110,6 +112,7 @@ const rounds = (() => {
     "阿福的百宝袋":{gold:5,parts:3,items:["金铲铲"]},
     "三幻神":{gear:"纹章"},"节外生枝":{gear:"纹章"}
   };
+  for(const [name,a] of Object.entries(catalog.guide.pool))if(a.gift)gifts[name]=a.gift;
   function giftItem(s,item){
     if(parts.includes(item))s.bag.push(item);
     else if(catalog.items[item].kind==="道具")s.tools.push(item);
@@ -245,28 +248,128 @@ const rounds = (() => {
     s[key]=(Math.imul(1664525,s[key])+1013904223)>>>0;
     return s[key]/4294967296;
   }
-  // Patch 19.2, https://www.tftiq.com/en/tables/exclusive-augments .
-  // Only groups with matched IDs in our rated pool. A previous PICK excludes
-  // a group. Seeing or discarding a name alone never excludes its relatives.
-  const exclusions=[
-    ["DD街区","DD街区+","贸易中心"],["新纪元","新纪元+"],
-    ["英勇福袋","英勇福袋+","英勇福袋++"],["对冲基金","投资+","投资++"],
-    ["潘朵拉的装备","潘朵拉的装备 II","潘朵拉的装备 II+","潘朵拉的装备 II++","潘朵拉的装备 III","物尽其用+"],
-    ["休眠锻炉","便携锻炉","锻造器套娃","锻造器套娃+","甜点"],
-    ["星界赐福","星界赐福 II","星界赐福 III"],["珠光莲花","珠光莲花 II"],
-    ["克隆","潘朵拉的备战席"],["纷乱头脑","潘朵拉的备战席"],
-    ["扩展包+","应急护盾"],["1个霸符，2个霸符","顶尖构筑"],
-    ["黄金命运","黄金命运+","白银命运+","棱彩命运+"],
-    ["意外之礼","挑个好伙计！"],["意外之礼","别再错过"],["意外之礼+","别再错过"],
-    ["炽天使之拥","单身板甲","救赎盔甲"],["心之钢","单身板甲"],["心之钢","打捞桶+"]
-  ];
+  // S19 19.2, https://www.tftiq.com/en/tables/exclusive-augments and
+  // https://lolchess.gg/augments/set19/exclusive?hl=en . Only include pairs
+  // playable in that order. Neither symmetry nor transitivity is implied.
+  const exclusions=new Map();
+  function exclude(picks,later){
+    const targets=later.split(" ").map(id=>"DA_"+id);
+    for(const id of picks.split(" ")){
+      const key="DA_"+id;
+      exclusions.set(key,[...(exclusions.get(key)||[]),...targets]);
+    }
+  }
+  // Trait crowns and tours. Only the four opening tours have the full
+  // cross-trait list. The Heartsteel pair also interacts with Small Squad.
+  for(const trait of ["Arcanist","Choreographer","DemonVision","Heartsteel","Hitmaker","IllBeats",
+    "IonicSpark","Jazz","KDA","Mosher","OceanSong","Pentakill","Renegade","Swiftstriker","TrueDamage","Virtuosos"]){
+    exclude("19_"+trait+"Crown","19_"+trait+"Circlet");
+  }
+  const tours=["Heartsteel","IonicSpark","KDA","Pentakill"].map(t=>"19_"+t+"PrismaticTour");
+  exclude(tours.join(" "),[...tours.map(t=>t+"Plus"),"19_TrueDamagePrismaticTour"].join(" "));
+  exclude("19_HeartsteelPrismaticTour 19_HeartsteelPrismaticTourPlus","Augment19_Heartsteel_SmallSquad");
+  exclude("Augment19_Heartsteel_SmallSquad","19_HeartsteelPrismaticTourPlus");
+  exclude("Augment19_Manager_ManagementTrack","Augment19_Manager_ManagementTrackPlus Augment19_Manager_StakeholderMeetingLate");
+  exclude("Augment19_Manager_StakeholderMeeting","Augment19_Manager_ManagementTrackPlus");
+  exclude("CookingPot","SpreadingRootsPlus TheTraitTreePlus");
+  exclude("SpreadingRoots SpreadingRootsPlus TheTraitTree TheTraitTreePlus","URF");
+  exclude("URF","TheTraitTreePlus");
+  exclude("TraitLadder","CursedCrown SpreadingRootsPlus TheTraitTreePlus VerticalityI VerticalityII VerticalityIII");
+
+  // Blind Boxes share display names across rounds. The DA_ IDs distinguish
+  // the five versions and also cover the Destiny / Supercombobulator pairs.
+  const secondDraw="VIPAccessPlus VIPAccessIIPlus SilverDestinyPlus GoldDestinyPlus PrismaticDestinyPlus PandorasBox";
+  const finalDraw="VIPAccessPlusPlus SilverDestinyPlusPlus";
+  exclude("VIPAccess VIPAccessII SilverDestiny GoldDestiny PrismaticDestiny",secondDraw+" "+finalDraw);
+  exclude(secondDraw,finalDraw);
+
+  // Economy, shop, bench and unit rewards.
+  exclude("AdvancedLoan","AdvancedLoanPlus");
+  exclude("Epoch","EpochPlus");
+  exclude("LevelUp","LateGameSpecialist");
+  exclude("HedgeFund Hustler","InvestedPlus InvestedPlusPlus");
+  exclude("InvestedPlus","InvestedPlusPlus");
+  exclude("TradeSector","TradeSectorPlus CommerceCore");
+  exclude("TradeSectorPlus","CommerceCore");
+  exclude("ShoppingSpree","TradeSectorPlus");
+  exclude("HeroicGrabBag","HeroicGrabBagPlus HeroicGrabBagPlusPlus");
+  exclude("HeroicGrabBagPlus","HeroicGrabBagPlusPlus");
+  exclude("BranchingOut","BranchingOutPlus");
+  exclude("ClearMind Cloning ClutteredMind Expedition","PandorasBench");
+  exclude("BuildABud DoubleTrouble WorththeWait WorththeWaitII","18_WeightTheWorth");
+  exclude("NoScoutNoPivot","Dummify PandorasBox Recombobulator");
+  exclude("Pinata","Dummify");
+  exclude("BonusGift","ConstructACompanion");
+  exclude("BonusGift BonusGiftPlus","ForgeAFriend MissedConnections");
+
+  // Items, anvils and dummies.
+  exclude("AllThatShimmers","AllThatShimmers+");
+  exclude("TacticiansKitchen","Royalties");
+  exclude("OneBuffTwoBuff","MaxBuild");
+  exclude("BoosterPackPlus","PlotArmor");
+  exclude("BandOfThieves","BandOfThievesIIPlus BandOfThievesIIPlusPlus");
+  exclude("BandOfThievesII","BandOfThieves BandOfThievesIIPlus BandOfThievesIIPlusPlus");
+  exclude("BandOfThievesIIPlus","BandOfThieves BandOfThievesIIPlusPlus");
+  exclude("ForgedInStrength LatentForge","NestingAnvils NestingAnvilsPlus PortableForge SweetTreats");
+  exclude("NestingAnvils","NestingAnvilsPlus PortableForge SweetTreats");
+  exclude("PortableForge","NestingAnvils NestingAnvilsPlus SweetTreats");
+  exclude("SweetTreats","NestingAnvilsPlus PortableForge");
+  exclude("Flexible","SalvageBinPlus TheTraitTreePlus URF");
+  exclude("Flexible Slammin PandorasItemsIIMinus","PandorasItemsI PandorasItemsIII PandorasItemsIIPlus PandorasItemsIIPlusPlus");
+  exclude("PandorasItemsIIMinus","SlamminPlus");
+  exclude("PandorasItemsI","PandorasItemsIII PandorasItemsIIPlus PandorasItemsIIPlusPlus SlamminPlus");
+  exclude("PandorasItemsIII","PandorasItemsI PandorasItemsIIPlus PandorasItemsIIPlusPlus SlamminPlus");
+  exclude("PandorasItemsIIPlus SlamminPlus","PandorasItemsI PandorasItemsIIPlusPlus");
+  exclude("CraftedCrafting","SalvageBinPlus");
+  exclude("DeadlierBlades DeadlierCaps","SalvageBinPlus SoloPlate SpiritOfRedemption");
+  // TFTIQ 19.2 omits Spirit Of Redemption for Heart Of Steel. Keep the
+  // narrower list while the two sources disagree on this specific pair.
+  exclude("HeartOfSteel","SalvageBinPlus SoloPlate");
+  exclude("SeraphimsStaff","SoloPlate SpiritOfRedemption");
+  exclude("SoloPlate","SpiritOfRedemption TwinGuardians");
+  exclude("SpiritOfRedemption","SoloPlate");
+  exclude("CryMeARiver PromisedProtection LuckyGloves","MakeshiftArmorI MakeshiftArmorII");
+  exclude("MakeshiftArmorI MakeshiftArmorII LuckyGloves","LuckyGlovesPlus");
+  exclude("MakeshiftArmorI MakeshiftArmorII GoodForSomethingI","CyberneticImplants_Gold CyberneticUplink_Gold");
+
+  // Combat and positioning.
+  exclude("CelestialBlessingI","CelestialBlessingII CelestialBlessingIII");
+  exclude("CelestialBlessingII","CelestialBlessingI CelestialBlessingIII");
+  exclude("CelestialBlessingIII","CelestialBlessingI CelestialBlessingII");
+  exclude("ElectrochargeI","ElectrochargeII");
+  exclude("ElectrochargeII","ElectrochargeI");
+  exclude("JeweledLotus_I","JeweledLotus_II");
+  exclude("JeweledLotus_II","JeweledLotus_I");
+  const duets="DangerousDuet DangerousDuetII DangerousDuetIII",hugs="GroupHugI GroupHugII";
+  exclude("BoxingLessons InfinityProtection GlassCannon_Gold GlassCannon_Silver HoldTheLine",duets+" "+hugs);
+  exclude(duets+" "+hugs,"BoxingLessons GlassCannon_Gold GlassCannon_Silver HoldTheLine");
+  exclude(duets,hugs);
+  exclude(hugs,duets);
+  exclude("GlassCannon_Gold","GlassCannon_Silver");
+  exclude("GlassCannon_Silver","GlassCannon_Gold");
+  exclude("HoldTheLine","TwinGuardians");
+  exclude("TwinGuardians","HoldTheLine");
+
+  // The guide defines availability (including the seven 2-1 hero augments).
+  // Preserve the pool's order so the same seed yields the same draw.
+  const byRound=new Map(),pool=catalog.guide.pool;
+  for(const [key,a] of Object.entries(pool)){
+    for(const round of a.rounds){
+      if(!byRound.has(round))byRound.set(round,[]);
+      byRound.get(round).push(key);
+    }
+  }
   function eligible(s){
     const round=stages[s.index]?.id;
     if(!stages[s.index]?.options)return [];
-    const used=Object.entries(s.picks).filter(([i])=>+i<s.index).map(([,n])=>n);
-    const blocked=new Set(used);
-    for(const group of exclusions)if(group.some(n=>used.includes(n)))for(const n of group)blocked.add(n);
-    return Object.keys(catalog.guide.pool).filter(n=>catalog.guide.pool[n].rounds.includes(round)&&!blocked.has(n));
+    const blocked=new Set();
+    for(const [index,key] of Object.entries(s.picks)){
+      const id=pool[key]?.id;
+      if(+index>=s.index||!id)continue;
+      blocked.add(id);
+      for(const other of exclusions.get(id)||[])blocked.add(other);
+    }
+    return (byRound.get(round)||[]).filter(key=>!blocked.has(pool[key].id));
   }
   // Shop rolls must not change PvE drops, augment choices or carousel contents.
   function stream(seed,salt){

@@ -54,12 +54,12 @@ test("new loot can change the top team",()=>{
   assert.notEqual(top(["暴风大剑","拳套"]),top(["无用大棒","女神之泪"]));
 });
 test("all S19 icons map to packaged PNGs and retain distinct IDs",()=>{
-  assert.equal(catalog.augments.length,349);
+  assert.equal(catalog.augments.length,358);
   const heroes=Object.values(catalog.heroes);
   assert.equal(new Set(heroes.map(h=>h.icon)).size,94);
-  assert.equal(new Set(catalog.augments.map(a=>a.id)).size,349);
+  assert.equal(new Set(catalog.augments.map(a=>a.id)).size,358);
   const paths=new Set([...heroes,...catalog.augments].map(h=>h.icon));
-  assert.equal(paths.size,354);
+  assert.equal(paths.size,363);
   for(const path of paths){
     const png=fs.readFileSync("outputs/tft-assist/"+path);
     assert.equal(png.readUInt32BE(0),0x89504e47);
@@ -83,9 +83,9 @@ test("all CN cores ship, with the original nine featured, ordered by strength at
 });
 test("every rated option can be reviewed at its listed stages, with no state mutation",()=>{
   const {pool,high}=catalog.guide;
-  assert.equal(Object.keys(pool).length,175);
+  assert.equal(Object.keys(pool).length,350);
   assert.equal(Object.values(pool).filter(a=>a.quality).length,high);
-  assert.equal(high,91);
+  assert.equal(high,154);
   for(const id of ["2-1","3-2","4-2"]){
     const base=until(lab.start(0),id);
     const offered=lab.offers(base);

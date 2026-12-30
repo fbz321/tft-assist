@@ -2,6 +2,7 @@
 import json
 import live_s19
 import assist_catalog
+import assist_augments
 import assist_opening
 import augment_guide
 import re
@@ -93,9 +94,12 @@ def package(data, archive=None):
         raise ValueError("S19 combat data does not match the champion list")
     for hero in data["heroes"].values():
         hero["stats"] = stats[hero["id"]]
-    augment_guide.report(data["guide"],data["meta"]["teams"],OUT)
+    equipment.update(assist_augments.extend(data))
+    assist_augments.report(data["guide"], OUT)
     paths = set(equipment) | {x["icon"] for x in [*data["heroes"].values(), *data["augments"]]}
     embedded = {}
+    icon_names = {}
+    aliases = {}
     (DEST / "icons").mkdir(exist_ok=True)
     for name in sorted(paths):
         raw = equipment.get(name)
@@ -104,7 +108,13 @@ def package(data, archive=None):
         if not valid(raw):
             raise ValueError(name)
         (DEST/name).write_bytes(raw)
-        embedded[name] = b64encode(raw).decode("ascii")
+        # Some distinct catalog paths contain byte-identical PNGs. Store
+        # their payload only once in the single-file HTML, preserving all keys.
+        if raw in icon_names:
+            aliases[name] = icon_names[raw]
+        else:
+            icon_names[raw] = name
+            embedded[name] = b64encode(raw).decode("ascii")
     if not archive:
         with ZipFile(OUT/"S19-Icons.zip","w",ZIP_DEFLATED) as z:
             for group, records in (("英雄", data["heroes"].items()),
@@ -118,7 +128,7 @@ def package(data, archive=None):
     styles = ["theme.css", "scoreboard.css", "hexcontext.css", "hexui.css"]
     scripts = ["loot.js", "timed.js", "rounds.js", "opening.js", "model.js", "rivals.js",
                "duel.js", "arena.js", "contest.js", "lobby.js", "scoreboard.js",
-               "valuation.js", "hexplan.js", "hexcontext.js", "hexui.js", "app.js"]
+               "augmentfit.js", "valuation.js", "hexplan.js", "hexcontext.js", "hexui.js", "app.js"]
     names = ["index.html", *styles, *scripts, "manifest.json", "open.js"]
     for name in names:
         copyfile(SOURCE/name, DEST/name)
@@ -129,7 +139,9 @@ def package(data, archive=None):
     for name in ["data.js", *scripts]:
         html = html.replace(f'<script src="{name}"></script>',
                             "<script>"+(DEST/name).read_text()+"</script>")
-    offline = "<script>globalThis.localArt="+json.dumps(embedded)+";</script>"
+    reuse = "".join(f"globalThis.localArt[{json.dumps(name)}]=globalThis.localArt[{json.dumps(source)}];"
+                    for name, source in aliases.items())
+    offline = "<script>globalThis.localArt="+json.dumps(embedded)+";"+reuse+"</script>"
     html = html.replace("<script>const catalog", offline+"<script>const catalog",1)
     (OUT/"TFT-Assist.html").write_text(html, encoding="utf8")
     (OUT/"TFT-Hextech.html").write_text(html.replace("<body>", '<body data-start="hex">', 1), encoding="utf8")

@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),vm=require("node:vm");
 const {test}=require("node:test");
-const src="data loot timed rounds opening model rivals duel arena contest lobby valuation".split(" ")
+const src="data loot timed rounds opening model rivals duel arena contest lobby augmentfit valuation".split(" ")
   .map(n=>fs.readFileSync("outputs/tft-assist/"+n+".js","utf8")).join("\n");
 const {lab,valuation}=vm.runInNewContext(src+";({lab,valuation})",{structuredClone});
 const at=(stage,scenario=0)=>({...lab.start(scenario),index:lab.stages.findIndex(r=>r.id===stage),
@@ -69,7 +69,7 @@ test("earlier development, pressure, resources and skill-crit overlap change the
 test("standalone grades follow the selected stage, with no assumed board",()=>{
   const early={...at("3-2"),ratingsOnly:true};
   const late={...at("4-2"),ratingsOnly:true};
-  assert.equal(score(early,"飞升"),59);
+  assert.equal(score(early,"飞升"),64);
   assert.equal(score(late,"飞升"),75);
   assert.equal(score({...late,hp:1,gold:3},"飞升"),75);
   assert.equal(score({...late,ratingsOnly:false,held:[],owned:{}},"飞升"),75);

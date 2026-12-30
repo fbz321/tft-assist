@@ -1,7 +1,6 @@
 // Comparable, bounded decision scores, not estimated win rates. Rate all
 // alternatives against the same hand before drawing the new shop or rewards.
 const valuation=(()=>{
-  const base={S:88,A:75,B:59,C:35,D:22};
   const {heroes,recipes}=catalog;
   const combat=new Set(["战力","续航","持久战","前排","后排","承伤","技能","近战","羁绊"]);
   const roles={法系:["法系","法战"],物理:["物理","攻速","近战"],攻速:["攻速"],近战:["近战","法战"],后排:["物理","攻速","法系"]};
@@ -82,8 +81,8 @@ const valuation=(()=>{
       add(stable?3:-16,stable?"有前后排和二星，较能承受停店":"当前阵容不稳，停店三轮无法补牌");
     }
     if(tag==="延迟收益"){
-      if(urgent||s.hp<=40)add(-23,"剩 "+s.hp+" 血，等孵化风险高");
-      else if(s.hp>=75)add(7,"还有 "+s.hp+" 血，能多留几轮等孵化");
+      if(urgent||s.hp<=40)add(-23,"剩 "+s.hp+" 血，等待奖励风险高");
+      else if(s.hp>=75)add(7,"还有 "+s.hp+" 血，有时间等待延迟奖励");
     }
     if(name==="8级D干的传说"&&s.level<8){
       const gap=opening.levelCost(s,8)-s.gold;
@@ -109,17 +108,19 @@ const valuation=(()=>{
     }
     const gear=gearGain(s,name,a);
     if(gear)add(6,gear);
+    augmentFit.adjust(s,name,a,ctx,add);
   }
 
   function compare(s,name,ctx){
     const a=lab.augments[name],advice=lab.advise(s,name);
     const factors=[];
-    let score=base[advice.grade];
+    let score=a.scores[opening.stage(s)];
     function add(delta,text){score+=delta;factors.push({delta,text})}
     if(!ctx){
-      if(a.conditional)add(-6,"需先确认专属条件或兑现时机");
+      if(a.conditional)add(-6,a.why);
     }else{
-      if(s.held.length?advice.tier===1&&("SA".includes(advice.grade)||a.conditional):a.conditional)score-=6;
+      if(s.held.length?advice.tier===1&&("SA".includes(advice.grade)||a.conditional):a.conditional)
+        add(-6,a.conditional?"专属条件或兑现时机仍需确认":advice.note);
       fitHand(s,name,a,advice,ctx,add);
     }
     const prior=Object.values(s.picks);
@@ -132,7 +133,7 @@ const valuation=(()=>{
       add(10,"能与已选强化的窃贼手套效果配合");
     const reasons=factors.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,3).map(f=>f.text);
     if(!reasons.length)reasons.push(ctx&&s.held.length&&advice.tier===1?advice.note:a.why);
-    return {score:Math.min(100,Math.max(0,score)),reasons,advice};
+    return {score:Math.min(100,Math.max(0,score)),reasons,advice,factors};
   }
 
   function evaluate(state,names){
