@@ -1,6 +1,8 @@
 """Generate an unpacked MV3 extension and a standalone offline preview."""
 import json
 import live_s19
+import assist_catalog
+import assist_opening
 import augment_guide
 import re
 from base64 import b64encode
@@ -9,7 +11,10 @@ import sqlite3
 from pathlib import Path
 from shutil import copyfile
 from zipfile import ZipFile, ZIP_DEFLATED
-from shop_s19 import LOCKED, Goal, Shop, roster
+from shop_s19 import LOCKED, Goal, Shop, roster, ODDS, COPIES
+from economy import Rules
+from dataclasses import asdict
+import argparse
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "extension"
@@ -74,41 +79,78 @@ def build():
         units = team["units"]
         if len(set(units)) != len(units) or set(units).difference(data["heroes"]):
             raise ValueError("Check S19 lineup: " + team["name"])
-    augment_guide.report(data["guide"],data["meta"]["teams"],OUT)
     benchmark(data["heroes"])
-    paths = {x["icon"] for x in [*data["heroes"].values(), *data["augments"]]}
+    package(data)
+
+
+def package(data, archive=None):
+    DEST.mkdir(exist_ok=True, parents=True)
+    data["rules"] = dict(**asdict(Rules()), odds=ODDS, copies=COPIES)
+    equipment = assist_catalog.extend(data)
+    data["opening"] = assist_opening.load(data)
+    stats = json.loads((ROOT / "data/S19/combat-19.2b.json").read_text(encoding="utf8"))
+    if set(stats) != {hero["id"] for hero in data["heroes"].values()}:
+        raise ValueError("S19 combat data does not match the champion list")
+    for hero in data["heroes"].values():
+        hero["stats"] = stats[hero["id"]]
+    augment_guide.report(data["guide"],data["meta"]["teams"],OUT)
+    paths = set(equipment) | {x["icon"] for x in [*data["heroes"].values(), *data["augments"]]}
     embedded = {}
     (DEST / "icons").mkdir(exist_ok=True)
     for name in sorted(paths):
-        raw = (ROOT/"data/raw"/name).read_bytes()
+        raw = equipment.get(name)
+        if raw is None:
+            raw = archive.read(name) if archive else (ROOT/"data/raw"/name).read_bytes()
         if not valid(raw):
             raise ValueError(name)
         (DEST/name).write_bytes(raw)
         embedded[name] = b64encode(raw).decode("ascii")
-    with ZipFile(OUT/"S19-Icons.zip","w",ZIP_DEFLATED) as z:
-        for group, records in (("英雄", data["heroes"].items()),
-                               ("海克斯", ((a["name"],a) for a in data["augments"]))):
-            for label, entry in records:
-                stem = re.sub(r'[\\/:*?"<>|]', "_", label+"__"+entry["id"])
-                z.write(DEST/entry["icon"], f"{group}/{stem}.png")
+    if not archive:
+        with ZipFile(OUT/"S19-Icons.zip","w",ZIP_DEFLATED) as z:
+            for group, records in (("英雄", data["heroes"].items()),
+                                   ("装备", data["items"].items()),
+                                   ("海克斯", ((a["name"],a) for a in data["augments"]))):
+                for label, entry in records:
+                    stem = re.sub(r'[\\/:*?"<>|]', "_", label+"__"+entry["id"])
+                    z.write(DEST/entry["icon"], f"{group}/{stem}.png")
     script = "const catalog = "+json.dumps(data,ensure_ascii=False).replace("<","\\u003c")+";\n"
     (DEST/"data.js").write_text(script, encoding="utf8")
-    names = ["index.html","theme.css","model.js","app.js","manifest.json","open.js"]
+    styles = ["theme.css", "scoreboard.css", "hexcontext.css", "hexui.css"]
+    scripts = ["loot.js", "timed.js", "rounds.js", "opening.js", "model.js", "rivals.js",
+               "duel.js", "arena.js", "contest.js", "lobby.js", "scoreboard.js",
+               "valuation.js", "hexplan.js", "hexcontext.js", "hexui.js", "app.js"]
+    names = ["index.html", *styles, *scripts, "manifest.json", "open.js"]
     for name in names:
         copyfile(SOURCE/name, DEST/name)
     html = (SOURCE/"index.html").read_text()
-    html = html.replace('<link rel="stylesheet" href="theme.css">',
-                        '<style>'+(SOURCE/"theme.css").read_text()+'</style>')
-    for name in ["data.js","model.js","app.js"]:
+    for name in styles:
+        html = html.replace(f'<link rel="stylesheet" href="{name}">',
+                            '<style>'+(SOURCE/name).read_text()+'</style>')
+    for name in ["data.js", *scripts]:
         html = html.replace(f'<script src="{name}"></script>',
                             "<script>"+(DEST/name).read_text()+"</script>")
     offline = "<script>globalThis.localArt="+json.dumps(embedded)+";</script>"
     html = html.replace("<script>const catalog", offline+"<script>const catalog",1)
     (OUT/"TFT-Assist.html").write_text(html, encoding="utf8")
+    (OUT/"TFT-Hextech.html").write_text(html.replace("<body>", '<body data-start="hex">', 1), encoding="utf8")
     with ZipFile(OUT/"TFT-Assist-MV3.zip","w",ZIP_DEFLATED) as z:
         for name in names+["data.js"]+sorted(paths):
             z.write(DEST/name,name)
 
 
+def from_snapshot():
+    """Rebuild the UI from the repository's catalog without a private SQLite export."""
+    with ZipFile(ROOT/"downloads/TFT-Assist-MV3.zip") as archive:
+        script = archive.read("data.js").decode("utf8").strip()
+        if not script.startswith("const catalog = ") or not script.endswith(";"):
+            raise ValueError("unexpected catalog wrapper")
+        package(json.loads(script[len("const catalog = "):-1]), archive)
+
+
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--snapshot", action="store_true", help="reuse the bundled S19 catalog")
+    if parser.parse_args().snapshot:
+        from_snapshot()
+    else:
+        build()

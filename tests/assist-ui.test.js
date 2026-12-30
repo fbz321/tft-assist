@@ -1,40 +1,53 @@
 const {JSDOM}=require("jsdom");
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const html=require("node:fs").readFileSync("outputs/TFT-Assist.html","utf8");
-function boot(saved){
+const html=require("node:fs").readFileSync("outputs/TFT-Assist.html","utf8")
+  // PNG contents are checked separately. Avoid parsing 13 MB per DOM fixture.
+  .replace(/<script>globalThis.localArt=.*?<\/script>/,"");
+// Build archived fixtures independently of the default, randomized UI.
+const vm=require("node:vm");
+const core=["data.js","loot.js","timed.js","rounds.js","opening.js","model.js","rivals.js","duel.js","arena.js","contest.js","lobby.js","scoreboard.js"].map(n=>require("node:fs").readFileSync("outputs/tft-assist/"+n,"utf8")).join("\n");
+const lab=vm.runInNewContext(core+";lab",{structuredClone});
+function preset(scenario=0,index=3,seed=1907){
+  return boot(JSON.stringify({s:lab.start(scenario,index,seed),custom:[],historyStack:[]}));
+}
+function boot(saved,storageKey="tft-assist-lab-2"){
   const dom=new JSDOM(html,{url:"https://local.invalid/",runScripts:"dangerously",beforeParse(w){
     w.URL.createObjectURL=()=> "blob:test"; w.atob=raw=>Buffer.from(raw,"base64").toString("latin1"); w.structuredClone=structuredClone;
     w.scrollTo=()=>{};
     w.confirm=()=>true;
     w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
-    w.HTMLDialogElement.prototype.close=function(){this.open=false};
-    if(saved)w.localStorage.setItem("tft-assist-lab-1",saved);
+    w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event("close"))};
+    if(saved)w.localStorage.setItem(storageKey,saved);
   }});
   const get=q=>dom.window.document.querySelector(q);
   const click=(a,v)=>{const b=get('[data-act="'+a+'"]'+(v?'[data-val="'+v+'"]':''));
     assert.ok(b&&!b.disabled,a+" "+v);b.click()};
-  return {get,click,read:()=>dom.window.localStorage.getItem("tft-assist-lab-1")};
+  return {get,click,read:()=>dom.window.localStorage.getItem("tft-assist-lab-2")};
 }
-test("choose augment, craft, undo, reload, switch scenario and finish",()=>{
-  const {get,click,read}=boot();
+test("choose augment, craft, undo, reload, load previous exercises and finish",()=>{
+  const {get,click,read}=preset();
   assert.ok(get("h1").textContent.includes("2-1"));
   assert.ok(get('[data-act="next"]').disabled);
   click("pick","DD街区");click("craft","大天使之杖");
   assert.equal(JSON.parse(read()).s.bag.length,1);
   click("undo");assert.equal(JSON.parse(read()).s.bag.length,3);
-  click("next");assert.match(boot(read()).get("h1").textContent,/2-7/);
+  click("next");click("win");assert.match(boot(read()).get("h1").textContent,/2-2/);
   for(let i=0;i<3;i++){
-    click("restart");click("scenario",String(i));
-    for(let k=0;k<11;k++){
+    const {get,click}=preset(i,0);
+    for(let k=0;k<38;k++){
       if(get(".aug"))click("pick");
-      click("next");
+      if(get('[data-act="take"]'))click("take");
+      else{
+        click("next");
+        if(get('dialog[open] [data-act="win"]'))click("win");
+      }
     }
     assert.match(get("h1").textContent,/路线回顾/);
   }
 });
 test("create, edit, pin, delete and reload",()=>{
-  const {get,click,read}=boot();
+  const {get,click,read}=preset();
   click("new");click("add","霞");click("add","盖伦");click("add","阿狸");click("lead","阿狸");click("save");
   const saved=JSON.parse(read());
   assert.equal(saved.custom[0].units[0],"阿狸");
@@ -45,9 +58,9 @@ test("create, edit, pin, delete and reload",()=>{
   assert.equal(JSON.parse(again.read()).custom.length,0);
 });
 test("art gallery, search and enlarged image",()=>{
-  const {get,click}=boot();
+  const {get,click}=preset();
   assert.ok(get(".crest .sigil"));
-  assert.ok(get(".board .portrait"));
+  assert.ok(get(".prior-hand .portrait"));
   click("atlas","augments");
   assert.equal(get(".atlas").children.length,349);
   const input=get("#filterArt");
@@ -62,8 +75,10 @@ test("art gallery, search and enlarged image",()=>{
   assert.equal(get("#roster").querySelectorAll(".portrait").length,94);
 });
 test("public stats stay with presets, copied teams remain manual and old locks expire",()=>{
-  const {get,click,read}=boot();
+  const {get,click,read}=preset();
   click("library");
+  assert.equal(get(".qualified").children.length,27);
+  click("scope","featured");
   assert.equal(get(".qualified").children.length,9);
   assert.match(get(".qualified .stats").textContent,/117.56.*52.1%.*17.2%.*4.4%/);
   click("edit","t4");click("save");
@@ -78,10 +93,14 @@ test("public stats stay with presets, copied teams remain manual and old locks e
   assert.equal(JSON.parse(restored.read()).custom.length,1);
 });
 test("three grades, quality pool, custom options, preview, pin and undo",()=>{
-  const {get,click,read}=boot();
+  const {get,click,read}=preset();
   const cards=get(".augs");
   assert.deepEqual(Array.from(cards.querySelectorAll(".verdict"),b=>b.textContent),["优先拿","看条件","看条件"]);
-  for(const card of cards.children)assert.ok(card.querySelector(".route .portrait"));
+  assert.equal(get(".peek,.shop,.buy-hint"),null);
+  assert.match(get(".before-choice").textContent,/先选强化，再看本轮商店/);
+  assert.equal(get(".target-board"),null);
+  assert.equal(cards.firstElementChild.querySelector(".route"),null);
+  assert.match(cards.firstElementChild.querySelector(".paths").textContent,/先看已有持牌/);
   click("shortlist");click("poolStage","4-2");
   assert.ok(get("#qualityPool").children.length>0);
   for(const row of get("#qualityPool").children)assert.match(row.textContent.trim(),/^[SA] ·/);
@@ -98,7 +117,7 @@ test("three grades, quality pool, custom options, preview, pin and undo",()=>{
   get("#applyPicks").click();
   assert.deepEqual(JSON.parse(read()).s.offers[3],["克隆","对冲基金","升级咯！"]);
   click("pick","克隆");
-  assert.ok(get(".chosen .route")&&!get('[data-act="offers"]'));
+  assert.ok(get(".chosen .paths")&&!get('[data-act="offers"]'));
   click("undo");
   assert.equal(get(".aug h3").textContent,"克隆");
   click("undo");
@@ -106,15 +125,407 @@ test("three grades, quality pool, custom options, preview, pin and undo",()=>{
 });
 
 test("DD is conditional before direction and prioritized on matching CN rerolls",()=>{
-  const {get,click}=boot();
+  const {get,click}=preset();
   const dd=()=>get('[data-act="pick"][data-val="DD街区"]');
   assert.match(dd().textContent,/看条件/);
   assert.match(dd().textContent,/非主流奇亚娜/);
   assert.match(dd().textContent,/护卫贾克斯/);
   click("library");click("focus","t6");
-  assert.equal(dd().querySelector(".verdict").textContent,"优先拿");
+  assert.equal(dd().querySelector(".verdict").textContent,"看条件");
   assert.match(dd().querySelector(".route").textContent,/护卫贾克斯.*77 分/);
   click("pick","DD街区");
-  assert.equal(get(".board .unit b").textContent,"贾克斯");
+  assert.equal(get(".target-board .unit b").textContent,"贾克斯");
+  assert.doesNotMatch(get(".decision").textContent,/贾克斯/);
+  assert.doesNotMatch(get(".live").textContent,/贾克斯/);
   assert.match(get(".method").textContent,/轮次评级/);
+});
+
+test("shop, lock, damage validation, receipts, death, undo and replay",()=>{
+  const {get,click,read}=preset();
+  const state=()=>JSON.parse(read()).s;
+  click("pick","DD街区");
+  assert.equal(state().gold,22);
+  const first=state().shop[0];
+  click("buy","0");
+  assert.equal(state().shop[0],null);
+  click("sell",first);
+  assert.equal(state().gold,22);
+  click("xp");click("lock");click("next");
+  get("#damage").value="-1";click("loss");
+  assert.match(get("#warning").textContent,/整数/);
+  get("#damage").value="9";click("loss");
+  assert.equal(state().hp,91);
+  assert.equal(state().shop[0],null);
+  assert.equal(state().free,1);
+  click("ledger");
+  assert.match(get("#editor").textContent,/2-1 战败.*9 血.*基础 \+4.*利息 \+1/);
+  click("close");
+  const cash=state().gold;
+  click("roll");const shop=state().shop;
+  assert.equal(state().gold,cash);
+  click("undo");click("roll");assert.deepEqual(state().shop,shop);
+  click("next");get("#damage").value="100";click("loss");
+  assert.match(get("h1").textContent,/回顾/);
+  assert.ok(!get(".shop"));
+  click("undo");assert.equal(state().hp,91);
+});
+test("old saves keep custom teams without reusing obsolete checkpoint numbers",()=>{
+  const legacy={s:{index:8,scenario:2},custom:[{id:"u7",name:"过渡",units:["霞","盖伦"],level:7}]};
+  const {get,click,read}=boot(JSON.stringify(legacy),"tft-assist-lab-1");
+  assert.match(get("h1").textContent,/1-2/);
+  assert.match(get(".notice").textContent,/保留/);
+  click("next");
+  assert.deepEqual(JSON.parse(read()).custom,legacy.custom);
+});
+
+test("equipment atlas, reverse lookup, item category filter and crafting",()=>{
+  const {get,click,read}=preset();
+  click("pick","DD街区");
+  click("atlas","items");
+  assert.equal(get(".atlas").children.length,172);
+  const kind=get("#itemKind"),q=get("#filterArt");
+  kind.value="散件";kind.onchange();
+  assert.equal(get(".atlas").children.length,10);
+  click("enlarge","DA_Component_NeedlesslyLargeRod");
+  assert.equal(get(".item-zoom").querySelectorAll(".pair").length,10);
+  assert.match(get(".item-zoom").textContent,/大天使之杖/);
+  get(".item-zoom button").click();
+  kind.value="纹章";kind.onchange();
+  assert.equal(get(".atlas").children.length,22);
+  kind.value="光明";kind.onchange();
+  assert.equal(get(".atlas").children.length,36);
+  get(".atlas .art").click();
+  assert.match(get(".item-zoom").textContent,/对应普通装备/);
+  get(".item-zoom button").click();
+  kind.value="";q.value="无用大棒";q.oninput();
+  assert.equal(get(".atlas").children.length,11);
+  get('.atlas [data-val="DA_ArchangelsStaff"]').click();
+  assert.equal(get(".item-zoom .formula").querySelectorAll(".item").length,2);
+  assert.match(get(".item-zoom").textContent,/散件已齐/);
+  get(".item-zoom button").click();
+  click("close");click("craft","大天使之杖");
+  assert.equal(get(".equipped .item").title,"大天使之杖");
+  assert.equal(JSON.parse(read()).s.bag.length,1);
+});
+test("search, compare, adopt and undo a variant without buying any units",()=>{
+  const {get,click,read}=preset();
+  click("pick","DD街区");click("buy","0");
+  const before=JSON.parse(read()).s;
+  click("library");
+  const q=get("#teamSearch");q.value="护卫贾克斯";q.oninput();
+  assert.equal(get(".qualified").children.length,1);
+  get('.qualified [data-act="variants"]').click();
+  click("compare","t6-v2");
+  assert.match(get(".out").textContent,/萨勒芬妮/);
+  assert.match(get(".in").textContent,/烈娜塔.*巴德/);
+  assert.equal(get("#comparison .stats"),null);
+  assert.match(get(".trait-info").textContent,/古典乐 1 → 2/);
+  click("backList");
+  assert.equal(get("#teamSearch").value,"护卫贾克斯");
+  get('.qualified [data-act="variants"]').click();
+  click("compare","t6-v2");click("focus","t6-v2");
+  assert.deepEqual(JSON.parse(read()).s,{...before,focus:"t6-v2"});
+  assert.match(get(".grid .active").textContent,/古典乐双核/);
+  const restored=boot(read());
+  assert.match(restored.get(".grid").textContent,/古典乐双核/);
+  restored.click("next");restored.click("win");
+  assert.equal(JSON.parse(restored.read()).s.focus,"t6-v2");
+  click("undo");assert.deepEqual(JSON.parse(read()).s,before);
+});
+test("copying a variant strips attribution, ranking metadata and parent linkage",()=>{
+  const {get,click,read}=preset();
+  click("library");get('.qualified [data-act="variants"][data-val="tc24"]').click();
+  click("edit","tc24-v1");click("save");
+  const t=JSON.parse(read()).custom[0];
+  assert.deepEqual(Object.keys(t).sort(),["id","level","name","units"]);
+  assert.equal(t.units.length,8);
+  assert.match(get(".grid .active").textContent,/自建队伍/);
+});
+
+test("paired Jax opener, frozen 2-1 preview, scout effects and manual unlock",()=>{
+  let {get,click,read}=preset(3);
+  const dd=()=>get('[data-val="DD街区"] .verdict');
+  assert.equal(dd().textContent,"优先拿");
+  assert.equal(get(".target-board"),null);
+  click("pick","DD街区");
+  assert.match(get(".decision").textContent,/追三/);
+  click("sell","贾克斯");
+  assert.doesNotMatch(get(".decision").textContent,/追三/);
+  assert.match(dd().textContent,/优先拿/);
+  click("undo");
+  click("settings");get('[data-outside="贾克斯"]').value=3;click("scout");
+  assert.doesNotMatch(get(".decision").textContent,/追三/);
+  click("undo");
+  assert.match(get(".decision").textContent,/追三/);
+  ({get,click,read}=preset(4));click("pick","刷新.exe");
+  assert.doesNotMatch(get(".decision").textContent,/追三/);
+  click("settings");click("unlock","可酷伯");click("roll");
+  assert.equal(JSON.parse(read()).s.shop[4],"可酷伯");
+  assert.match(get(".decision").textContent,/吉格斯/);
+});
+test("drill branches can be inspected in the ledger and do not pin a final team",()=>{
+  const {get,click,read}=preset();
+  click("library");click("drills");click("drill","德莱文 贪财");
+  const a=JSON.parse(read()).s;
+  assert.equal(a.gold,73);
+  assert.match(get(".decision").textContent,/德莱文/);
+  click("ledger");assert.match(get("#editor").textContent,/贪财/);click("close");
+  click("library");click("drills");click("drill","德莱文 三幻神");
+  const b=JSON.parse(read()).s;
+  assert.deepEqual(b.owned,a.owned);
+  assert.equal(b.focus,"");
+  assert.equal(get(".target-board"),null);
+  assert.match(get(".ranklist").textContent,/经济或刷新强化尚缺/);
+  click("enlarge","DA_InfinityEdge");
+  assert.match(get(".item-evidence").textContent,/国服常用携带者.*五服装备榜/s);
+});
+
+test("separate opener library ranks owned units first and never changes the practice state",()=>{
+  const {get,click,read}=preset();
+  click("pick","DD街区");
+  const saved=read();
+  click("earlyBoards");
+  assert.equal(get(".qualified").children.length,80);
+  const counts=Array.from(get(".qualified").children,row=>+row.querySelector("em").textContent.match(/\d/)[0]);
+  assert.deepEqual(counts,counts.slice().sort((a,b)=>b-a));
+  const input=get("#teamSearch");input.value="护卫";input.oninput();
+  assert.ok(get(".qualified").children.length>0&&get(".qualified").children.length<80);
+  assert.match(get(".transition").textContent,/五级可补/);
+  assert.equal(get('.qualified [data-act="focus"]'),null);
+  assert.equal(get('.transition .stats'),null);
+  click("close");
+  assert.equal(read(),saved);
+});
+
+test("2-1 and undo show only earlier holdings and reveal buying opportunities after the choice",()=>{
+  const {get,click,read}=preset(2,3,3);
+  const advice=()=>get('[data-val="DD街区"] .evidence').textContent;
+  const savedAdvice=advice();
+  assert.equal(get(".shop,.peek,.buy-hint"),null);
+  assert.doesNotMatch(get(".ranklist").textContent,/店内|买下/);
+  click("earlyBoards");
+  assert.doesNotMatch(get(".qualified").textContent,/店内可补/);
+  click("close");
+  const prior=JSON.parse(read());
+  assert.equal(prior.s.shop.length,0);
+  click("pick","DD街区");
+  const after=JSON.parse(read()).s;
+  assert.equal(get(".shop").children.length,5);
+  assert.ok(after.shop.includes("贾克斯"));
+  assert.match(get(".ranklist").textContent,/买下贾克斯/);
+  assert.equal(advice(),savedAdvice);
+  click("undo");
+  assert.equal(get(".shop,.peek,.buy-hint"),null);
+  assert.equal(advice(),savedAdvice);
+  assert.equal(JSON.parse(read()).s.shop.length,0);
+  click("pick","DD街区");
+  assert.deepEqual(JSON.parse(read()).s.shop,after.shop);
+  // Pending 0.8.0 saves could contain pre-generated cards, also inside undo.
+  prior.s.shop=after.shop;
+  prior.historyStack.push(prior.s);
+  const old=boot(JSON.stringify(prior));
+  old.click("undo");
+  assert.equal(JSON.parse(old.read()).s.shop.length,0);
+  assert.equal(old.get(".shop,.peek,.buy-hint"),null);
+  assert.equal(old.get('[data-val="DD街区"] .evidence').textContent,savedAdvice);
+});
+
+test("fresh UI and restart go straight to 1-2 with a single random starter, without choosing a team",()=>{
+  const {get,click,read}=boot();
+  const state=()=>JSON.parse(read()).s;
+  const init=state();
+  assert.equal(init.mode,"random");
+  assert.equal(init.focus,"");
+  assert.equal(init.index,0);
+  assert.match(get("h1").textContent,/1-2/);
+  assert.equal(get(".starter .portrait").title,init.starter);
+  assert.equal(get(".market,.augs,.ranklist,.target-board,.scenario-grid,[data-act='scenario']"),null);
+  assert.deepEqual(JSON.parse(boot(read()).read()).s,init);
+  click("next");
+  click("restart");
+  assert.equal(state().index,0);
+  assert.equal(state().log.length,0);
+  assert.equal(get("dialog[open]"),null);
+  assert.equal(state().held.length,1);
+  click("undo");
+  assert.equal(state().index,1);
+  assert.equal(state().initialSeed,init.initialSeed);
+});
+test("1-2 reward receipt, early shop and lock, 2-1 choice, saved replay and carousel",()=>{
+  const {get,click,read}=boot();
+  const state=()=>JSON.parse(read()).s;
+  click("ledger");get("#seed").value=3;click("reseed");
+  click("next");
+  const start=state();
+  assert.match(get(".receipt").textContent,/1-2.*布隆.*暴风大剑.*法球金币 \+3.*基础 \+2/);
+  assert.equal(get(".shop").children.length,5);
+  assert.ok(get(".shop .target"));
+  assert.ok(get(".buy-hint"));
+  assert.equal(get(".ranklist,.target-board"),null);
+  get(".shop .target").click();
+  assert.equal(state().gold,start.gold-1);
+  click("undo");assert.deepEqual(state(),start);
+  click("next");click("buy","0");click("lock");
+  const previous=state();
+  click("next");
+  assert.match(get("h1").textContent,/2-1/);
+  assert.equal(get(".augs").children.length,3);
+  assert.equal(get(".shop,.buy-hint"),null);
+  const pending=state();
+  assert.deepEqual(pending.shop,[]);
+  assert.deepEqual(pending.carriedShop,previous.shop);
+  click("pick");
+  assert.deepEqual(state().shop,previous.shop);
+  click("undo");
+  assert.deepEqual(state(),pending);
+  click("pick");
+  for(let i=0;i<3;i++){click("next");click("win")}
+  assert.equal(get(".carousel-grid").children.length,9);
+  assert.equal(get(".shop"),null);
+  const pick=state().carousel[0];
+  click("take");
+  assert.deepEqual(state().log.at(-1).units,[pick.unit]);
+  assert.ok(state().bag.includes(pick.item));
+  click("ledger");get("#seed").value=3;click("reseed");click("next");
+  assert.deepEqual(state(),start);
+});
+test("random battle field, stored report, undo, empty board and manual damage helper",()=>{
+  let s=lab.randomStart(3);
+  for(let i=0;i<3;i++)s=lab.advance(s);
+  const {get,click,read}=boot(JSON.stringify({s,custom:[],historyStack:[]}));
+  click("pick");click("next");
+  const prior=read();
+  assert.ok(get("#field .fighter"));
+  assert.doesNotMatch(get("#editor").textContent,/陪练 [1-7]/);
+  get("#survivors").value="3";get("#survivors").onchange();
+  assert.equal(get("#damage").value,"5");
+  assert.equal(read(),prior);
+  get("#simulate").click();
+  const played=JSON.parse(read()).s;
+  assert.match(get("#editor").textContent,/2-1 · 推演战报/);
+  assert.equal(played.index,4);
+  assert.ok(played.log.at(-1).battle);
+  click("close");
+  const restored=boot(read());
+  restored.click("ledger");
+  restored.get('#editor [data-act="report"]').click();
+  assert.match(restored.get("#editor").textContent,/陪练 [1-7]/);
+  restored.get('#editor [data-act="ledger"]').click();
+  assert.match(restored.get("#editor").textContent,/逐轮账本/);
+  click("undo");click("next");
+  get("#simulate").click();
+  assert.deepEqual(JSON.parse(read()).s,played);
+  click("close");click("undo");click("next");
+  while(get('[data-field][aria-pressed="true"]'))get('[data-field][aria-pressed="true"]').click();
+  get("#simulate").click();
+  assert.equal(JSON.parse(read()).s.log.at(-1).battle.home.cards.length,0);
+  assert.equal(JSON.parse(read()).s.log.at(-1).result,"loss");
+});
+
+test("eight live seats, pending shop privacy, dynamic odds, per-seat damage, and reloaded undo",()=>{
+  const {click,get,read}=boot();
+  click("ledger");get("#seed").value="3";click("reseed");
+  const seats=()=>get(".sc-strip .sc-seats").children;
+  assert.equal(seats().length,8);
+  click("next");click("next");click("next");
+  const pending=read();
+  click("pool");
+  assert.equal(get(".pool-metrics"),null);
+  assert.match(get("#poolReadout").textContent,/先选强化/);
+  click("close");click("settings");
+  assert.equal(get("[data-outside]"),null);
+  click("close");
+  assert.equal(read(),pending);
+  click("pick");
+  const prior=JSON.parse(read()).s;
+  click("pool");
+  get("#poolHero").value="吉格斯";get("#poolHero").oninput();
+  get("#poolBudget").value="30";get("#poolBudget").oninput();
+  assert.match(get(".pool-metrics").textContent,/下一刷有牌/);
+  assert.match(get("#poolReadout").textContent,/其他货架/);
+  assert.deepEqual(JSON.parse(read()).s,prior);
+  click("close");click("next");
+  get("#damage").value="7";click("loss");
+  assert.match(seats()[0].textContent,/93.*−7/);
+  click("lobby","8");
+  assert.equal(get(".sc-history tbody").children.length,4);
+  get('.sc-panel [data-act="lobby"][data-val="0"]').click();
+  assert.match(get(".sc-fights tbody").textContent,/手填 7/);
+  const other=JSON.parse(read()).s.log.at(-1).table[0].opponent;
+  get('.sc-panel [data-act="lobby"][data-val="'+other+'"]').click();
+  assert.match(get(".sc-fights tbody").textContent,/我方 · 胜/);
+  assert.ok(get(".sc-roster"));
+  const back=boot(read());
+  back.click("undo");
+  assert.deepEqual(JSON.parse(back.read()).s,prior);
+  back.click("undo");
+  assert.deepEqual(JSON.parse(back.read()).s,JSON.parse(pending).s);
+});
+
+test("direct assistant rerolls one recorded option at a time without changing the simulated game",()=>{
+  const {click,get,read}=boot(),simulation=read();
+  const body=()=>get(".hx-main").textContent;
+  click("hex-open");
+  const input=n=>get('.choicegrid button[data-name="'+n+'"]').click();
+  input("潘朵拉的装备 II");
+  click("hex-context");
+  get(".hc-cancel").click();
+  assert.match(get(".slots").textContent,/潘朵拉/);
+  input("时间跳跃");input("DD街区");
+  get("#applyPicks").click();
+  assert.match(body(),/刷右格.*时间跳跃/);
+  assert.equal(get(".hx-best strong").textContent,"时间跳跃");
+  click("hex-context");
+  for(const n of ["贾克斯","贾克斯","内瑟斯","莉莉娅","锁子甲","反曲之弓","暴风大剑"])
+    get('[data-add="'+n+'"]').click();
+  get(".hc [type=submit]").click();
+  assert.match(body(),/刷中格.*DD街区/);
+  assert.match(get(".hx-best .hx-reasons").textContent,/贾克斯/);
+  click("hex-record","1");input("贪财");
+  assert.match(get(".hx-trace").textContent,/时间跳跃 → 贪财/);
+  assert.match(body(),/2 格可刷/);
+  assert.equal(get('[data-act="hex-record"][data-val="1"]'),null);
+  click("hex-random","0");
+  const trace=get(".hx-trace").textContent;
+  click("hex-undo");click("hex-random","0");
+  assert.equal(get(".hx-trace").textContent,trace);
+  click("hex-pick","2");click("hex-forward");
+  assert.match(get(".hx-context").textContent,/3-2.*DD街区/s);
+  assert.equal(get('[data-name="DD街区+"]'),null);
+  assert.equal(read(),simulation);
+});
+test("already used slots and unknown discards are carried into assistant advice",()=>{
+  const {click,get}=boot();
+  click("hex-open");
+  for(const n of ["时间跳跃","DD街区","贪财"])get('.choicegrid [data-name="'+n+'"]').click();
+  const [left,middle]=get(".hx-prior").querySelectorAll("select");
+  left.value="?";left.onchange();
+  middle.value="潘朵拉的装备 II";middle.onchange();
+  get("#applyPicks").click();
+  assert.match(get(".hx-trace").textContent,/原项未知.*潘朵拉/);
+  assert.match(get(".hx-advice").textContent,/1 格可刷/);
+  click("hex-record","2");
+  assert.equal(get('.choicegrid [data-name="潘朵拉的装备 II"]'),null);
+  get('.choicegrid button').click();
+  assert.match(get(".hx-advice").textContent,/直接选|并列首选/);
+  assert.equal(get('.hx-buttons'),null);
+  click("hex-undo");click("hex-undo");
+  assert.match(get(".slots").textContent,/DD街区/);
+  assert.equal(get(".hx-prior select").value,"?");
+});
+test("recorded refresh in simulation locks editing until undo and preserves the chosen history",()=>{
+  const {click,get,read}=preset();
+  const initial=read();
+  click("hex-enter","0");
+  get('.choicegrid [data-name="贪财"]').click();
+  assert.equal(get('[data-act="offers"]'),null);
+  assert.equal(get('.shop'),null);
+  const restored=boot(read());
+  assert.match(restored.get('.hx-trace').textContent,/潘朵拉.*贪财/);
+  restored.click("pick","贪财");
+  assert.match(restored.get('.selected .hx-trace').textContent,/潘朵拉.*贪财/);
+  assert.ok(restored.get('.shop'));
+  click("undo");
+  assert.deepEqual(JSON.parse(read()).s,JSON.parse(initial).s);
+  assert.ok(get('[data-act="offers"]'));
 });

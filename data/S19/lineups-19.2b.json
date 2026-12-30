@@ -1,0 +1,2132 @@
+{
+  "patch": "19.2b",
+  "teams": [
+    {
+      "id": "t3",
+      "name": "国风霞",
+      "units": [
+        "霞",
+        "孙悟空",
+        "蕾欧娜",
+        "迦娜",
+        "李青",
+        "蒙多医生"
+      ],
+      "level": 8,
+      "meta": {
+        "top": 52.1,
+        "win": 17.2,
+        "score": 117.56,
+        "pick": 4.4,
+        "url": "https://hexdata.com.cn/tft/comp/c01",
+        "tier": "A",
+        "gear": [
+          [
+            "无尽之刃",
+            "朔极之矛",
+            "最后的轻语"
+          ],
+          [
+            "石像鬼石板甲",
+            "狂徒铠甲",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc02",
+      "name": "泽丽",
+      "units": [
+        "泽丽",
+        "芮尔",
+        "蕾欧娜",
+        "蒙多医生",
+        "崔斯特",
+        "努努和威朗普"
+      ],
+      "level": 9,
+      "meta": {
+        "top": 49.8,
+        "win": 18.0,
+        "score": 117.36,
+        "pick": 1.3,
+        "url": "https://hexdata.com.cn/tft/comp/c02",
+        "tier": "B",
+        "gear": [
+          [
+            "无尽之刃",
+            "朔极之矛",
+            "最后的轻语"
+          ],
+          [
+            "石像鬼石板甲",
+            "狂徒铠甲",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t6",
+      "name": "护卫贾克斯",
+      "units": [
+        "贾克斯",
+        "内瑟斯",
+        "莉莉娅",
+        "凯南",
+        "萨勒芬妮",
+        "奎桑提",
+        "蕾欧娜"
+      ],
+      "level": 6,
+      "meta": {
+        "top": 55.4,
+        "win": 15.5,
+        "score": 116.08,
+        "pick": 5.3,
+        "url": "https://hexdata.com.cn/tft/comp/c04",
+        "tier": "S",
+        "gear": [
+          [
+            "泰坦的坚决",
+            "朔极之矛",
+            "饮血剑"
+          ],
+          [
+            "狂徒铠甲",
+            "振奋盔甲",
+            "石像鬼石板甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tJ",
+      "name": "古典乐烬",
+      "units": [
+        "烬",
+        "锤石",
+        "内瑟斯",
+        "卢锡安",
+        "加里奥",
+        "奎桑提",
+        "梅尔",
+        "弗拉基米尔"
+      ],
+      "level": 8,
+      "meta": {
+        "top": 55.8,
+        "win": 15.0,
+        "score": 114.96,
+        "pick": 6.3,
+        "url": "https://hexdata.com.cn/tft/comp/c34",
+        "tier": "S",
+        "gear": [
+          [
+            "无尽之刃",
+            "最后的轻语",
+            "死亡之刃"
+          ],
+          [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "冕卫"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t7",
+      "name": "非主流奇亚娜",
+      "units": [
+        "奇亚娜",
+        "古拉加斯",
+        "凯南",
+        "伊芙琳",
+        "艾克",
+        "格雷福斯",
+        "阿萝拉"
+      ],
+      "level": 6,
+      "meta": {
+        "top": 57.1,
+        "win": 13.9,
+        "score": 113.0,
+        "pick": 4.0,
+        "url": "https://hexdata.com.cn/tft/comp/c36",
+        "tier": "S",
+        "gear": [
+          [
+            "夜之锋刃",
+            "正义之手",
+            "死亡之刃"
+          ],
+          [
+            "薄暮法袍",
+            "石像鬼石板甲",
+            "日炎斗篷"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tM",
+      "name": "五杀乐队莫德凯撒",
+      "units": [
+        "莫德凯撒",
+        "约里克",
+        "奥拉夫",
+        "纳尔",
+        "卡尔萨斯",
+        "佛耶戈",
+        "凯尔"
+      ],
+      "level": 9,
+      "meta": {
+        "top": 56.8,
+        "win": 13.7,
+        "score": 112.0,
+        "pick": 6.0,
+        "url": "https://hexdata.com.cn/tft/comp/c18",
+        "tier": "A",
+        "gear": [
+          [
+            "鬼索的狂暴之刃",
+            "夜之锋刃",
+            "饮血剑"
+          ],
+          [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t4",
+      "name": "编舞师阿狸",
+      "units": [
+        "阿狸",
+        "盖伦",
+        "奎桑提",
+        "蕾欧娜",
+        "蒙多医生"
+      ],
+      "level": 8,
+      "meta": {
+        "top": 52.4,
+        "win": 15.2,
+        "score": 111.52,
+        "pick": 4.8,
+        "url": "https://hexdata.com.cn/tft/comp/c38",
+        "tier": "A",
+        "gear": [
+          [
+            "珠光护手",
+            "朔极之矛",
+            "蓝霸符"
+          ],
+          [
+            "石像鬼石板甲",
+            "斯特拉克的挑战护手",
+            "冕卫"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t9",
+      "name": "高能流行吉格斯",
+      "units": [
+        "吉格斯",
+        "可酷伯",
+        "璐璐",
+        "崔丝塔娜",
+        "萨勒芬妮",
+        "斯维因",
+        "盖伦",
+        "提莫"
+      ],
+      "level": 5,
+      "meta": {
+        "top": 52.1,
+        "win": 15.1,
+        "score": 110.84,
+        "pick": 4.1,
+        "url": "https://hexdata.com.cn/tft/comp/c06",
+        "tier": "A",
+        "gear": [
+          [
+            "鬼索的狂暴之刃",
+            "珠光护手",
+            "强袭者的链枷"
+          ],
+          [
+            "石像鬼石板甲",
+            "狂徒铠甲",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t8",
+      "name": "离子火花金克丝",
+      "units": [
+        "金克丝",
+        "希瓦娜",
+        "伊莉丝",
+        "安妮",
+        "阿萝拉",
+        "格温",
+        "厄运小姐"
+      ],
+      "level": 8,
+      "meta": {
+        "top": 54.4,
+        "win": 14.2,
+        "score": 110.72,
+        "pick": 7.2,
+        "url": "https://hexdata.com.cn/tft/comp/c05",
+        "tier": "A",
+        "gear": [
+          [
+            "鬼索的狂暴之刃",
+            "无尽之刃",
+            "最后的轻语"
+          ],
+          [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc24",
+      "name": "主宰薇恩",
+      "units": [
+        "薇恩",
+        "扎克",
+        "奥拉夫",
+        "塔里克",
+        "纳尔",
+        "格雷福斯",
+        "约里克",
+        "派克",
+        "崔斯特"
+      ],
+      "level": 8,
+      "meta": {
+        "top": 57.7,
+        "win": 12.0,
+        "score": 107.64,
+        "pick": 5.6,
+        "url": "https://hexdata.com.cn/tft/comp/c24",
+        "tier": "S",
+        "gear": [
+          [
+            "鬼索的狂暴之刃",
+            "最后的轻语",
+            "海妖之怒"
+          ],
+          [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "name": "花式射手德莱文",
+      "units": [
+        "德莱文",
+        "布隆",
+        "俄洛伊",
+        "古拉加斯",
+        "卡莎",
+        "薇恩"
+      ],
+      "level": 7,
+      "meta": {
+        "top": 50.7,
+        "win": 14.2,
+        "score": 106.28,
+        "pick": 3.6,
+        "url": "https://hexdata.com.cn/tft/comp/c07",
+        "tier": "B",
+        "gear": [
+          [
+            "无尽之刃",
+            "朔极之矛",
+            "最后的轻语"
+          ],
+          [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc39",
+      "name": "花式射手薇恩",
+      "units": [
+        "薇恩",
+        "约里克",
+        "奥拉夫",
+        "纳尔",
+        "布隆",
+        "德莱文",
+        "扎克",
+        "崔斯特",
+        "派克"
+      ],
+      "level": 8,
+      "meta": {
+        "top": 53.9,
+        "win": 12.5,
+        "score": 104.68,
+        "pick": 1.1,
+        "url": "https://hexdata.com.cn/tft/comp/c39",
+        "tier": "B",
+        "gear": [
+          [
+            "鬼索的狂暴之刃",
+            "无尽之刃",
+            "海妖之怒"
+          ],
+          [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc37",
+      "name": "天才玛尔扎哈",
+      "units": [
+        "玛尔扎哈",
+        "艾克",
+        "妮蔻",
+        "拉克丝",
+        "布隆",
+        "拉露恩"
+      ],
+      "level": 7,
+      "meta": {
+        "top": 52.2,
+        "win": 12.9,
+        "score": 103.92,
+        "pick": 2.7,
+        "url": "https://hexdata.com.cn/tft/comp/c37",
+        "tier": "B",
+        "gear": [
+          [
+            "珠光护手",
+            "灭世者的死亡之帽",
+            "海克斯科技枪刃"
+          ],
+          [
+            "石像鬼石板甲",
+            "狂徒铠甲",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc11",
+      "name": "爵士乐金克丝",
+      "units": [
+        "金克丝",
+        "希瓦娜",
+        "卢锡安",
+        "安妮",
+        "加里奥",
+        "布隆",
+        "悠米",
+        "梅尔",
+        "史密奇"
+      ],
+      "level": 8,
+      "meta": {
+        "top": 54.5,
+        "win": 11.2,
+        "score": 101.24,
+        "pick": 2.5,
+        "url": "https://hexdata.com.cn/tft/comp/c11",
+        "tier": "A",
+        "gear": [
+          [
+            "鬼索的狂暴之刃",
+            "无尽之刃",
+            "最后的轻语"
+          ],
+          [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc09",
+      "name": "爵士乐凯尔",
+      "units": [
+        "凯尔",
+        "约里克",
+        "奥拉夫",
+        "斯维因",
+        "加里奥",
+        "巴德",
+        "洛克",
+        "梅尔"
+      ],
+      "level": 8,
+      "meta": {
+        "top": 55.1,
+        "win": 10.4,
+        "score": 99.4,
+        "pick": 4.1,
+        "url": "https://hexdata.com.cn/tft/comp/c09",
+        "tier": "A",
+        "gear": [
+          [
+            "珠光护手",
+            "鬼索的狂暴之刃",
+            "强袭者的链枷"
+          ],
+          [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc15",
+      "name": "爵士乐泽丽",
+      "units": [
+        "泽丽",
+        "蒙多医生",
+        "贾克斯",
+        "加里奥",
+        "巴德",
+        "蕾欧娜",
+        "蔚",
+        "努努和威朗普"
+      ],
+      "level": 9,
+      "meta": {
+        "top": 42.9,
+        "win": 13.7,
+        "score": 95.32,
+        "pick": 2.4,
+        "url": "https://hexdata.com.cn/tft/comp/c15",
+        "tier": "C",
+        "gear": [
+          [
+            "无尽之刃",
+            "朔极之矛",
+            "最后的轻语"
+          ],
+          [
+            "石像鬼石板甲",
+            "狂徒铠甲",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc10",
+      "name": "主宰艾希",
+      "units": [
+        "艾希",
+        "安妮",
+        "塔里克",
+        "吉格斯",
+        "璐璐",
+        "辛德拉",
+        "扎克"
+      ],
+      "level": 6,
+      "meta": {
+        "top": 57.1,
+        "win": 8.3,
+        "score": 95.08,
+        "pick": 0.3,
+        "url": "https://hexdata.com.cn/tft/comp/c10",
+        "tier": "B",
+        "gear": [
+          [
+            "无尽之刃",
+            "最后的轻语",
+            "死亡之刃"
+          ],
+          [
+            "石像鬼石板甲",
+            "冕卫",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc17",
+      "name": "真实伤害亚索",
+      "units": [
+        "亚索",
+        "艾克",
+        "凯南",
+        "赛娜",
+        "阿卡丽·真实"
+      ],
+      "level": 8,
+      "meta": {
+        "top": 41.9,
+        "win": 13.4,
+        "score": 93.16,
+        "pick": 2.1,
+        "url": "https://hexdata.com.cn/tft/comp/c17",
+        "tier": "D",
+        "gear": [
+          [
+            "无尽之刃",
+            "夜之锋刃",
+            "正义之手"
+          ],
+          [
+            "石像鬼石板甲",
+            "狂徒铠甲",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc28",
+      "name": "主唱艾希",
+      "units": [
+        "艾希",
+        "俄洛伊",
+        "塔里克",
+        "雷克顿",
+        "萨勒芬妮",
+        "布隆",
+        "巴德",
+        "加里奥"
+      ],
+      "level": 6,
+      "meta": {
+        "top": 51.1,
+        "win": 9.9,
+        "score": 93.0,
+        "pick": 2.4,
+        "url": "https://hexdata.com.cn/tft/comp/c28",
+        "tier": "B",
+        "gear": [
+          [
+            "鬼索的狂暴之刃",
+            "无尽之刃",
+            "海妖之怒"
+          ],
+          [
+            "石像鬼石板甲",
+            "圣盾使的誓约",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc13",
+      "name": "K/DA阿狸",
+      "units": [
+        "阿狸",
+        "蕾欧娜",
+        "卢锡安",
+        "俄洛伊",
+        "奎桑提",
+        "加里奥",
+        "盖伦",
+        "悠米"
+      ],
+      "level": 8,
+      "meta": {
+        "top": 46.9,
+        "win": 11.3,
+        "score": 92.44,
+        "pick": 6.8,
+        "url": "https://hexdata.com.cn/tft/comp/c13",
+        "tier": "B",
+        "gear": [
+          [
+            "珠光护手",
+            "朔极之矛",
+            "强袭者的链枷"
+          ],
+          [
+            "石像鬼石板甲",
+            "狂徒铠甲",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc00",
+      "name": "心之钢厄斐琉斯",
+      "units": [
+        "厄斐琉斯",
+        "奎桑提",
+        "瑟提",
+        "凯隐",
+        "伊泽瑞尔",
+        "拉露恩",
+        "永恩",
+        "蕾欧娜",
+        "蒙多医生"
+      ],
+      "level": 9,
+      "meta": {
+        "top": 47.0,
+        "win": 10.7,
+        "score": 90.64,
+        "pick": 5.1,
+        "url": "https://hexdata.com.cn/tft/comp/c00",
+        "tier": "C",
+        "gear": [
+          [
+            "鬼索的狂暴之刃",
+            "无尽之刃",
+            "最后的轻语"
+          ],
+          [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc08",
+      "name": "海之歌格雷福斯",
+      "units": [
+        "格雷福斯",
+        "扎克",
+        "塔里克",
+        "雷克顿",
+        "辛德拉",
+        "塔莉垭"
+      ],
+      "level": 8,
+      "meta": {
+        "top": 51.2,
+        "win": 9.1,
+        "score": 90.56,
+        "pick": 1.6,
+        "url": "https://hexdata.com.cn/tft/comp/c08",
+        "tier": "B",
+        "gear": [
+          [
+            "斯特拉克的挑战护手",
+            "正义之手",
+            "泰坦的坚决"
+          ],
+          [
+            "石像鬼石板甲",
+            "狂徒铠甲",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc03",
+      "name": "K/DA妮蔻",
+      "units": [
+        "妮蔻",
+        "古拉加斯",
+        "莉莉娅",
+        "萨勒芬妮",
+        "艾克",
+        "伊芙琳",
+        "蕾欧娜",
+        "阿卡丽·KDA"
+      ],
+      "level": 5,
+      "meta": {
+        "top": 43.9,
+        "win": 9.4,
+        "score": 82.76,
+        "pick": 0.6,
+        "url": "https://hexdata.com.cn/tft/comp/c03",
+        "tier": "D",
+        "gear": [
+          [
+            "珠光护手",
+            "朔极之矛",
+            "虚空之杖"
+          ],
+          [
+            "石像鬼石板甲",
+            "狂徒铠甲",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc20",
+      "name": "护卫烈娜塔·戈拉斯克",
+      "units": [
+        "烈娜塔·戈拉斯克",
+        "内瑟斯",
+        "莉莉娅",
+        "凯南",
+        "贾克斯",
+        "奎桑提",
+        "蕾欧娜"
+      ],
+      "level": 6,
+      "meta": {
+        "top": 47.3,
+        "win": 8.1,
+        "score": 82.68,
+        "pick": 1.2,
+        "url": "https://hexdata.com.cn/tft/comp/c20",
+        "tier": "C",
+        "gear": [
+          [
+            "海克斯科技枪刃",
+            "大天使之杖",
+            "蓝霸符"
+          ],
+          [
+            "石像鬼石板甲",
+            "狂徒铠甲",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc14",
+      "name": "摇滚恶魔薇恩",
+      "units": [
+        "薇恩",
+        "斯维因",
+        "奥拉夫",
+        "韦鲁斯",
+        "卡蜜尔",
+        "洛克",
+        "派克"
+      ],
+      "level": 8,
+      "meta": {
+        "top": 47.3,
+        "win": 6.9,
+        "score": 78.84,
+        "pick": 0.8,
+        "url": "https://hexdata.com.cn/tft/comp/c14",
+        "tier": "C",
+        "gear": [
+          [
+            "鬼索的狂暴之刃",
+            "无尽之刃",
+            "海妖之怒"
+          ],
+          [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc21",
+      "name": "舞者佛耶戈",
+      "units": [
+        "佛耶戈",
+        "盖伦",
+        "凯隐",
+        "贝蕾亚",
+        "永恩",
+        "亚索"
+      ],
+      "level": 7,
+      "meta": {
+        "top": 45.9,
+        "win": 6.6,
+        "score": 76.2,
+        "pick": 0.9,
+        "url": "https://hexdata.com.cn/tft/comp/c21",
+        "tier": "C",
+        "gear": [
+          [
+            "无尽之刃",
+            "正义之手",
+            "夜之锋刃"
+          ],
+          [
+            "石像鬼石板甲",
+            "斯特拉克的挑战护手",
+            "冕卫"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tc12",
+      "name": "主唱雷克顿",
+      "units": [
+        "雷克顿",
+        "俄洛伊",
+        "伊莉丝",
+        "加里奥",
+        "斯维因",
+        "希瓦娜"
+      ],
+      "level": 6,
+      "meta": {
+        "top": 40.3,
+        "win": 6.3,
+        "score": 68.52,
+        "pick": 0.8,
+        "url": "https://hexdata.com.cn/tft/comp/c12",
+        "tier": "D",
+        "gear": [
+          [
+            "适应性头盔",
+            "正义之手"
+          ],
+          [
+            "石像鬼石板甲",
+            "狂徒铠甲",
+            "振奋盔甲"
+          ]
+        ]
+      }
+    }
+  ],
+  "items": {
+    "暴风大剑": {
+      "id": "DA_Component_BFSword",
+      "icon": "icons/810d552d319f3fc391d2b7cd.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/component_bfsword/t_component_bfsword.png",
+      "kind": "散件",
+      "sha256": "4692d2d22b1d327b0df6e42709a60b363ba9b2445a430fad8d6dc3c52d918b91"
+    },
+    "无用大棒": {
+      "id": "DA_Component_NeedlesslyLargeRod",
+      "icon": "icons/2a2c086d6ff8e731b8df5ce5.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/component_needlesslylargerod/t_component_needlesslylargerod.png",
+      "kind": "散件",
+      "sha256": "c3d2eaf475780bcc61d497ea82a884d8cc7f60e6e75b1ad42f7007bfecc3de58"
+    },
+    "灭世者的死亡之帽": {
+      "id": "DA_RabadonsDeathcap",
+      "icon": "icons/97a013297053d4fff7fce717.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/rabadonsdeathcap/t_rabadonsdeathcap.png",
+      "kind": "成装",
+      "sha256": "63574ad72cbcbb643bf0c79932051ebc6bd3f4c61227a29bfac0ce977f3de2c2"
+    },
+    "负极斗篷": {
+      "id": "DA_Component_NegatronCloak",
+      "icon": "icons/913e7922df76061265189106.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/component_negatroncloak/t_component_negatroncloak.png",
+      "kind": "散件",
+      "sha256": "0f69cc2729fa04c93967cf8aa96cc559d906bdefe91bf18d028a87ad05eb9726"
+    },
+    "巨人腰带": {
+      "id": "DA_Component_GiantsBelt",
+      "icon": "icons/b30dc049d3869e1ba8ad009b.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/component_giantsbelt/t_component_giantsbelt.png",
+      "kind": "散件",
+      "sha256": "f0fedeb40d7257ecc7fd08bb1add5e1e983b08009ea3aa30909bcceab514e4c6"
+    },
+    "女神之泪": {
+      "id": "DA_Component_TearOfTheGoddess",
+      "icon": "icons/865eb73e92b82504da9c7160.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/component_tearofthegoddess/t_component_tearofthegoddess.png",
+      "kind": "散件",
+      "sha256": "c5c666b9e5af452fd528bbce31ba5cdefa9b741c0e8cab7a8658c37a8f81625f"
+    },
+    "反曲之弓": {
+      "id": "DA_Component_RecurveBow",
+      "icon": "icons/eee10d4d39cc0f513542a26a.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/component_recurvebow/t_component_recurvebow.png",
+      "kind": "散件",
+      "sha256": "59d6dce0ece108369ca3f9df855b1097d2521cd8112f11d1d46c54c78bf4cd9a"
+    },
+    "拳套": {
+      "id": "DA_Component_SparringGloves",
+      "icon": "icons/2863d43d1f9418037ac633ad.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/component_sparringgloves/t_component_sparringgloves.png",
+      "kind": "散件",
+      "sha256": "ea34dd76a6c8684fb47d4444486d97fe03b7fca73f1bc86a24ddfcf8415ab8a9"
+    },
+    "锁子甲": {
+      "id": "DA_Component_ChainVest",
+      "icon": "icons/82a0e917fdeff296a6f49e8a.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/component_chainvest/t_component_chainvest.png",
+      "kind": "散件",
+      "sha256": "81b58ed748c00204d13b84700b2ccb680721a77eb8fd4f2c0d1f4c4af19857fe"
+    },
+    "金铲铲": {
+      "id": "DA_Component_Spatula",
+      "icon": "icons/3d326d6c9fd172911fe7fae7.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/component_spatula/t_component_spatula.png",
+      "kind": "散件",
+      "sha256": "8a17279ebc237e15a1154c67ab56f2c27935de7148c7944911563bcce33d16dc"
+    },
+    "金锅锅": {
+      "id": "DA_Component_FryingPan",
+      "icon": "icons/70ec595801bc6fe6b5252170.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/component_fryingpan/t_component_fryingpan.png",
+      "kind": "散件",
+      "sha256": "7196b2ab40c03cc10b969688784656af5ff2408a83e1e432e5e0f85b2d61abee"
+    },
+    "大天使之杖": {
+      "id": "DA_ArchangelsStaff",
+      "icon": "icons/a7f8cb29166ffd900ead2b86.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/archangelsstaff/t_archangelsstaff.png",
+      "kind": "成装",
+      "sha256": "40769dba16a7a29bc9e95479afae87c1887c788b898a1d03e4c68d0fd5a51de9"
+    },
+    "光明版大天使之杖": {
+      "id": "DA_ArchangelsStaffRadiant",
+      "icon": "icons/a7f8cb29166ffd900ead2b86.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/archangelsstaff/t_archangelsstaff.png",
+      "kind": "光明",
+      "sha256": "40769dba16a7a29bc9e95479afae87c1887c788b898a1d03e4c68d0fd5a51de9"
+    },
+    "狂徒铠甲": {
+      "id": "DA_WarmogsArmor",
+      "icon": "icons/355820410771baf9505e6ea4.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/warmogsarmor/t_warmogsarmor.png",
+      "kind": "成装",
+      "sha256": "a66006b553f366db2c62671450da47b7bb3bcf9883de0365045e798f8f9e8f9c"
+    },
+    "装备拆卸器": {
+      "id": "DA_Consumable_ItemRemover",
+      "icon": "icons/3afa4f923787b6937eb913b8.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/consumable_itemremover/t_consumable_itemremover.png",
+      "kind": "道具",
+      "sha256": "6ea137c73fcf02f4d8b7deb8176b048335b2aaf43f4dd8c6026d45486b1439e7"
+    },
+    "光明版巨龙之爪": {
+      "id": "DA_DragonsClawRadiant",
+      "icon": "icons/2cf2abcef388cf4610adad20.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/dragonsclaw/t_dragonsclaw.png",
+      "kind": "光明",
+      "sha256": "5d4822f76c022cbcd1384c97f8d69f3bc3795f4737959e91c196e9a5847d50a9"
+    },
+    "金铲铲冠冕": {
+      "id": "DA_TacticiansCrown",
+      "icon": "icons/e10cb1c4c6f109ef11446263.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/tacticianscrown/t_tacticianscrown.png",
+      "kind": "冠冕",
+      "sha256": "5ebe69b43f29e753100f5635ec17e7fbd2fe860b4710d71b7d7fc1f6c67f0484"
+    },
+    "泰坦的坚决": {
+      "id": "DA_TitansResolve",
+      "icon": "icons/2589215358d8f00a0fdb2635.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/titansresolve/t_titansresolve.png",
+      "kind": "成装",
+      "sha256": "096ddbb6250a7443e82685ed66c3d45c78e790aa75d51e9653598f54db2fc71f"
+    },
+    "饮血剑": {
+      "id": "DA_Bloodthirster",
+      "icon": "icons/6d276cd7d35c204842929a6d.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/bloodthirster/t_bloodthirster.png",
+      "kind": "成装",
+      "sha256": "48e95d80b5e0143f911342f6e4fcdac77be7d5e21dbd12d14b44f833b041bb5f"
+    },
+    "死亡蔑视": {
+      "id": "DA_Artifact_DeathsDefiance",
+      "icon": "icons/05e4316a65ce426fb6f0cdb9.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_deathsdefiance/t_artifact_deathsdefiance.png",
+      "kind": "神器",
+      "sha256": "6db5198c1981723eec911533431dd0e9825cfca006a48fe47af0f1910e973a77"
+    },
+    "朔极之矛": {
+      "id": "DA_SpearOfShojin",
+      "icon": "icons/49f10586df33aa7b8387e934.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/spearofshojin/t_spearofshojin.png",
+      "kind": "成装",
+      "sha256": "561326afc8d227947b7ee23ac6f8a0e807323597193856f80fcd8ac353640022"
+    },
+    "斯特拉克的挑战护手": {
+      "id": "DA_SteraksGage",
+      "icon": "icons/b11a43ab9e4c0484060f88f9.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/steraksgage/t_steraksgage.png",
+      "kind": "成装",
+      "sha256": "29ff30658f8e644e00364301cc198e0e92a128ca7cbe8b385f1c7afd9f94289c"
+    },
+    "莫雷洛秘典": {
+      "id": "DA_Morellonomicon",
+      "icon": "icons/258abeb08047c54148ce7e67.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/morellonomicon/t_morellonomicon.png",
+      "kind": "成装",
+      "sha256": "d94b81830b6c23129c364c91196da42e7cc7deeacee4841f3d5de85206705629"
+    },
+    "光明版莫雷洛秘典": {
+      "id": "DA_MorellonomiconRadiant",
+      "icon": "icons/258abeb08047c54148ce7e67.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/morellonomicon/t_morellonomicon.png",
+      "kind": "光明",
+      "sha256": "d94b81830b6c23129c364c91196da42e7cc7deeacee4841f3d5de85206705629"
+    },
+    "坚定之心": {
+      "id": "DA_SteadfastHeart",
+      "icon": "icons/2b0a54aae0648427ec23abc8.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/steadfastheart/t_steadfastheart.png",
+      "kind": "成装",
+      "sha256": "c6ec430d1ab337e32da495f13048f51e93e294e18a10a3af51ad1e570c058a04"
+    },
+    "光明版坚定之心": {
+      "id": "DA_SteadfastHeartRadiant",
+      "icon": "icons/2b0a54aae0648427ec23abc8.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/steadfastheart/t_steadfastheart.png",
+      "kind": "光明",
+      "sha256": "c6ec430d1ab337e32da495f13048f51e93e294e18a10a3af51ad1e570c058a04"
+    },
+    "振奋盔甲": {
+      "id": "DA_SpiritVisage",
+      "icon": "icons/76f67e17c2e07953890d4f8b.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/spiritvisage/t_spiritvisage.png",
+      "kind": "成装",
+      "sha256": "3f3d6a7bc86709fd907bc56acc032389f188db27f53e4d90d93b0f0d3493e222"
+    },
+    "光明版振奋盔甲": {
+      "id": "DA_SpiritVisage_Radiant",
+      "icon": "icons/76f67e17c2e07953890d4f8b.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/spiritvisage/t_spiritvisage.png",
+      "kind": "光明",
+      "sha256": "3f3d6a7bc86709fd907bc56acc032389f188db27f53e4d90d93b0f0d3493e222"
+    },
+    "最后的轻语": {
+      "id": "DA_LastWhisper",
+      "icon": "icons/89c27bfe09416f1f9b03bffe.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/lastwhisper/t_lastwhisper.png",
+      "kind": "成装",
+      "sha256": "3280caaacdf90a5163b467c06edc32ed0ecc294f1e9473489867d26194312655"
+    },
+    "光明版最后的轻语": {
+      "id": "DA_LastWhisperRadiant",
+      "icon": "icons/89c27bfe09416f1f9b03bffe.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/lastwhisper/t_lastwhisper.png",
+      "kind": "光明",
+      "sha256": "3280caaacdf90a5163b467c06edc32ed0ecc294f1e9473489867d26194312655"
+    },
+    "连指手套": {
+      "id": "DA_Artifact_Mittens",
+      "icon": "icons/900787a3b6a7dece3a74a2f3.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_mittens/t_artifact_mittens.png",
+      "kind": "神器",
+      "sha256": "49e745e333549fe08a635323dbf64137e30e24e3ccc36991d4891cada1adcd07"
+    },
+    "鬼索的狂暴之刃": {
+      "id": "DA_GuinsoosRageblade",
+      "icon": "icons/c600428489f7854267633da3.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/guinsoosrageblade/t_guinsoosrageblade.png",
+      "kind": "成装",
+      "sha256": "60606fb410e314c7ac99cee9e7ade01ca12030268afe73fadcfb39a7141782f1"
+    },
+    "光明版鬼索的狂暴之刃": {
+      "id": "DA_GuinsoosRagebladeRadiant",
+      "icon": "icons/c600428489f7854267633da3.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/guinsoosrageblade/t_guinsoosrageblade.png",
+      "kind": "光明",
+      "sha256": "60606fb410e314c7ac99cee9e7ade01ca12030268afe73fadcfb39a7141782f1"
+    },
+    "疾射火炮": {
+      "id": "DA_Artifact_RapidFireCannon",
+      "icon": "icons/1712fde2d19fdb115d3c6439.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_rapidfirecannon/t_artifact_rapidfirecannon.png",
+      "kind": "神器",
+      "sha256": "b9aa62fea9ee16e467ff522770fe3d46df90a67f0db1632fd942c05f8c8ee9ea"
+    },
+    "冕卫": {
+      "id": "DA_Crownguard",
+      "icon": "icons/371b55bedf72309aaa5e335d.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/crownguard/t_crownguard.png",
+      "kind": "成装",
+      "sha256": "6263ca621ad0d704a00cb95f069e8dbf22849f0bf770bffc33511f2f0049158b"
+    },
+    "光明版冕卫": {
+      "id": "DA_CrownguardRadiant",
+      "icon": "icons/371b55bedf72309aaa5e335d.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/crownguard/t_crownguard.png",
+      "kind": "光明",
+      "sha256": "6263ca621ad0d704a00cb95f069e8dbf22849f0bf770bffc33511f2f0049158b"
+    },
+    "正义之手": {
+      "id": "DA_HandOfJustice",
+      "icon": "icons/e2f16329b734bd9aef885fd4.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/handofjustice/t_handofjustice.png",
+      "kind": "成装",
+      "sha256": "1502cd9852093a2ff6919e49e0bf5c16dfc72b5e01c5cfbad9dddec9754b63a6"
+    },
+    "光明版正义之手": {
+      "id": "DA_HandOfJusticeRadiant",
+      "icon": "icons/e2f16329b734bd9aef885fd4.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/handofjustice/t_handofjustice.png",
+      "kind": "光明",
+      "sha256": "1502cd9852093a2ff6919e49e0bf5c16dfc72b5e01c5cfbad9dddec9754b63a6"
+    },
+    "海克斯科技枪刃": {
+      "id": "DA_HextechGunblade",
+      "icon": "icons/dc070c2cbd9847655c0499da.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/hextechgunblade/t_hextechgunblade.png",
+      "kind": "成装",
+      "sha256": "87685ef139c82a31f099c20007f494485f95b391bb0b10d09f3fc9cd37f90007"
+    },
+    "光明版海克斯科技枪刃": {
+      "id": "DA_HextechGunbladeRadiant",
+      "icon": "icons/dc070c2cbd9847655c0499da.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/hextechgunblade/t_hextechgunblade.png",
+      "kind": "光明",
+      "sha256": "87685ef139c82a31f099c20007f494485f95b391bb0b10d09f3fc9cd37f90007"
+    },
+    "无尽之刃": {
+      "id": "DA_InfinityEdge",
+      "icon": "icons/006a7c6ec147d0e749e1a3ab.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/infinityedge/t_infinityedge.png",
+      "kind": "成装",
+      "sha256": "f7a6608f454ac82ff54330f13070b6fcfe29855689cf76473814ebe6821f467a"
+    },
+    "光明版无尽之刃": {
+      "id": "DA_InfinityEdgeRadiant",
+      "icon": "icons/006a7c6ec147d0e749e1a3ab.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/infinityedge/t_infinityedge.png",
+      "kind": "光明",
+      "sha256": "f7a6608f454ac82ff54330f13070b6fcfe29855689cf76473814ebe6821f467a"
+    },
+    "三相之力": {
+      "id": "DA_Artifact_InfinityForce",
+      "icon": "icons/5f6cd3f5778534fa48743a12.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_infinityforce/t_artifact_infinityforce.png",
+      "kind": "神器",
+      "sha256": "9c2d8c8b7c6953b313fc347670bc7d2908aa178082558416f4e0c9b11d2c0ac1"
+    },
+    "珠光护手": {
+      "id": "DA_JeweledGauntlet",
+      "icon": "icons/2ab35901554edd9af010d07b.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/jeweledgauntlet/t_jeweledgauntlet.png",
+      "kind": "成装",
+      "sha256": "2708b53c4a9cffeebb0521eb79268787dcc2d46097e9baa2340878e34de4a5d4"
+    },
+    "光明版珠光护手": {
+      "id": "DA_JeweledGauntletRadiant",
+      "icon": "icons/2ab35901554edd9af010d07b.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/jeweledgauntlet/t_jeweledgauntlet.png",
+      "kind": "光明",
+      "sha256": "2708b53c4a9cffeebb0521eb79268787dcc2d46097e9baa2340878e34de4a5d4"
+    },
+    "大亨之铠": {
+      "id": "DA_Artifact_MogulsMail",
+      "icon": "icons/cb347f9d9aa2ed5360445df5.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_mogulsmail/t_artifact_mogulsmail.png",
+      "kind": "神器",
+      "sha256": "598fb28b175abe97bce6f8a72597d6ec9f5d3eda27d3f2674c8893a4cb29ce90"
+    },
+    "光明版饮血剑": {
+      "id": "DA_BloodthirsterRadiant",
+      "icon": "icons/6d276cd7d35c204842929a6d.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/bloodthirster/t_bloodthirster.png",
+      "kind": "光明",
+      "sha256": "48e95d80b5e0143f911342f6e4fcdac77be7d5e21dbd12d14b44f833b041bb5f"
+    },
+    "死亡之刃": {
+      "id": "DA_Deathblade",
+      "icon": "icons/19fe411f01cd4d7477e09d99.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/deathblade/t_deathblade.png",
+      "kind": "成装",
+      "sha256": "61e36c9afdb51d1cde4103f77d55678a05b625cb2148e27d60a6bc9795466e74"
+    },
+    "光明版死亡之刃": {
+      "id": "DA_DeathbladeRadiant",
+      "icon": "icons/19fe411f01cd4d7477e09d99.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/deathblade/t_deathblade.png",
+      "kind": "光明",
+      "sha256": "61e36c9afdb51d1cde4103f77d55678a05b625cb2148e27d60a6bc9795466e74"
+    },
+    "巨龙之爪": {
+      "id": "DA_DragonsClaw",
+      "icon": "icons/2cf2abcef388cf4610adad20.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/dragonsclaw/t_dragonsclaw.png",
+      "kind": "成装",
+      "sha256": "5d4822f76c022cbcd1384c97f8d69f3bc3795f4737959e91c196e9a5847d50a9"
+    },
+    "虚空之杖": {
+      "id": "DA_VoidStaff",
+      "icon": "icons/5747840fc40e2e1540b57dfb.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/voidstaff/t_voidstaff.png",
+      "kind": "成装",
+      "sha256": "b6e07f60766b9901e2ac3faa2a53357db149678d41b502f3578bb0ee3e08ba82"
+    },
+    "光明版虚空之杖": {
+      "id": "DA_VoidStaffRadiant",
+      "icon": "icons/5747840fc40e2e1540b57dfb.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/voidstaff/t_voidstaff.png",
+      "kind": "光明",
+      "sha256": "b6e07f60766b9901e2ac3faa2a53357db149678d41b502f3578bb0ee3e08ba82"
+    },
+    "蓝霸符": {
+      "id": "DA_BlueBuff",
+      "icon": "icons/094b9221f363e574c6b7ec34.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/bluebuff/t_bluebuff.png",
+      "kind": "成装",
+      "sha256": "7dcbafb0971027830335f9227136fc429f189ab2131ea5a65fe7c7cf39281757"
+    },
+    "光明版蓝霸符": {
+      "id": "DA_BlueBuffRadiant",
+      "icon": "icons/094b9221f363e574c6b7ec34.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/bluebuff/t_bluebuff.png",
+      "kind": "光明",
+      "sha256": "7dcbafb0971027830335f9227136fc429f189ab2131ea5a65fe7c7cf39281757"
+    },
+    "圣盾使的誓约": {
+      "id": "DA_ProtectorsVow",
+      "icon": "icons/3d9d024941b96324996d4ecd.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/protectorsvow/t_protectorsvow.png",
+      "kind": "成装",
+      "sha256": "7beb8f0d881515c73820ea0f5294957a9a675e9d4f5b91dcc65372d80a547d74"
+    },
+    "光明版圣盾使的誓约": {
+      "id": "DA_ProtectorsVowRadiant",
+      "icon": "icons/3d9d024941b96324996d4ecd.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/protectorsvow/t_protectorsvow.png",
+      "kind": "光明",
+      "sha256": "7beb8f0d881515c73820ea0f5294957a9a675e9d4f5b91dcc65372d80a547d74"
+    },
+    "金锅锅冠冕": {
+      "id": "DA_TacticiansShield",
+      "icon": "icons/00a5eabebc63a9b81f04ad97.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/tacticiansshield/t_tacticiansshield.png",
+      "kind": "冠冕",
+      "sha256": "ac6c9306b42f6b5bcf3505bb947ec44a6251407edfa559b89ff7e96e4459ba8a"
+    },
+    "金锅铲冠冕": {
+      "id": "DA_TacticiansCape",
+      "icon": "icons/9cb93e336f5e74c6e727066a.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/tacticianscape/t_tacticianscape.png",
+      "kind": "冠冕",
+      "sha256": "2d18bd384750db8a4c85c03af07dbef4501ad50b37ad3d6abc41def5a896dfe4"
+    },
+    "棘刺背心": {
+      "id": "DA_BrambleVest",
+      "icon": "icons/32a32b90b5935b625a4629e4.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/bramblevest/t_bramblevest.png",
+      "kind": "成装",
+      "sha256": "2fcab8d1da8199f2899eed6fc4efd7e370a33aab5ed680943769fe4c0b587749"
+    },
+    "光明版棘刺背心": {
+      "id": "DA_BrambleVestRadiant",
+      "icon": "icons/32a32b90b5935b625a4629e4.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/bramblevest/t_bramblevest.png",
+      "kind": "光明",
+      "sha256": "2fcab8d1da8199f2899eed6fc4efd7e370a33aab5ed680943769fe4c0b587749"
+    },
+    "海妖之怒": {
+      "id": "DA_KrakensFury",
+      "icon": "icons/0aed5a558eda9038be30857e.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/krakensfury/t_krakensfury.png",
+      "kind": "成装",
+      "sha256": "2a4c2135e8d55e125140dd731d467731c323c748b02c27c65a26c7aea01c0486"
+    },
+    "光明版海妖之怒": {
+      "id": "DA_KrakensFury_Radiant",
+      "icon": "icons/0aed5a558eda9038be30857e.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/krakensfury/t_krakensfury.png",
+      "kind": "光明",
+      "sha256": "2a4c2135e8d55e125140dd731d467731c323c748b02c27c65a26c7aea01c0486"
+    },
+    "日炎斗篷": {
+      "id": "DA_SunfireCape",
+      "icon": "icons/38cfe0a41ef9614fa6a3ff64.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/sunfirecape/t_sunfirecape.png",
+      "kind": "成装",
+      "sha256": "73fe3718d2d773b3776f900d16af0e41e5fd3c7f7bf64e85abdd43da4bd65b87"
+    },
+    "光明版日炎斗篷": {
+      "id": "DA_SunfireCape_Radiant",
+      "icon": "icons/38cfe0a41ef9614fa6a3ff64.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/sunfirecape/t_sunfirecape.png",
+      "kind": "光明",
+      "sha256": "73fe3718d2d773b3776f900d16af0e41e5fd3c7f7bf64e85abdd43da4bd65b87"
+    },
+    "金币收集者": {
+      "id": "DA_Artifact_GoldCollector",
+      "icon": "icons/674ea80306194f1e906c37e5.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_goldcollector/t_artifact_goldcollector.png",
+      "kind": "神器",
+      "sha256": "4a8f9ae9d5ff8ad83353bfac1257650ec4d0fdd50318eeb91695e339230d0310"
+    },
+    "水银": {
+      "id": "DA_Quicksilver",
+      "icon": "icons/ec124cd0646de27a6b6f43a1.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/quicksilver/t_quicksilver.png",
+      "kind": "成装",
+      "sha256": "c9857b80ab41fb38b4de21ccb033b09ca714eb2219a1555728d6a3637b6ac919"
+    },
+    "光明版水银": {
+      "id": "DA_QuicksilverRadiant",
+      "icon": "icons/ec124cd0646de27a6b6f43a1.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/quicksilver/t_quicksilver.png",
+      "kind": "光明",
+      "sha256": "c9857b80ab41fb38b4de21ccb033b09ca714eb2219a1555728d6a3637b6ac919"
+    },
+    "离子火花": {
+      "id": "DA_IonicSpark",
+      "icon": "icons/0be594fede012acf39da745e.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/ionicspark/t_ionicspark.png",
+      "kind": "成装",
+      "sha256": "6278dcc4eaa2333f34c8601647b477e38793b256fd5d853723ed2e9bd5649b5f"
+    },
+    "光明版离子火花": {
+      "id": "DA_IonicSparkRadiant",
+      "icon": "icons/0be594fede012acf39da745e.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/ionicspark/t_ionicspark.png",
+      "kind": "光明",
+      "sha256": "6278dcc4eaa2333f34c8601647b477e38793b256fd5d853723ed2e9bd5649b5f"
+    },
+    "薄暮法袍": {
+      "id": "DA_Evenshroud",
+      "icon": "icons/5dd9b2e15ab6d53593a18bbd.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/evenshroud/t_evenshroud.png",
+      "kind": "成装",
+      "sha256": "d84d18a3130205ac4e12ff807aad916947d166343e62ae61c50445b933fa5882"
+    },
+    "光明版薄暮法袍": {
+      "id": "DA_EvenshroudRadiant",
+      "icon": "icons/5dd9b2e15ab6d53593a18bbd.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/evenshroud/t_evenshroud.png",
+      "kind": "光明",
+      "sha256": "d84d18a3130205ac4e12ff807aad916947d166343e62ae61c50445b933fa5882"
+    },
+    "石像鬼石板甲": {
+      "id": "DA_GargoyleStoneplate",
+      "icon": "icons/833fa59ccc5f88d5041e3024.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/gargoylestoneplate/t_gargoylestoneplate.png",
+      "kind": "成装",
+      "sha256": "91e20e31b542d62ca79b7c836440f4a49885f48bd8a1d1f6f1628dd7bae79982"
+    },
+    "光明版石像鬼石板甲": {
+      "id": "DA_GargoyleStoneplate_Radiant",
+      "icon": "icons/833fa59ccc5f88d5041e3024.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/gargoylestoneplate/t_gargoylestoneplate.png",
+      "kind": "光明",
+      "sha256": "91e20e31b542d62ca79b7c836440f4a49885f48bd8a1d1f6f1628dd7bae79982"
+    },
+    "窃贼手套": {
+      "id": "DA_ThiefsGloves",
+      "icon": "icons/3b4122cb65bc41029c91f885.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/thiefsgloves/t_thiefsgloves.png",
+      "kind": "成装",
+      "sha256": "13d740e8de6553e9fb5981a0f0cd345e29241d20e67cf6b6bd010927dd532d19"
+    },
+    "光明版窃贼手套": {
+      "id": "DA_ThiefsGlovesRadiant",
+      "icon": "icons/3b4122cb65bc41029c91f885.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/thiefsgloves/t_thiefsgloves.png",
+      "kind": "光明",
+      "sha256": "13d740e8de6553e9fb5981a0f0cd345e29241d20e67cf6b6bd010927dd532d19"
+    },
+    "适应性头盔": {
+      "id": "DA_AdaptiveHelm",
+      "icon": "icons/5e6b4fe289a6b0e970d41970.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/adaptivehelm/t_adaptivehelm.png",
+      "kind": "成装",
+      "sha256": "b5d06f253dca323d388d1ca77441688d37419bceb942576d5931329bbcf76ce3"
+    },
+    "光明版适应性头盔": {
+      "id": "DA_AdaptiveHelm_Radiant",
+      "icon": "icons/5e6b4fe289a6b0e970d41970.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/adaptivehelm/t_adaptivehelm.png",
+      "kind": "光明",
+      "sha256": "b5d06f253dca323d388d1ca77441688d37419bceb942576d5931329bbcf76ce3"
+    },
+    "夜之锋刃": {
+      "id": "DA_EdgeOfNight",
+      "icon": "icons/31d43accb7fca6d7160e1ec3.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/edgeofnight/t_edgeofnight.png",
+      "kind": "成装",
+      "sha256": "1262abafac4d6ba0d4012d932a20de6489424d280368678437465db8c71a9ce9"
+    },
+    "光明版夜之锋刃": {
+      "id": "DA_EdgeOfNightRadiant",
+      "icon": "icons/31d43accb7fca6d7160e1ec3.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/edgeofnight/t_edgeofnight.png",
+      "kind": "光明",
+      "sha256": "1262abafac4d6ba0d4012d932a20de6489424d280368678437465db8c71a9ce9"
+    },
+    "巨人杀手": {
+      "id": "DA_GiantSlayer",
+      "icon": "icons/2f5bceaae109a7fdbe961aa0.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/giantslayer/t_giantslayer.png",
+      "kind": "成装",
+      "sha256": "64b6f1905e9b034c725c2ef5ab91805c9cf48c3742ff4c7633ab0f98c1924bdc"
+    },
+    "光明版巨人杀手": {
+      "id": "DA_GiantSlayer_Radiant",
+      "icon": "icons/2f5bceaae109a7fdbe961aa0.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/giantslayer/t_giantslayer.png",
+      "kind": "光明",
+      "sha256": "64b6f1905e9b034c725c2ef5ab91805c9cf48c3742ff4c7633ab0f98c1924bdc"
+    },
+    "投机者之刃": {
+      "id": "DA_Artifact_GamblersBlade",
+      "icon": "icons/044482ca091dbebb2138323b.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_gamblersblade/t_artifact_gamblersblade.png",
+      "kind": "神器",
+      "sha256": "362763ee78acec3ce91d7dbd39972cd4e171d2694adb2bd8dffd20222278bf00"
+    },
+    "视界专注": {
+      "id": "DA_Artifact_HorizonFocus",
+      "icon": "icons/0bd0c07a6e18b4b9b5cbe50f.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_horizonfocus/t_artifact_horizonfocus.png",
+      "kind": "神器",
+      "sha256": "62feb82ee4aed57b2f0a36b0339e32695b57f723eb5a632af575eef5768031cd"
+    },
+    "巫妖之祸": {
+      "id": "DA_Artifact_LichBane",
+      "icon": "icons/b464aabcd3d10a5446a452fb.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_lichbane/t_artifact_lichbane.png",
+      "kind": "神器",
+      "sha256": "ef3ed751055aa0ed6e52d4e3ce9b0a5b4e1b58d693ebdf5677509b28ed739c43"
+    },
+    "顽强不屈": {
+      "id": "DA_Artifact_TheIndomitable",
+      "icon": "icons/e8eeea2a32c635d23350493b.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_theindomitable/t_artifact_theindomitable.png",
+      "kind": "神器",
+      "sha256": "0a02ece000b39cdb9b547f3b437786469ec7948d5b532ee226a587cfb5aab5b1"
+    },
+    "黎明核心": {
+      "id": "DA_Artifact_Dawncore",
+      "icon": "icons/a791b2509801db40b9ef401c.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_dawncore/t_artifact_dawncore.png",
+      "kind": "神器",
+      "sha256": "bf93fbb179c82676adbad457c470a706364d84cd2a7c995aa3c605bca3090366"
+    },
+    "纳沃利烁刃": {
+      "id": "DA_Artifact_NavoriFlickerblade",
+      "icon": "icons/8b9d384d0a0ce685659e462f.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_navoriflickerblade/t_artifact_navoriflickerblade.png",
+      "kind": "神器",
+      "sha256": "dbad82c0064043d3138e443542f4e31f87e0f7612d1e847e5049e98fef6e9a9a"
+    },
+    "光盾徽章": {
+      "id": "DA_Artifact_LightshieldCrest",
+      "icon": "icons/9151d026ab18bcf87e5d5019.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_lightshieldcrest/t_artifact_lightshieldcrest.png",
+      "kind": "神器",
+      "sha256": "12ffa09a8a1be3897e37117367a2a5493f4f011f37463087488757e8c6fa5722"
+    },
+    "卢登的激荡": {
+      "id": "DA_Artifact_LudensTempest",
+      "icon": "icons/9c37d5bdedd262ab63633272.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_ludenstempest/t_artifact_ludenstempest.png",
+      "kind": "神器",
+      "sha256": "583c7f6e6ce82c3569aca9c1c504db9d92a306051b17e2d7be0099785e684bd4"
+    },
+    "鱼骨头": {
+      "id": "DA_Artifact_Fishbones",
+      "icon": "icons/a1a715b1440d0be284bce7d0.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_fishbones/t_artifact_fishbones.png",
+      "kind": "神器",
+      "sha256": "59f649dbbd3f9b570f4d6e31b66c9f6235cbe91f253480d64cd91f0d1c84fbcf"
+    },
+    "探索者的护臂": {
+      "id": "DA_Artifact_SeekersArmguard",
+      "icon": "icons/bab023f22ee6c59740375413.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_seekersarmguard/t_artifact_seekersarmguard.png",
+      "kind": "神器",
+      "sha256": "545f82eeeb59b3cd9eadf29bf4d9e27ed4aba748b6b43be50bc8ae023e61a260"
+    },
+    "斯塔缇克电刃": {
+      "id": "DA_Artifact_StatikkShiv",
+      "icon": "icons/4a7b96d9ed23e5aa4baef3a5.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_statikkshiv/t_artifact_statikkshiv.png",
+      "kind": "神器",
+      "sha256": "d8c2315c8edb882b22ee6a0d72189b4684689c608b4f6d796635a2bc6cc67f8b"
+    },
+    "智慧末刃": {
+      "id": "DA_Artifact_WitsEnd",
+      "icon": "icons/e837e2e0cd30039da4980399.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_witsend/t_artifact_witsend.png",
+      "kind": "神器",
+      "sha256": "163ffe7c6b3624e4482cf35cc2a628763a4f34bcceeca69c28f4d5a6e8ad9e8b"
+    },
+    "中娅悖论": {
+      "id": "DA_Artifact_ZhonyasParadox",
+      "icon": "icons/4fb6c5dd3b2654e04cf34915.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_zhonyasparadox/t_artifact_zhonyasparadox.png",
+      "kind": "神器",
+      "sha256": "0f4679a1947d74e396d8c1f7b86e19517d65e08055ef16e016278c187f96c655"
+    },
+    "密银黎明": {
+      "id": "DA_Artifact_SilvermereDawn",
+      "icon": "icons/644dc2115111942da207c612.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_silvermeredawn/t_artifact_silvermeredawn.png",
+      "kind": "神器",
+      "sha256": "e5cfaffa27671df3641d8847c44aead7d66bc85ead868050e3ec2ca09dab71d7"
+    },
+    "巨型九头蛇": {
+      "id": "DA_Artifact_TitanicHydra",
+      "icon": "icons/bd07103ce762172966357735.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_titanichydra/t_artifact_titanichydra.png",
+      "kind": "神器",
+      "sha256": "60386b7814a27e1bb3d91d1deb17484528fbf062fac2621a994656025641e3b3"
+    },
+    "光明版灭世者的死亡之帽": {
+      "id": "DA_RabadonsDeathcap_Radiant",
+      "icon": "icons/97a013297053d4fff7fce717.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/rabadonsdeathcap/t_rabadonsdeathcap.png",
+      "kind": "光明",
+      "sha256": "63574ad72cbcbb643bf0c79932051ebc6bd3f4c61227a29bfac0ce977f3de2c2"
+    },
+    "光明版朔极之矛": {
+      "id": "DA_SpearOfShojinRadiant",
+      "icon": "icons/49f10586df33aa7b8387e934.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/spearofshojin/t_spearofshojin.png",
+      "kind": "光明",
+      "sha256": "561326afc8d227947b7ee23ac6f8a0e807323597193856f80fcd8ac353640022"
+    },
+    "光明版斯特拉克的挑战护手": {
+      "id": "DA_SteraksGageRadiant",
+      "icon": "icons/b11a43ab9e4c0484060f88f9.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/steraksgage/t_steraksgage.png",
+      "kind": "光明",
+      "sha256": "29ff30658f8e644e00364301cc198e0e92a128ca7cbe8b385f1c7afd9f94289c"
+    },
+    "光明版泰坦的坚决": {
+      "id": "DA_TitansResolve_Radiant",
+      "icon": "icons/2589215358d8f00a0fdb2635.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/titansresolve/t_titansresolve.png",
+      "kind": "光明",
+      "sha256": "096ddbb6250a7443e82685ed66c3d45c78e790aa75d51e9653598f54db2fc71f"
+    },
+    "光明版强袭者的链枷": {
+      "id": "DA_StrikersFlailRadiant",
+      "icon": "icons/f703cd239e2f909de9b1339f.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/strikersflail/t_strikersflail.png",
+      "kind": "光明",
+      "sha256": "cd187e2efc76796511cce1e826eecaea3e4f442ec0bd86475b7240f91d6a7013"
+    },
+    "强袭者的链枷": {
+      "id": "DA_StrikersFlail",
+      "icon": "icons/f703cd239e2f909de9b1339f.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/strikersflail/t_strikersflail.png",
+      "kind": "成装",
+      "sha256": "cd187e2efc76796511cce1e826eecaea3e4f442ec0bd86475b7240f91d6a7013"
+    },
+    "光明版狂徒铠甲": {
+      "id": "DA_WarmogsArmorRadiant",
+      "icon": "icons/355820410771baf9505e6ea4.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/warmogsarmor/t_warmogsarmor.png",
+      "kind": "光明",
+      "sha256": "a66006b553f366db2c62671450da47b7bb3bcf9883de0365045e798f8f9e8f9c"
+    },
+    "飞升护符": {
+      "id": "DA_Item_Artifact_TalismanOfAscension",
+      "icon": "icons/7f21e244aa11cdbc53d3ff06.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_talismanofascension/t_artifact_talismanofascension.png",
+      "kind": "神器",
+      "sha256": "a4674858a73c5a1d8432447082c28fe75f86d65f007382de5c3bf28cea7603c5"
+    },
+    "装备重铸器": {
+      "id": "DA_Reforger",
+      "icon": "icons/937fb7d3c6f498be7568239f.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/reforger/t_reforger.png",
+      "kind": "道具",
+      "sha256": "12efc0bdb2fa63dda103fe1b06ca51f784f521f671118868ad201a5ece4280fb"
+    },
+    "金制装备拆卸器": {
+      "id": "DA_Consumable_GoldenItemRemover",
+      "icon": "icons/74c376be9c45c7aff25f0453.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/consumable_itemremover/goldenitemremover/t_consumable_goldenitemremover.png",
+      "kind": "道具",
+      "sha256": "e1e4962e7ae82f6ca4f2d82dc7ede86fd889707a1916da8b36e048b008e285ec"
+    },
+    "英雄复制器": {
+      "id": "DA_Consumable_ChampionDuplicator",
+      "icon": "icons/d7f0f12f82ee6e327b13fae0.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/consumable_championduplicator/t_consumable_championduplicator.png",
+      "kind": "道具",
+      "sha256": "118eed27dd2e5a0e70b02d85b74fa13cb82e881e5c945e0f7ea3baed345e3ff1"
+    },
+    "次级英雄复制器": {
+      "id": "DA_Consumable_LesserChampionDuplicator",
+      "icon": "icons/bf413a8154013a46aeed3c8b.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/consumable_championduplicator/lesserchampionduplicator/t_consumable_lesserchampionduplicator.png",
+      "kind": "道具",
+      "sha256": "1aa3edb892f23edf24f6f6f9f2e61e6ee364a98c254c3dc0e504bf8b0ba84297"
+    },
+    "碎舰者": {
+      "id": "DA_Artifact_Hullcrusher",
+      "icon": "icons/3a12751346f2844bfabdc128.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_hullcrusher/t_artifact_hullcrusher.png",
+      "kind": "神器",
+      "sha256": "8b0a667490c1ede31b56b88dffbd1e5dbb55656e388d3571289f438aeefde716"
+    },
+    "枯萎珠宝": {
+      "id": "DA_Artifact_BlightingJewel",
+      "icon": "icons/f2f60737d0c7d05b77b5765e.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_blightingjewel/t_artifact_blightingjewel.png",
+      "kind": "神器",
+      "sha256": "05bbd0ba05a5ebdfe8fe1a3ef2b6d0787cd84f9c3eef022765dd647f53c1ce7b"
+    },
+    "帽子饮品": {
+      "id": "DA_Artifact_CappaJuice",
+      "icon": "icons/e18be9883a36c5b8a3eeebcf.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_cappajuice/t_item_artifact_cappajuice.png",
+      "kind": "神器",
+      "sha256": "9d967cacf1f4d8f9379f353dbb989d7ca7b7c7a2fabcc24d10764cdc44981c76"
+    },
+    "虚空护手": {
+      "id": "DA_Artifact_VoidGauntlet",
+      "icon": "icons/d58a07150c322ef06d2402dd.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_voidgauntlet/t_artifact_voidgauntlet.png",
+      "kind": "神器",
+      "sha256": "bd8a5410658909305b19e596d1c5cc9d72e7562dd3328a8bfb33b5cafa6eb8fa"
+    },
+    "黎明圣盾": {
+      "id": "DA_Artifact_AegisOfDawn",
+      "icon": "icons/7b2036b3b739db991b2ea513.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_aegisofdawn/t_artifact_aegisofdawn.png",
+      "kind": "神器",
+      "sha256": "f367d3ff8327dd693e4afa61d1159ab92324ff3b076b229a59b1830d99e00572"
+    },
+    "黄昏圣盾": {
+      "id": "DA_Artifact_AegisOfDusk",
+      "icon": "icons/54c6807d7b06506a145116c9.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_aegisofdusk/t_artifact_aegisofdusk.png",
+      "kind": "神器",
+      "sha256": "e4d82fd4e4aa44ddb10d051a74b9460b4c9d7c47e000c3a2f67b3909444e0709"
+    },
+    "永恒契约": {
+      "id": "DA_Artifact_EternalPact",
+      "icon": "icons/f29b23161b6062d7c465f259.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_eternalpact/t_artifact_eternalpact.png",
+      "kind": "神器",
+      "sha256": "9cf098a59da8defd504fe413f83bfd7ffd1df42b8e3ad6840e552bbfb015dc08"
+    },
+    "恶火小斧": {
+      "id": "DA_Artifact_HellfireHatchet",
+      "icon": "icons/3febff98d04de580e669689f.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_hellfirehatchet/t_artifact_hellfirehatchet.png",
+      "kind": "神器",
+      "sha256": "afbcc7f2de5ff82d5ddb5e6ced961a2cc0190b9382dfe72c49abdc5e53eaea8d"
+    },
+    "幸运护符": {
+      "id": "DA_IonicSpark19_SmallCritConsumable",
+      "icon": "icons/38a46abff2de151b1adf4bf2.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/ionicspark/trait/consumables/crititems/t_ionicspark19_critem_large.png",
+      "kind": "道具",
+      "sha256": "812a3e63889b1900df62fccf6ecf5ee5abd3edc9cd92e9c5cc3d2db658a16381"
+    },
+    "大型猫咪卷包": {
+      "id": "DA_IonicSpark19_LargeCritConsumable",
+      "icon": "icons/38a46abff2de151b1adf4bf2.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/ionicspark/trait/consumables/crititems/t_ionicspark19_critem_large.png",
+      "kind": "道具",
+      "sha256": "812a3e63889b1900df62fccf6ecf5ee5abd3edc9cd92e9c5cc3d2db658a16381"
+    },
+    "热情护符": {
+      "id": "DA_IonicSpark19_SmallAPConsumable",
+      "icon": "icons/8d5b16993feb64ce0c884fe8.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/ionicspark/trait/consumables/apitems/t_ionicspark19_apitem_large.png",
+      "kind": "道具",
+      "sha256": "b2719d6d6305d1b9bf1803bd848089d3e58d212b0964d2455762852b729e3f48"
+    },
+    "大型海克斯组合": {
+      "id": "DA_IonicSpark19_LargeAPConsumable",
+      "icon": "icons/8d5b16993feb64ce0c884fe8.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/ionicspark/trait/consumables/apitems/t_ionicspark19_apitem_large.png",
+      "kind": "道具",
+      "sha256": "b2719d6d6305d1b9bf1803bd848089d3e58d212b0964d2455762852b729e3f48"
+    },
+    "元气护符": {
+      "id": "DA_IonicSpark19_SmallASConsumable",
+      "icon": "icons/c789a1fc504f8d4efd1040c5.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/ionicspark/trait/consumables/asitems/t_ionicspark19_asitem_large.png",
+      "kind": "道具",
+      "sha256": "50d4515aee9d16880b1cbc131906a1a85af4de56565abcc586bde99fdd2d2152"
+    },
+    "大型鲨鱼薯片": {
+      "id": "DA_IonicSpark19_LargeASConsumable",
+      "icon": "icons/c789a1fc504f8d4efd1040c5.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/ionicspark/trait/consumables/asitems/t_ionicspark19_asitem_large.png",
+      "kind": "道具",
+      "sha256": "50d4515aee9d16880b1cbc131906a1a85af4de56565abcc586bde99fdd2d2152"
+    },
+    "喜悦护符": {
+      "id": "DA_IonicSpark19_SmallHPConsumable",
+      "icon": "icons/9ce1a9da74112f65edf8f0c3.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/ionicspark/trait/consumables/hpitems/t_ionicspark19_hpitemicon_large.png",
+      "kind": "道具",
+      "sha256": "6cf43e3bab3bf47f34f7476b86b16c3379adc2e99b2ae5bfe7c75f783ac8f767"
+    },
+    "大型芹菜碎粒": {
+      "id": "DA_IonicSpark19_LargeHPConsumable",
+      "icon": "icons/9ce1a9da74112f65edf8f0c3.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/ionicspark/trait/consumables/hpitems/t_ionicspark19_hpitemicon_large.png",
+      "kind": "道具",
+      "sha256": "6cf43e3bab3bf47f34f7476b86b16c3379adc2e99b2ae5bfe7c75f783ac8f767"
+    },
+    "小型安可应援": {
+      "id": "DA_IonicSpark19_LesserEncore",
+      "icon": "icons/8d6d5fcd1929d1489ac10946.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/ionicspark/trait/consumables/encores/t_ionicspark19_lesserencore.png",
+      "kind": "道具",
+      "sha256": "d1165a6c4ab94dfc7c61629ceab15be41790063c3527baf79674118c6e3b05dd"
+    },
+    "安可应援": {
+      "id": "DA_IonicSpark19_GreaterEncore",
+      "icon": "icons/e604952ce489a10d1999f82b.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/ionicspark/trait/consumables/encores/t_ionicspark19_greaterencore.png",
+      "kind": "道具",
+      "sha256": "472a5a0efe9ac802d67a182d30f891acd5974ef968989b43927c5d8e52a74077"
+    },
+    "K/DA纹章": {
+      "id": "DA_KDA19_Emblem",
+      "icon": "icons/4bb7d0423d56664d76aa7e1a.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_kda19_emblem.png",
+      "kind": "纹章",
+      "sha256": "ae117cf2cadc4f7242442195264f85d56b669e735efd4d3c1727c1e50cda6a27"
+    },
+    "心之钢纹章": {
+      "id": "DA_Heartsteel19_Emblem",
+      "icon": "icons/e48263d6c134d1f80f16d591.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_heartsteel19_emblem.png",
+      "kind": "纹章",
+      "sha256": "3ea65d4b3fb3ab52266257b594799c0da4161d4344602cae9eb70bc49cd32a13"
+    },
+    "法师纹章": {
+      "id": "DA_Arcanist19_Emblem",
+      "icon": "icons/6f0cf7aab60553fd0ca89be4.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_arcanist19_emblem.png",
+      "kind": "纹章",
+      "sha256": "7d3800a4c716615fef78873875086bdbf8f88a1273cf069c8aa0309939fb42ae"
+    },
+    "护卫纹章": {
+      "id": "DA_Bodyguard19_Emblem",
+      "icon": "icons/ffb686f1e80d4f6218c7c5b8.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_bodyguard_emblem.png",
+      "kind": "纹章",
+      "sha256": "048c49cf8085651ae14d4748122f2d1deff316f349f44725d94c981a76929261"
+    },
+    "大触打击乐纹章": {
+      "id": "DA_IllBeats19_Emblem",
+      "icon": "icons/7e30a4f1c0c30aaa92f22e36.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_illbeats19_emblem.png",
+      "kind": "纹章",
+      "sha256": "d6d07c7527ea241c1427b861bf05a6481139b9b7a19e40cd7ca720ca4c3d5a66"
+    },
+    "离子火花纹章": {
+      "id": "DA_IonicSpark19_Emblem",
+      "icon": "icons/9593fd8400b6dc32f86a1096.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_ionicspark19_emblem.png",
+      "kind": "纹章",
+      "sha256": "1c1445ea731e4ef7af30c8ae4d07f984edf69d0efdc195c3f063ec2fe4f9a730"
+    },
+    "摇滚恶魔纹章": {
+      "id": "DA_DemonVision19_Emblem",
+      "icon": "icons/a2245d6ab08a28c56eef8d60.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_demonvision19_emblem.png",
+      "kind": "纹章",
+      "sha256": "79f89799744524af31fa597dda90fb4e5d431358cc2a9598e48c2e843c76c70e"
+    },
+    "海之歌纹章": {
+      "id": "DA_Oceansong19_Emblem",
+      "icon": "icons/c82dd351d960d5d3fc97b2f9.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_oceansong19_emblem.png",
+      "kind": "纹章",
+      "sha256": "0d8c86747831032a12a7c58f3f12ed67e36ad10c2fb31717e20d65f8fce13245"
+    },
+    "五杀乐队纹章": {
+      "id": "DA_Pentakill19_Emblem",
+      "icon": "icons/ac1710f51d31f177ed2ee304.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_pentakill_emblem.png",
+      "kind": "纹章",
+      "sha256": "5a4331cafed1f17b4cb31e2765f4c13584360a0e56e1cdb43c1e0f0fd35d40a7"
+    },
+    "爵士乐纹章": {
+      "id": "DA_Jazz19_Emblem",
+      "icon": "icons/acd670eff63fc5cd74680236.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_jazz19_emblem.png",
+      "kind": "纹章",
+      "sha256": "98cd186730bf9311cf76db98fe5a822cf3bc6e599563733189e5a459cf3fd2b1"
+    },
+    "真实伤害纹章": {
+      "id": "DA_TrueDamage19_Emblem",
+      "icon": "icons/d5cf51686ab4975aa25eaa43.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_truedamage19_emblem.png",
+      "kind": "纹章",
+      "sha256": "c8180e61a51ccc402655d34edb1e0fd2f1bca0622142565d2f1b00d44dd31ef4"
+    },
+    "迅击鼓手纹章": {
+      "id": "DA_Swiftstriker19_Emblem",
+      "icon": "icons/45256ded04c4f2f5aaaeebb7.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_swiftstriker19_emblem.png",
+      "kind": "纹章",
+      "sha256": "c06161bff2c72c5fe5eeefd76734aa6008ecf63f19aec01b617baae2efa75acf"
+    },
+    "非主流纹章": {
+      "id": "DA_Renegade19_Emblem",
+      "icon": "icons/8812b39e0539c389ca636530.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_renegade_emblem.png",
+      "kind": "纹章",
+      "sha256": "e86615fe67f46c9b7a41d53cf6978e5730fdf7562180dfa740a124a1763608fd"
+    },
+    "古典乐纹章": {
+      "id": "DA_Virtuosos19_Emblem",
+      "icon": "icons/b96ea348385093cf60ec3248.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_virtuosos19_emblem.png",
+      "kind": "纹章",
+      "sha256": "57bdcb57330bad9df8d09577b52d740aea95c0802d67900055c29287a27ea93b"
+    },
+    "编舞师纹章": {
+      "id": "DA_Choreographer19_Emblem",
+      "icon": "icons/61d17a49652be9f8af6cacce.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_choreographer19_emblem.png",
+      "kind": "纹章",
+      "sha256": "a12c135c99d52ebbbedb3c72341aed83478b0865ccfb664e99943340ac2ba4da"
+    },
+    "主宰纹章": {
+      "id": "DA_Juggernaut19_Emblem",
+      "icon": "icons/b8e07d98974dd6d942bffde6.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_juggernaut19_emblem.png",
+      "kind": "纹章",
+      "sha256": "b665286694addc330204d728f0adb55b70c48bf6d21d903cb3a1bdef1eb7af3d"
+    },
+    "经纪人纹章": {
+      "id": "DA_Manager19_Emblem",
+      "icon": "icons/81ee69c2fe4728b90d3d6416.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_manager19_emblem.png",
+      "kind": "纹章",
+      "sha256": "9438b671ffb385f7dc22de10d3bbc8faa71c868d6d4778f6a1e53e9e967cf00b"
+    },
+    "舞者纹章": {
+      "id": "DA_Mosher19_Emblem",
+      "icon": "icons/9a33ce39ab1b9b2ee0643084.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_slayer19_emblem.png",
+      "kind": "纹章",
+      "sha256": "380443b3e0adcfa1034f62d739bda34a83f3c603a080d3d66931d6aa7e032ed2"
+    },
+    "音乐制作人纹章": {
+      "id": "DA_Hitmaker19_Emblem",
+      "icon": "icons/f792b544f74707d858d0cd5f.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_hitmaker19_emblem.png",
+      "kind": "纹章",
+      "sha256": "15bff8979137e60702ec749400de66e150cea46291543bef86391205cc9e1242"
+    },
+    "主唱纹章": {
+      "id": "DA_Frontman19_Emblem",
+      "icon": "icons/dfaf123f80d5d33fc6fc3fc0.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_frontman19_emblem.png",
+      "kind": "纹章",
+      "sha256": "77ae9c3ccc96fba84082af1017da3f228e3276a53bd9c2658734dfcc7729aa32"
+    },
+    "天祈绘卷": {
+      "id": "DA_Heavenscale19_HeavenlyPrayer",
+      "icon": "icons/fab29327666214737f4fb114.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/heavenscale/trait/items/heavenscale19_heavenlyprayer/t_guofeng19_heavenlyscroll_itemicon.png",
+      "kind": "赛季专属",
+      "sha256": "ba3916c312f0c12ff334f68871f4b4d53f1f7d869318514f897f72f0582357e2"
+    },
+    "异兽绘卷": {
+      "id": "DA_Heavenscale19_DangerousItem",
+      "icon": "icons/14a3a002ec21affe3fad911a.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/heavenscale/trait/items/dangerousitem/t_guofeng19_beastscroll_itemicon.png",
+      "kind": "赛季专属",
+      "sha256": "a71c6d516ca9b70ce0511883c6ea8dc09383ed8b4e68c94a8d30d0c802261406"
+    },
+    "巴德的旅者号角": {
+      "id": "DA_Bard19_UniqueItem",
+      "icon": "icons/d9753f3e4b9c9a64e3ab1439.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/champions/bard/bard19_uniqueitem/t_bard19_uniqueitemicon.png",
+      "kind": "赛季专属",
+      "sha256": "7b4b95bad6a4de7f8052e4ee31fc3f1187ebe88fffa9a4a0a36cd95071f44831"
+    },
+    "高能流行纹章": {
+      "id": "DA_GlitterBomb19_Emblem",
+      "icon": "icons/39cc695266ca031ceccf1a7d.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_hyperpop19_emblem.png",
+      "kind": "纹章",
+      "sha256": "1a78e0fe3e65cd2da25c72394c27cea1a42e98f3700d1517d0c7fd39bdeed7b2"
+    },
+    "纳什之牙": {
+      "id": "DA_NashorsTooth",
+      "icon": "icons/886395c2e6d68e99a88c4405.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/nashorstooth/t_nashorstooth.png",
+      "kind": "成装",
+      "sha256": "d5c3f8452d9c0e9935d9b0a2d9cd1497a15844041a1f99c2c857665e1302569c"
+    },
+    "红霸符": {
+      "id": "DA_RedBuff",
+      "icon": "icons/1282aa266b1f4eb5d515a8f4.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/redbuff/t_redbuff.png",
+      "kind": "成装",
+      "sha256": "b56fdaddae0229a4099de1f3b8593ec158130c18a5d90ee02efbfcda49b1aaf9"
+    },
+    "光明版红霸符": {
+      "id": "DA_RedBuffRadiant",
+      "icon": "icons/1282aa266b1f4eb5d515a8f4.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/redbuff/t_redbuff.png",
+      "kind": "光明",
+      "sha256": "b56fdaddae0229a4099de1f3b8593ec158130c18a5d90ee02efbfcda49b1aaf9"
+    },
+    "光明版纳什之牙": {
+      "id": "DA_NashorsToothRadiant",
+      "icon": "icons/886395c2e6d68e99a88c4405.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/nashorstooth/t_nashorstooth.png",
+      "kind": "光明",
+      "sha256": "d5c3f8452d9c0e9935d9b0a2d9cd1497a15844041a1f99c2c857665e1302569c"
+    },
+    "【心之钢】棱彩任务": {
+      "id": "DA_Heartsteel19_PrismaticQuestItem",
+      "icon": "icons/e48263d6c134d1f80f16d591.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_heartsteel19_emblem.png",
+      "kind": "赛季专属",
+      "sha256": "3ea65d4b3fb3ab52266257b594799c0da4161d4344602cae9eb70bc49cd32a13"
+    },
+    "【五杀乐队】棱彩任务": {
+      "id": "DA_Pentakill19_PrismaticQuestItem",
+      "icon": "icons/d710a9d0eb020d72d3a148eb.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconmask/t_traiticon_19_pentakill.png",
+      "kind": "赛季专属",
+      "sha256": "d64acae0f40b38f465abc64f3cff0ce2d5732e2f32c4b6ab2b0392bff414d496"
+    },
+    "【离子火花】棱彩任务": {
+      "id": "DA_IonicSpark19_PrismaticQuestItem",
+      "icon": "icons/a895129e2921c1b5780da23d.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/ionicspark/trait/prismaticquest/item/t_ionicspark19_prismaticquest_icon.png",
+      "kind": "赛季专属",
+      "sha256": "7fe3be6cb191c3f7bc393b61099597dae0a5df2a066e2d8a995179948185a05f"
+    },
+    "【真实伤害】棱彩任务": {
+      "id": "DA_TrueDamage19_PrismaticQuestItem",
+      "icon": "icons/1352d387e0a2b06d836ce231.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconmask/t_traiticon_19_truedamage.png",
+      "kind": "赛季专属",
+      "sha256": "16be916086cba806eb03e34cd275699afd805bab6e1628495e74f9284ea11de8"
+    },
+    "【KDA】棱彩任务": {
+      "id": "DA_KDA19_PrismaticQuestItem",
+      "icon": "icons/4bb7d0423d56664d76aa7e1a.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_kda19_emblem.png",
+      "kind": "赛季专属",
+      "sha256": "ae117cf2cadc4f7242442195264f85d56b669e735efd4d3c1727c1e50cda6a27"
+    },
+    "基克的先驱": {
+      "id": "DA_ZekesHerald",
+      "icon": "icons/d3052abfa860c4d25f4e423b.png",
+      "source": "tft/plugins/gamefeatures/augment_shared/content/supportartifactaugments/zekesheraldaugment/t_zekes_herald.png",
+      "kind": "辅助",
+      "sha256": "f04cb8ff82d488bd10af23d8e05bab397ea95055b2d4afffedd8858fdfa8e75b"
+    },
+    "兰顿之兆": {
+      "id": "DA_RanduinsOmen",
+      "icon": "icons/b119b5b566c8a4092dc10b60.png",
+      "source": "tft/plugins/gamefeatures/augment_shared/content/supportartifactaugments/randuinsomenaugment/t_randuinsomen.png",
+      "kind": "辅助",
+      "sha256": "bcc7f306ca0da868edc32e9230578e9d23f5bfec9e263122acc8c9582031743e"
+    },
+    "能量圣杯": {
+      "id": "DA_ChaliceOfPower",
+      "icon": "icons/30478f74cc50b837ad206b55.png",
+      "source": "tft/plugins/gamefeatures/augment_shared/content/supportartifactaugments/chaliceofpoweraugment/t_chaliceofpower.png",
+      "kind": "辅助",
+      "sha256": "c30ae1fab2accce16ab489d97d7ca8a5258e4b3c44accc423d0b173230cc794a"
+    },
+    "兹若特传送门": {
+      "id": "DA_ZZRotPortal",
+      "icon": "icons/bd4f2e3c5f4713b73fb620fb.png",
+      "source": "tft/plugins/gamefeatures/augment_shared/content/supportartifactaugments/zzrotaugment/t_zzrotportal.png",
+      "kind": "辅助",
+      "sha256": "2b07173d2b787ff5462fc9f3b2ba5d4c99619a984ab98727aea158c71f4145e7"
+    },
+    "打捞术": {
+      "id": "DA_ScissorSalvager",
+      "icon": "icons/f1224c3e0d249a9dc37d811d.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/salvageritem/t_scissorsalvager.png",
+      "kind": "道具",
+      "sha256": "70a326e14ee728c46ef7809f4048ddc9c13bb73d2e5b5f985fc56c5eb71fd4db"
+    },
+    "禁忌雕像": {
+      "id": "DA_Artifact_ForbiddenIdol",
+      "icon": "icons/bb42002781d537eb6f221755.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_forbiddenidol/t_artifact_forbiddenidol.png",
+      "kind": "神器",
+      "sha256": "0c9acae0e3957c5e60042c7e0450545ee8d980853b92f4c0f39d1583e7c6fe12"
+    },
+    "天才纹章": {
+      "id": "TFT_Emblem_CHANGEME",
+      "icon": "icons/12dbd4754725bfa84acf430f.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconitem/t_prodigy19_emblem.png",
+      "kind": "纹章",
+      "sha256": "4aa0f641d92653431fde07d358fe78d3afbe34d16759c6e09f3ce442b87eda65"
+    },
+    "无畏护符": {
+      "id": "DA_IonicSpark19_SmallADConsumable",
+      "icon": "icons/38a46abff2de151b1adf4bf2.png",
+      "source": "tft/plugins/gamefeatures/set_19/content/traits/ionicspark/trait/consumables/crititems/t_ionicspark19_critem_large.png",
+      "kind": "道具",
+      "sha256": "812a3e63889b1900df62fccf6ecf5ee5abd3edc9cd92e9c5cc3d2db658a16381"
+    },
+    "幸运装备宝箱": {
+      "id": "DA_LuckyItemChest",
+      "icon": "icons/21b054bf94ba3a1fa85e6a96.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/luckyitemchest/t_luckyitemchest.png",
+      "kind": "道具",
+      "sha256": "c989111f9d3ba9f6284cc275c246cce221a8d2a92139c37022d3f8b5f3910d78"
+    },
+    "光明版幸运装备宝箱": {
+      "id": "DA_RadiantLuckyItemChest",
+      "icon": "icons/21b054bf94ba3a1fa85e6a96.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/luckyitemchest/t_luckyitemchest.png",
+      "kind": "道具",
+      "sha256": "c989111f9d3ba9f6284cc275c246cce221a8d2a92139c37022d3f8b5f3910d78"
+    },
+    "杰作升级": {
+      "id": "DA_MasterworkUpgrade",
+      "icon": "icons/bada664b45001dff9b650239.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/masterworkupgrade/t_masterworkupgrade.png",
+      "kind": "道具",
+      "sha256": "98a9d2b7d2cca98c34425370f436aadc123898ac01444e02f1e0733a9f308d07"
+    },
+    "魔蕴": {
+      "id": "DA_Artifact_Manazane",
+      "icon": "icons/bfe0797b4def2e2a7024a6bc.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/artifact_manazane/t_artifact_manazane.png",
+      "kind": "神器",
+      "sha256": "215d1e41d8c95d73e398a1b433dfecf68f3b7725d09898701fd1c18f83ea801f"
+    },
+    "微型英雄复制器": {
+      "id": "TFT_Consumable_ChampionDuplicator_I",
+      "icon": "icons/d6e92f1de13d773852693198.png",
+      "source": "tft/plugins/gamefeatures/item_shared/content/item/consumable_championduplicator/tinychampionduplicator/t_consumable_tinychampionduplicator.png",
+      "kind": "道具",
+      "sha256": "778852611f9c18e2a10b627ca15f987616b9742d26523059fcac38c888c32aaa"
+    }
+  }
+}

@@ -183,3 +183,284 @@ dialog header{margin:12px 0}
   .choicegrid button{font-size:13px;padding:4px}
   .choicegrid img{width:28px;height:28px}
 }
+
+/* Round accounting and planning */
+.metrics,.shop{display:grid;gap:10px;align-items:center}
+.metrics{grid-template-columns:1fr 1fr 1.6fr 1fr 1fr auto}
+.metrics b{font-size:20px;font-variant-numeric:tabular-nums}
+.metrics span,.rates{font-size:13px;color:var(--sub)}
+.gold{color:#ffda8d}
+.danger,#warning{color:#ffae98}
+.receipt,.entry{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.entry small{margin-top:4px}
+.market header,.outcome{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.shop{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+.shop button,.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 3px}
+.shop .portrait{width:56px;height:56px}
+.shop .target{background:#173335;border-color:var(--mint)}
+.empty{color:var(--sub);background:#101722;border-radius:9px}
+.rates,.sales{margin-top:12px}
+.market summary{padding-bottom:0}
+.selected summary{color:var(--mint);padding-top:0}
+#damage{width:84px}
+@media(max-width:700px){
+  .metrics{grid-template-columns:1fr 1fr 1.35fr}
+  .metrics b{font-size:16px}
+  .metrics span{display:block}
+  .shop{gap:4px}
+  .shop .portrait{width:38px;height:38px}
+  .shop strong,.shop small{font-size:12px}
+  .shop button{justify-content:flex-start}
+  .market .tools button{font-size:12px}
+}
+.outcome{align-items:center;border-top:1px solid var(--line);padding:16px 0}
+
+/* Offline equipment atlas and recipes */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.item{display:block;width:32px;height:32px;object-fit:contain;border-radius:6px;flex:none}
+.item-label,.item-link,.mini-pair,.formula,.pair,.equipped,.loadouts>div,.route-switch,.take-item{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}
+.item-link{padding:1px;background:none;border-color:transparent;border-radius:8px}
+.chip.item-link{background:#202b3c;padding:4px 9px 4px 4px}
+.formula{display:flex;font-size:13px;color:var(--sub);margin-top:7px;flex-wrap:wrap}
+.formula .item,.receipt .item,.entry .item,.mini-pair .item{width:22px;height:22px}
+.craft-alt{display:flex;gap:12px;align-items:center;font-size:13px;padding:6px}
+.mini-pair{gap:3px;color:var(--sub)}
+.equipped{color:var(--sub);font-size:13px}
+.tabs input{flex:1;min-width:150px}
+.zoom.item-zoom{max-width:430px}
+.zoom .hero-art .item{width:92px;height:92px;border-radius:14px}
+.item-zoom .formula{justify-content:center;margin:14px auto}
+.item-zoom .pair{display:grid;grid-template-columns:1fr auto 1.3fr;gap:6px;text-align:left;font-size:13px;border-top:1px solid var(--line);padding:6px 0}
+.item-zoom .pair img,.item-zoom .formula img,.item-zoom .chip img{margin:0;width:28px;height:28px}
+.item-zoom button{margin-top:16px}
+
+/* Team catalog and variant comparison */
+#editor:has(.qualified),#editor:has(.branch-tabs){width:min(860px,95vw)}
+.library-filter input{flex:1;min-width:min(100%,235px);max-width:100%}
+#teamCount,.branch-names{color:var(--sub);font-size:13px;margin:8px 0}
+.listing{padding:15px 18px;background:#111a27;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.listing strong{font-size:17px}
+.grade{display:inline-block;font:600 14px/23px ui-monospace,monospace;color:#ffdb95;border:1px solid #785f3a;border-radius:6px;text-align:center;width:24px;margin-right:8px}
+.listing .lineup{gap:7px;margin:12px 0}
+.listing .lineup img{width:42px;height:42px}
+.listing summary{padding:4px 0}
+.listing .tools{margin:0;gap:6px}
+.team-foot,.route-switch,.apply,.listing .spread{flex-wrap:wrap}
+.team-foot .tools .carry{display:inline;font-weight:600;font-size:14px;color:var(--ink)}
+.listing a,.apply a,.branch-link{color:var(--mint);text-decoration:none;font-size:14px}
+.branch-link{padding:7px 11px;border-color:#36615c;background:#153534;white-space:nowrap}
+.route-switch{display:flex;justify-content:space-between;margin:-8px 0 12px}
+.loadouts{display:flex;gap:8px 18px;flex-wrap:wrap;margin:12px 0}
+.loadouts>div{flex-wrap:wrap;gap:4px}
+.loadouts .portrait,.loadouts .item{height:27px;width:27px}
+.loadouts small{margin:0 6px 0 0}
+.branch-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.branch-tabs button{overflow-wrap:anywhere;text-align:left}
+.branch-tabs [aria-pressed="true"]{background:#163d38;color:var(--mint);border-color:var(--mint)}
+#comparison .spread{flex-wrap:wrap;margin:13px 0}
+#comparison h3{margin:0;font-size:17px}
+.diff{display:grid;grid-template-columns:48px 1fr;gap:6px;border-bottom:1px solid var(--line);padding:9px 0}
+.diff b{font-size:14px;align-self:center;color:var(--sub)}
+.diff.out b{color:#ffaba1}
+.diff.in b{color:var(--mint)}
+.diff.in .chip{background:#173935}
+.diff.out .chip{background:#3c2931}
+.locked-note{color:#f2c581;margin-top:5px}
+@media(max-width:650px){
+  .listing{padding:10px}
+  .listing .lineup img{width:32px;height:32px}
+  .listing .lineup{gap:4px}
+  .branch-tabs{gap:4px}
+  .branch-tabs button{padding:8px 5px;font-size:13px}
+  .branch-tabs small{font-size:11px}
+  .item-zoom .pair{font-size:12px}
+  .diff{grid-template-columns:34px 1fr}
+  .diff .chip{font-size:12px}
+  .diff .wrap{gap:5px}
+  .recipe .item-link{white-space:normal}
+  .ranklist .spread{flex-wrap:wrap;gap:3px}
+  .loadouts{gap:6px}
+}
+
+#editor:has(.branch-tabs) header{flex-wrap:wrap}
+#editor:has(.branch-tabs) header h2{max-width:100%}
+#editor:has(.atlas) .art{display:flex;flex-direction:column;align-items:center;overflow-wrap:anywhere}
+#editor:has(.atlas) .art span{max-width:100%}
+.item.radiant{outline:2px solid #ffd25b;box-shadow:0 0 14px #ffbc3059}
+.grants{display:flex;gap:5px;margin:0 0 10px;justify-content:center}
+.grants .item{height:26px;width:26px}
+.trait-info summary{padding:12px 0 5px}
+.trait-info .wrap span{font-size:13px;background:#223346;padding:4px 8px;border-radius:5px}
+.trait-info small{margin-top:7px}
+@media(max-width:650px){.grants{grid-column:1/-1}}
+/* Decisions for the current practice round */
+.now{background:linear-gradient(118deg,#12272c,#161f30 67%);border-color:#284642}
+.now header{margin-bottom:14px}
+.decision,.met,.signal,.item-evidence a{color:var(--mint)}
+.now-layout,.scouting,.scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.now-layout>div{min-width:0}
+.now-layout .spread{gap:4px;flex-wrap:wrap;margin-bottom:9px;font-size:14px}
+.board.live{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 9px}
+.live .unit{width:82px;background:#13202d;padding-bottom:6px}
+.live .frame{width:52px!important;margin:auto}
+.live .frame img{border-radius:9px}
+.live .unit b{margin:3px 0 0}
+.before-choice .timing{margin-top:12px}
+.before-choice .chip{padding:5px 8px}
+.before-choice .prior-hand{gap:6px}
+.scout{border-left:1px solid #314351;padding-left:21px}
+.buy-hint,.seen,.scouting label,.unlock{display:flex;align-items:center;gap:7px;font-size:14px;margin:5px 0;flex-wrap:wrap}
+.buy-hint small{margin-left:auto}
+.buy-hint .portrait,.seen .portrait{width:27px;height:27px}
+.scouting{margin:14px 0}
+.scouting input{width:74px;margin-left:auto}
+.scouting .portrait{width:32px;height:32px}
+.unlock{border-top:1px solid var(--line);padding:9px 0;margin:0}
+.unlock>div{flex:1;min-width:120px}
+.unlock button{padding:6px 9px;font-size:13px}
+.skip{display:block;margin:16px 0 10px}
+.scenario-grid{gap:6px 14px}
+.scenario-grid .item{width:22px;height:22px;margin:5px 4px 0 0}
+.watch-row{margin-bottom:11px}
+.watch-row .row{padding:11px 13px}
+.watch-row .spread{flex-wrap:wrap;gap:2px 8px}
+.watch-row .row em,.need,.craft-note,.locked-note{color:#eac180}
+.watch-row.passed .row{border-color:#418574;background:#123432}
+.watch-row.passed .row em{color:var(--mint)}
+.watch-row details,.entry-gate,.checklist{margin:4px 0 9px}
+.watch-row .row.active{outline:1px solid #6fd7c2}
+.checklist{padding:9px 12px;background:#101924;border-radius:9px}
+.checklist small+small,.item-evidence small{margin-top:6px}
+.all-checks{margin:12px 0}
+.craft-row{border:1px solid #314351;padding:11px 13px;border-radius:11px;margin:10px 0}
+.craft-row .spread{flex-wrap:wrap}
+.craft-row small{margin-top:5px}
+.craft-row b{font-size:14px}
+.craft-row .item-label{font-size:14px}
+.item-evidence{text-align:left;padding:0 6px}
+.item-evidence small{overflow-wrap:anywhere}
+.aug .route em{letter-spacing:0;font-size:12px;line-height:1.4;white-space:normal;text-align:right}
+@media(max-width:820px){
+  .now-layout{grid-template-columns:1fr}
+  .scout{padding:10px 0 0;border-top:1px solid var(--line);border-left:0}
+  .live .unit{width:calc(25% - 6px);max-width:90px}
+  .live .frame{width:46px!important}
+  .now header{flex-wrap:wrap;gap:5px}
+  .now header h2{font-size:16px}
+  .live .unit small{font-size:11px}
+  .now-layout .spread small{font-size:12px}
+  .scenario-grid,.scouting{grid-template-columns:1fr;gap:3px}
+  .scouting input{padding:4px 9px}
+  .craft-row .formula{flex-wrap:wrap}
+}
+.pair-hint{margin-top:6px;color:#ffdc9c}
+.quick-gear{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.quick-gear small{color:#b9dcd8}
+.quick-gear .item{width:27px;height:27px}
+.drill{margin:8px 0 16px;background:#122b31;padding:12px;border-radius:9px}
+.drill .spread{margin:8px 0 0;flex-wrap:wrap}
+.drill .tools button{font-size:13px;padding:6px 10px}
+.drill .chip{background:none;padding-left:0}
+@media(max-width:540px){.drill .tools button{padding:5px 6px;font-size:12px}.drill .spread{gap:0}.drill .chip{font-size:13px}}
+.transition .wrap{margin:11px 0}
+.transition p{margin-top:8px}
+.transition .chip{background:#182634}
+.now header .tools{flex-wrap:wrap}
+.now header .tools button{white-space:nowrap}
+
+/* Random opening and actual round rewards */
+.first-wave{padding:25px 28px}
+.first-wave h2{margin-top:5px;font-size:21px}
+.starter{display:flex;align-items:center;gap:18px}
+.starter>.portrait{width:104px;height:104px;flex-shrink:0;border-radius:16px}
+.starter b{font-size:18px}
+.starter p{margin:8px 0 0}
+.timeline>div{display:grid;gap:4px 14px;grid-template-columns:90px 1fr;align-items:center;margin:0 0 14px}
+.timeline>div:last-child{margin-bottom:0}
+.timeline small{grid-column:2}
+.timeline>div:not(:first-child) em{color:#b3c3d4}
+.unit-reward{display:inline-flex;gap:5px;align-items:center;vertical-align:middle;color:var(--ink)}
+.unit-reward .portrait{width:25px;height:25px}
+.economy,.reserve,.seedbox{margin-top:8px}
+.seedbox{margin-bottom:10px}
+.seedbox input{width:150px}
+.carousel-grid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.carousel-unit{text-align:left}
+.carousel-unit .portrait{width:37px;height:37px}
+.carousel-unit .item-label{margin:9px 0;font-size:14px}
+.carousel-unit em{margin-left:auto}
+.anvil button{flex:1 1 175px}
+.anvil small{margin-top:6px}
+@media(max-width:720px){
+  .carousel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .carousel-unit{font-size:13px;padding:8px}
+  .carousel-unit .wrap{gap:5px}
+  .carousel-unit .item-label{font-size:12px}
+  .first-wave{padding:16px}
+  .first-wave h2{font-size:17px}
+  .starter>.portrait{width:72px;height:72px}
+  .starter{gap:12px}
+  .timeline>div{grid-template-columns:76px 1fr;gap:1px 5px}
+  .timeline b{font-size:14px}
+  .intro .tools{gap:6px}
+  .intro .tools button{font-size:13px;padding:9px}
+}
+.offer-slot{display:flex;flex-direction:column;gap:6px;min-width:0}
+.offer-slot .aug{flex:1}
+.reroll{font-size:13px;padding:6px 12px;color:#bad4ec}
+.credited{margin:9px 0;color:var(--mint)}
+
+/* Round preparation and saved practice reports */
+.battle-plan,.report-head,.match-side{background:#101923;border:1px solid var(--line);border-radius:12px;padding:15px}
+.battle-plan .wrap,.match-side .wrap{margin:10px 0}
+.battle-plan .launch{border-top:1px solid var(--line);padding-top:14px;margin:12px 0 0}
+.battle-plan .launch small{flex:1;min-width:155px}
+.battle-sides,.field-gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.field-gear label{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:13px}
+.field-gear select,#survivors{font-size:13px;padding:6px 8px}
+.fighter{display:inline-flex;align-items:center;gap:7px;text-align:left;font-size:13px;padding:5px 8px 5px 5px}
+.fighter[aria-pressed="true"]{background:#182e35;border-color:#337773}
+.fighter .portrait{height:36px;width:36px}
+.fighter small{font-size:12px}
+.fighter .item{display:inline-block;width:18px;height:18px;vertical-align:middle}
+.match-side .fighter{padding:0;min-width:43%}
+.report-head{background:#172633}
+.report-head strong{font-size:22px}
+.report-head small,.match-side small,.battle-plan small{margin-top:3px}
+.timeline{columns:2}
+.timeline small{break-inside:avoid}
+.model-note{margin-top:12px}
+@media(max-width:650px){
+  .battle-sides,.field-gear{grid-template-columns:1fr}
+  .match-side,.report-head,.battle-plan{padding:12px}
+  .battle-plan .launch button{width:100%}
+  .timeline{columns:1}
+  .fighter{font-size:12px}
+}
+
+/* Shared inventory and reroll diagnostics */
+.carousel-unit.taken{border:1px dashed var(--line);border-radius:10px;padding:10px;color:var(--sub);background:#111824}
+.taken img{filter:grayscale(.7);opacity:.65}
+.pool-options,.pool-metrics,.pool-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pool-options{grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr))}
+.pool-options label{font-size:13px;color:var(--sub)}
+.pool-options select,.pool-options input{display:block;width:100%;margin-top:5px;padding:9px;color:var(--ink)}
+.pool-focus,.pool-note{background:#111b28;border:1px solid var(--line);padding:12px;border-radius:10px;margin:12px 0}
+.pool-focus .wrap:empty{display:none}
+.pool-focus .wrap{margin-top:8px}
+.pool-metrics{margin:12px 0}
+.pool-metrics>div{background:#1b293a;padding:12px;border-radius:10px}
+.pool-metrics strong{font-size:22px;color:var(--mint);font-variant-numeric:tabular-nums}
+.pool-list .fighter{padding:8px}
+.contested{border-color:#9c7157;color:#ffc590}
+.watch-row>.link{margin:2px 0 4px}
+@media(max-width:700px){
+  .pool-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pool-options,.pool-metrics,.pool-list{gap:6px}
+  .pool-options select,.pool-options input{font-size:13px;padding:6px 2px}
+  .pool-metrics>div{padding:7px}
+  .pool-metrics strong{font-size:17px}
+  .pool-list small,.pool-metrics small{font-size:11px}
+  .pool-list .fighter{padding:4px}
+  .pool-list .portrait{height:27px;width:27px}
+}

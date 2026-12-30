@@ -1,0 +1,41 @@
+.hc header{margin:0 0 14px}
+.hc-stages,.hc-stats,.hc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hc-stages{margin-bottom:8px}
+.hc [aria-pressed="true"]{background:#193c3d;color:var(--mint);border-color:#57b6a8;font-weight:650}
+.hc-stats{margin:14px 0}
+.hc label{color:var(--sub);font-size:13px}
+.hc input,.hc select{min-width:0;width:100%;max-width:none;padding:8px;color:var(--ink);font-size:15px}
+.hc input[type="number"]{display:block;margin-top:3px}
+.hc input:invalid{border-color:#ef8a92}
+.hc details{border-top:1px solid var(--line);padding:0 1px}
+.hc summary{font-size:15px;font-weight:600;color:var(--ink)}
+.hc details[open] summary{padding-bottom:3px;color:var(--mint)}
+.hc details[open]{padding-bottom:14px}
+.hc-picks>div{display:grid;grid-template-columns:auto minmax(120px,1fr) minmax(130px,2fr);gap:8px;align-items:center;margin-top:8px}
+.hc-picks strong{font-size:14px}
+.hc-picks select{white-space:nowrap;text-overflow:ellipsis}
+.hc-counts,.hc-grid{max-height:min(29vh,218px);overflow:auto}
+.hc-counts>div{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,105px) auto;align-items:center;gap:9px;margin-top:7px}
+.hc-counts span,.hc-counts label,.hc-grid button,.hc-equipped button{display:flex;gap:6px;align-items:center;font-size:13px}
+.hc-counts label{white-space:nowrap}
+.hc-counts input[type="number"]{margin:0;padding:5px}
+.hc-counts button{padding:4px 10px;font-size:18px}
+.hc-equipped{display:flex;flex-wrap:wrap;gap:6px}
+.hc-equipped button{padding:3px 6px;background:#173236;margin-top:6px}
+.hc summary+small{margin-bottom:3px}
+.hc-hand input[type="search"],.hc-items input[type="search"]{margin:10px 0 8px}
+.hc-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:5px}
+.hc-grid button{padding:5px;text-align:left;line-height:1.3}
+.hc .portrait,.hc .item{width:30px;height:30px;border-radius:6px;flex:none}
+.hc-submit{display:flex;gap:10px;align-items:center;justify-content:space-between;position:sticky;bottom:-20px;background:var(--panel);border-top:1px solid var(--line);padding:12px 0}
+.hc-submit button{flex:none}
+.hc-submit small{color:#ffb2a6}
+@media(max-width:650px){
+  .hc header h2{font-size:16px}
+  .hc-picks>div{grid-template-columns:auto minmax(0,1fr)}
+  .hc-picks select{grid-column:1/-1}
+  .hc-counts>div{grid-template-columns:minmax(0,1fr) 54px 54px auto;gap:5px}
+  .hc-counts label{display:block}
+  .hc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hc input,.hc select{font-size:16px}
+}

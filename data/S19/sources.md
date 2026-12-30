@@ -54,3 +54,44 @@ FROM cores JOIN champions c ON c.id=cores.champion GROUP BY comp;
 | [tft-s19-sim](https://github.com/HayatoKanee/tft-s19-sim) | Apache 2.0 的 Rust 模拟器 | 后续仿真参考 |
 
 导入器采用 Python 标准库独立实现，未复制上述仓库的代码或数据包。
+
+## 0.7 阵容与装备快照
+
+- 2026-12-30 从 [国服主榜](https://hexdata.com.cn/tft/comps)及其 27 个阵容详情页整理 S19 19.2b 国服排位数据。窗口为 12 月 19 日至 30 日，整体 67.5 万局，具体段位与每套样本量未披露。详情链接保留在每个主阵的 meta.url。变阵是训练建议，未分配主阵或外服成绩。
+- [CommunityDragon 中文配置](https://raw.communitydragon.org/latest/cdragon/tft/zh_cn.json) 同日下载 SHA-256 为 `73a7fe340a97c1540a16dfc6746678626143310138d7eaf44fd8a8c07c52bd9f`。按 TFTSet19 的 172 个物品 ID 取 icon 字段。静态配置的具体补丁未独立确认，55 个配方均与原练习数据相符。PNG 来源前缀为 `https://raw.communitydragon.org/latest/game/`，原图属于 Riot Games。详细构建与校验见[离线练习说明](../../docs/assist.md)。
+
+## 0.8 过渡与装备对照
+
+- [Hexdata 装备](https://hexdata.com.cn/tft/items) 的 36 个常规成装详情按物品 ID 小写保存，例如 `da_infinityedge.html`。读取“常用棋子”的占比及 ID。校验国服窗口和成装名称。国服阵容与推荐装沿用 0.7 的同版本快照。
+- [TFT Desk 五服分组](https://data.tftdesk.com/data/patches/19.2/1798599131200-f34ee1c7.json)保存为 `tft.json`。统计窗为 2026-12-27 10:52 至 12-30 10:52（上海时间）。保留普通分组中样本至少 1000 的 22 个，不混入纹章或英雄强化分组。
+- 同批次 [tierlist.json](https://data.tftdesk.com/data/patches/19.2/1798599131200-f34ee1c7.tierlist.json) 使用装备榜的 bestHolders，单条样本至少 500。[buildups.json](https://data.tftdesk.com/data/patches/19.2/1798599131200-f34ee1c7.buildups.json) 使用 boardsByUnit，94 条模型示例按四人集合合并成 80 组。[desk-catalog.json](https://data.tftdesk.com/data/catalog/16.24.1-0ef99f4a0879.json) 用于解锁名单和最低等级，触发条件翻译见 assist_opening.py。羁绊人数取前述 CommunityDragon 中文 `zh.json`。特殊羁绊仅近似计数。
+- [PivotTFT 追三分析](https://www.pivottft.com/guides/tft-reroll-comps/)、[BunnyMuffins 19.2b](https://bunnymuffins.lol/meta/) 和 [Riot 赛季规则](https://teamfighttactics.leagueoflegends.com/id-id/news/game-updates/teamfight-tactics-patch-19-1/) 用于核对阶段与前提。[具体比较与采用的练习假设](../../docs/opening.md)。
+
+## 0.9 随机对局
+
+按 2026 年 12 月 30 日查看的 S19 资料整理。下列第三方概率表用作模拟输入，详细实现和局限见[逐轮说明](../../docs/assist.md)。
+
+- [Riot 19.1](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/)核对移除一散件开局及选秀改动。[TFTraits](https://tftraits.com/rounds)核对首轮不刷店、选秀与强化时点。
+- [TopMETA](https://topmeta.gg/en/tables/economy/)与 [Mobalytics](https://mobalytics.gg/tft/guides/how-to-manage-your-economy-in-teamfight-tactics-three-strategies) 对照基础收入、利息和连胜败。[TFT Flow](https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table)与 [aitft](https://www.aitft.com/rate?patch=19.2b&season=S19) 对照费用概率与经验。
+- [TFT Flow 阶段掉落](https://tftflow.com/tables/set19/stage-loot-orbs)、[tftez 回合掉落](https://tftez.gg/info/rounds-loot/)、[TFTClimb 法球](https://www.tftclimb.com/en/cheatsheet/tft-loot-orbs)及[散件池](https://www.tftclimb.com/en/tools/tft-item-drop-odds)用于 `extension/loot.js`。采用 Flow 阶段组合，四舍五入后按表内相对权重归一化。金球铲锅分支按等概率取一件。
+- [TFT Academy 强化阶位](https://tftacademy.com/tools/tables/augment-tier-odds)与[TFT Flow 强化表](https://tftflow.com/tables/set19/augment-odds)对照联合分布。按已揭晓的自然阶位依次条件抽样。[选秀表](https://tftflow.com/tables/set19/carousel-odds)用于简化的九组费用与装备分布。强化即时赠礼按本仓库的中文效果描述配置。
+
+## 0.10 陪练、战报与延迟结算
+
+2026 年 12 月 30 日对照 [TFTIQ 19.2](https://www.tftiq.com/en/tables/player-damages) 和 [TFT Flow S19](https://tftflow.com/tables/set19/player-damage-calculator)。后者页面注明伤害表更新至 19.1，两份表在第 2 至 6 阶段一致。练习采用 2、6、7、10、12 的阶段基础伤害，加上对方幸存棋子数量。固定轮换、陪练经济策略、战力系数、优先攻击顺序、升星倍率、波动和低血量买牌权重均为本地训练假设。
+
+[战斗属性](combat-19.2b.json)从上文 SHA-256 以 `73a7fe34` 开头的 CommunityDragon 中文快照中提取 `sets.19.champions`，按 `apiName` 保存 `stats` 的 hp、armor、magicResist、damage、attackSpeed、range 六项，保留四个空生命值。强化奖励按同一中文目录对应的描述核对。计数、缺失值处理及未覆盖内容见[推演说明](../../docs/assist.md)。
+
+## 0.11 八人共享卡池
+
+2026 年 12 月 30 日核对，沿用仓库 S19 的商店费率和单卡库存。
+
+- [Riot 19.1 解锁说明](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/)说明同一解锁单位共用卡池，出售返还该池，高于五费按九张处理。解锁后的下一刷最右格保留。官方还描述了弃购与少人解锁时的权重变化。当前模型未加入这些权重修正。
+- [NoxuTFT S19](https://noxutft.com/zh/tft-shop-odds) 和 [Little Buddy Bot](https://www.littlebuddybot.com/zh/19.1/shop-odds/) 的单卡库存均为 30、25、18、10、9。[Esports Tales](https://www.esportstales.com/teamfight-tactics/champion-pool-size-and-draw-chances)对照出售和淘汰回池。
+- [TFTIQ](https://www.tftiq.com/en/tables/player-damages) 与 [TFT Flow](https://tftflow.com/tables/set19/player-damage-calculator) 的掉血表用于全部存活玩家。商店预留时点、同血量选秀顺序、镜像匹配、同时淘汰的排序、经济门槛与同行判定采用[离线训练规则](../../docs/assist.md)。
+
+### 0.12.0 强化符文与单格刷新
+
+- [Riot 单格重掷说明](https://teamfighttactics.leagueoflegends.com/en-gb/news/game-updates/runeterra-reforged-mechanics-overview/)核对分格刷新。使用仓库原有的每格一次规则，未沿用旧赛季的英雄传说之力。
+- [TFTIQ 19.2 互斥表](https://www.tftiq.com/en/tables/exclusive-augments)用于补充分轮评级库中能匹配的互斥关系。具体组见 `extension/rounds.js`。仅对前轮实际选定的强化应用排除，刷走不触发整组互斥。
+- [Tactics.tools S19 中文强化表](https://tactics.tools/zh/info/augments)用于核对强化之能量的下轮升档。沿用现有 MetaBot 匹配范围、TFT Desk 19.2b 轮次评级以及 Hexdata 国服阵容数据。选择分与刷新概率为离线模型的输出，公开评级不能提供每个海克斯的条件发放权重。
