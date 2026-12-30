@@ -8,7 +8,52 @@ try{
 }catch{}
 function escapeText(x){return String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")}
 const btn=(label,action,arg="",cls="",disabled=false)=>`<button class="${cls}" data-act="${action}" data-val="${escapeText(arg)}" ${disabled?"disabled":""}>${label}</button>`;
-const pill=(n)=>`<span class="chip">${n}</span>`;
+const byName=new Map(catalog.augments.map(a=>[a.name,a]));
+const cachedUrls=new Map();
+function iconSrc(path){
+  if(!globalThis.localArt?.[path])return path;
+  if(!cachedUrls.has(path)){
+    const raw=localArt[path];
+    const url=URL.createObjectURL
+      ? URL.createObjectURL(new Blob([Uint8Array.from(atob(raw),c=>c.charCodeAt(0))],{type:"image/png"}))
+      : "data:image/png;base64,"+raw;
+    cachedUrls.set(path,url);
+  }
+  return cachedUrls.get(path);
+}
+const portrait=n=>`<img class="portrait tier${heroes[n].cost}" title="${n}" alt="" src="${iconSrc(heroes[n].icon)}">`;
+const sigil=a=>`<img class="sigil" alt="" src="${iconSrc(a.icon)}">`;
+const lineup=t=>`<div class="lineup">${t.units.map(portrait).join("")}</div>`;
+function gallery(tab="augments"){
+  const isAug=tab==="augments";
+  const all=isAug?catalog.augments:Object.entries(heroes).map(([name,h])=>({...h,name}));
+  popup(`<header><h2>S19 图鉴</h2>${btn("关闭","close")}</header>
+    <div class="wrap tabs">${btn("海克斯 · "+catalog.augments.length,"atlas","augments",isAug?"mint":"")}${btn("英雄 · "+Object.keys(heroes).length,"atlas","heroes",!isAug?"mint":"")}
+    <input id="filterArt" placeholder="${isAug?"搜索强化名称或 ID":"搜索英雄或羁绊"}"></div>
+    <div class="atlas-stat"></div><div class="atlas"></div>`);
+  const input=editor.querySelector("#filterArt"), body=editor.querySelector(".atlas");
+  function filter(){
+    const term=input.value.trim().toLowerCase();
+    const matched=all.filter(x=>[x.name,x.id,x.traits||""].join(" ").toLowerCase().includes(term));
+    editor.querySelector(".atlas-stat").textContent=`共 ${matched.length} 条 · 点击查看大图`;
+    body.innerHTML=matched.map(x=>btn((isAug?sigil(x):portrait(x.name))+`<span>${escapeText(x.name)}</span>`,"enlarge",x.id,"art")).join("");
+    body.scrollTop=0;
+  }
+  input.oninput=filter;filter();
+}
+function enlarge(id){
+  const a=catalog.augments.find(x=>x.id===id);
+  const name=a?.name||Object.keys(heroes).find(n=>heroes[n].id===id);
+  const pane=document.createElement("dialog");
+  pane.className="zoom";
+  pane.innerHTML=`<div>${a?sigil(a):portrait(name)}</div><h2>${escapeText(name)}</h2>
+    <small>${a?escapeText(id):heroes[name].cost+" 费 · "+heroes[name].traits}</small><button>返回图鉴</button>`;
+  pane.querySelector("button").onclick=()=>pane.close();
+  pane.onclose=()=>pane.remove();
+  document.body.append(pane);pane.showModal();
+}
+
+const pill=(n)=>`<span class="chip">${heroes[n]?portrait(n):byName.has(n)?sigil(byName.get(n)):""}${escapeText(n)}</span>`;
 const cost=n=>`<i class="cost c${heroes[n].cost}">${heroes[n].cost}</i>`;
 const teams=()=>[...custom,...templates];
 function save(){
@@ -30,7 +75,7 @@ function augCards(t,event){
     const options=chosen?[]:lab.rank(lab.choose(s,name),teams());
     const after=s.focus?options.find(x=>x.id===s.focus):options[0];
     return btn(`<div class="spread"><em>0${i+1} / ${tag}</em><span>${chosen===name?"✓ 已选":fit>=5?"契合当前路线":"备选"}</span></div>
-      <h3>${name}</h3><p>${desc}</p><small>${why}</small>
+      <div class="crest">${sigil(byName.get(name))}</div><h3>${name}</h3><p>${desc}</p><small>${why}</small>
       ${after?`<div class="hint">${s.focus?"锁定队伍":"选后首位"} · ${escapeText(after.name)} ${after.total} 分</div>`:""}`,"pick",name,"aug "+(chosen===name?"chosen":""),!!chosen);
   }).join("")}</div>`;
 }
@@ -56,7 +101,7 @@ function render(){
     pick?augCards(team,event):`<div class="drop"><strong>本轮掉落</strong>${s.loot.map(pill).join("")}<span>已放入散件栏</span>${s.newUnits?.length?"<small>模拟新增持牌 · "+s.newUnits.join("、")+"</small>":""}</div>`;
   root.innerHTML=`
     <nav><div class="brand"><b>◈</b> TFT Assist <em>S19</em></div>
-    <div class="tools"><span>离线训练</span>${btn("队伍库 · "+teams().length,"library")}${btn("＋ 新建队伍","new","","mint")}</div></nav>
+    <div class="tools"><span>离线训练</span>${btn("图鉴","atlas","augments")}${btn("队伍库 · "+teams().length,"library")}${btn("＋ 新建队伍","new","","mint")}</div></nav>
     <div class="spread intro"><div><small>模拟对局 / ${lab.starts[s.scenario][0]}</small><h1>${stage}　${done?"路线回顾":pick?"选择强化符文":"野怪掉装"}</h1></div>
     <div class="tools">${btn("换开局","restart")}${btn("↶ 撤销","undo","","",!historyStack.length)}
     ${btn(done?"再练一次":locked?"请先选择强化":s.index===stages.length-1?"查看回顾 →":"前往 "+stages[s.index+1][0]+" →","next","","mint",locked)}</div></div>
@@ -66,7 +111,7 @@ function render(){
     <div class="grid"><div>
     ${section("阵容比较",btn("查看全部","library","","link"),`
       <div class="ranklist">${shown.map(t=>btn(`<div class="spread"><strong>${escapeText(t.name)}</strong><b>${t.total} 分</b></div>
-      <div class="bar"><div style="width:${Math.min(t.total,100)}%"></div></div>
+      ${lineup(t)}<div class="bar"><div style="width:${Math.min(t.total,100)}%"></div></div>
       <small>持牌 ${t.core}　装备 ${t.gear}　强化 ${t.synergy}　·　${t.level} 级</small>`,"focus",t.id,"row "+(t.id===team.id?"active":""))).join("")}</div>
       <div class="spread foot">${s.focus?btn("取消锁定，跟随首位","focus","","link"):"<small>随资源自动切换首位</small>"}${btn("调整队伍","edit",team.id,"link")}</div>`)}
     ${section("本局资源","已选强化 "+selected.length+"/3",`
@@ -74,7 +119,7 @@ function render(){
       <p>强化符文</p><div class="wrap">${selected.map(pill).join("")||"<small>暂未选择</small>"}</div>`)}
     </div><div>
     ${section(escapeText(team.name),s.focus?"已锁定路线":"当前首位",`
-      <div class="wrap">${team.units.map((n,i)=>`<div class="unit ${team.held.includes(n)?"have":""}">${cost(n)}${n}<small>${i===0?"主 C":i===1?"前排":heroes[n].locked?"需解锁":"可选"} ${team.held.includes(n)?"✓":""}</small></div>`).join("")}</div>
+      <div class="board">${team.units.map((n,i)=>`<div class="unit ${team.held.includes(n)?"have":""}"><div class="frame">${portrait(n)}${cost(n)}</div><b>${n}</b><small>${i===0?"主 C":i===1?"前排":heroes[n].locked?"需解锁":"可选"} ${team.held.includes(n)?"✓":""}</small></div>`).join("")}</div>
       <p class="guide">${early?"前期思路":"运营思路"} · ${tip} ${heroes[lead].locked?"该主 C 需要先解锁。":""}
       ${early?"优先给"+tank+"留防装，输出散件可先等下一轮。":"先确认前排能否站住，再决定是否追星。"}</p>`)}
     ${section("装备合成",lab.type(lead)+"主 C · "+tank+"前排",`
@@ -87,7 +132,7 @@ function render(){
       <div class="odds">${ref}</div>
       <small>统一假设已有 1 张，30 金含买牌费用，无场外占用。目标已解锁，无额外解锁和保底。未扣升级费，独立于当前练习的持牌与强化。</small>`)}
     </div></div>
-    <footer>S19 训练样例　·　核心模板不含完整站位　·　装备按角色定位估计，可自由改选　·　非 Riot 官方产品</footer>`;
+    <footer>S19 训练样例　·　核心模板不含完整站位　·　装备按角色定位估计，可自由改选　·　图源 CommunityDragon · Riot Games　·　非 Riot 官方产品</footer>`;
   const rail=root.querySelector(".rail"), marker=rail.querySelector(".current");
   if(marker)rail.scrollLeft=marker.offsetLeft-rail.offsetLeft-rail.clientWidth/2;
 }
@@ -98,18 +143,18 @@ function popup(content){
 function library(){
   popup(`<header><h2>队伍库</h2>${btn("关闭","close")}</header>
     <p>选择后将锁定这条路线。修改预设会另存为自己的队伍。</p>
-    ${lab.rank(s,teams()).map(t=>`<div class="recipe"><div><strong>${escapeText(t.name)} · ${t.total} 分</strong><small>${t.units.join(" / ")}</small></div><div class="tools">${btn("编辑","edit",t.id)}${btn("选择","focus",t.id)}</div></div>`).join("")}`);
+    ${lab.rank(s,teams()).map(t=>`<div class="recipe"><div><strong>${escapeText(t.name)} · ${t.total} 分</strong>${lineup(t)}<small>${t.units.join(" / ")}</small></div><div class="tools">${btn("编辑","edit",t.id)}${btn("选择","focus",t.id)}</div></div>`).join("")}`);
 }
 function editTeam(){
   popup(`<header><h2>编辑队伍</h2>${btn("关闭","close")}</header>
     <div class="wrap"><input id="title" maxlength="24" placeholder="队伍名" value="${escapeText(draft.name)}"><select id="level">${[5,6,7,8,9,10].map(n=>`<option ${draft.level===n?"selected":""} value="${n}">${n} 级找牌</option>`).join("")}</select></div>
     <p>核心成员 · ${draft.units.length}/10　点击姓名移除，指定主 C 和前排决定装备方向。</p>
-    <div class="wrap">${draft.units.map((n,i)=>`<div class="member">${btn((i===0?"主 C · ":i===1?"前排 · ":"")+n+" ×","remove",n)}${i!==0?btn("主 C","lead",n,"link"):""}${i!==1&&draft.units.length>1?btn("前排","tank",n,"link"):""}</div>`).join("")}</div>
+    <div class="wrap">${draft.units.map((n,i)=>`<div class="member">${portrait(n)}${btn((i===0?"主 C · ":i===1?"前排 · ":"")+n+" ×","remove",n)}${i!==0?btn("主 C","lead",n,"link"):""}${i!==1&&draft.units.length>1?btn("前排","tank",n,"link"):""}</div>`).join("")}</div>
     <header><input id="search" placeholder="搜索英雄或羁绊"><small>费用 / 英雄 / 羁绊</small></header>
     <div id="roster"></div><header>${draft.id?btn("删除队伍","delete",draft.id):"<small>至少选择两位英雄</small>"}${btn("保存并锁定","save","","mint",draft.units.length<2)}</header>`);
   const filter=()=>{
     const q=editor.querySelector("#search").value.trim();
-    editor.querySelector("#roster").innerHTML=Object.keys(heroes).filter(n=>(n+heroes[n].traits).includes(q)).map(n=>btn(cost(n)+n+"<small>"+heroes[n].traits+"</small>","add",n,"hero",draft.units.includes(n)||draft.units.length>=10)).join("");
+    editor.querySelector("#roster").innerHTML=Object.keys(heroes).filter(n=>(n+heroes[n].traits).includes(q)).map(n=>btn(portrait(n)+"<span>"+cost(n)+n+"<small>"+heroes[n].traits+"</small></span>","add",n,"hero",draft.units.includes(n)||draft.units.length>=10)).join("");
   };
   filter(); editor.querySelector("#search").oninput=filter;
   editor.querySelector("#title").oninput=e=>draft.name=e.target.value;
@@ -123,6 +168,8 @@ document.addEventListener("click",ev=>{
   const b=ev.target.closest("button[data-act]");
   if(!b||b.disabled)return;
   const {act:a,val:v}=b.dataset;
+  if(a==="atlas")return gallery(v);
+  if(a==="enlarge")return enlarge(v);
   if(a==="library")return library();
   if(a==="close")return editor.close();
   if(a==="restart")return scenarios();

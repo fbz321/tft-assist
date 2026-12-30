@@ -42,3 +42,16 @@ test("new loot can change the top team",()=>{
   const top=bag=>lab.rank({...s,held:[],bag},lab.templates)[0].id;
   assert.notEqual(top(["暴风大剑","拳套"]),top(["无用大棒","女神之泪"]));
 });
+test("all S19 icons map to packaged PNGs and retain distinct IDs",()=>{
+  assert.equal(catalog.augments.length,349);
+  const heroes=Object.values(catalog.heroes);
+  assert.equal(new Set(heroes.map(h=>h.icon)).size,94);
+  assert.equal(new Set(catalog.augments.map(a=>a.id)).size,349);
+  const paths=new Set([...heroes,...catalog.augments].map(h=>h.icon));
+  assert.equal(paths.size,354);
+  for(const path of paths){
+    const png=fs.readFileSync("outputs/tft-assist/"+path);
+    assert.equal(png.readUInt32BE(0),0x89504e47);
+  }
+  for(const n of Object.keys(lab.augments))assert.ok(catalog.augments.some(a=>a.name===n));
+});

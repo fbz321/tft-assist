@@ -4,7 +4,7 @@ const assert=require("node:assert/strict");
 const html=require("node:fs").readFileSync("outputs/TFT-Assist.html","utf8");
 function boot(saved){
   const dom=new JSDOM(html,{url:"https://local.invalid/",runScripts:"dangerously",beforeParse(w){
-    w.structuredClone=structuredClone;
+    w.URL.createObjectURL=()=> "blob:test"; w.atob=raw=>Buffer.from(raw,"base64").toString("latin1"); w.structuredClone=structuredClone;
     w.scrollTo=()=>{};
     w.confirm=()=>true;
     w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
@@ -43,4 +43,21 @@ test("create, edit, pin, delete and reload",()=>{
   assert.equal(JSON.parse(again.read()).custom[0].units.length,2);
   again.click("edit",id);again.click("delete");
   assert.equal(JSON.parse(again.read()).custom.length,0);
+});
+test("art gallery, search and enlarged image",()=>{
+  const {get,click}=boot();
+  assert.ok(get(".crest .sigil"));
+  assert.ok(get(".board .portrait"));
+  click("atlas","augments");
+  assert.equal(get(".atlas").children.length,349);
+  const input=get("#filterArt");
+  input.value="耐心学习"; input.oninput();
+  assert.equal(get(".atlas").children.length,1);
+  click("enlarge","DA_PatientStudy");
+  assert.equal(get(".zoom h2").textContent,"耐心学习");
+  get(".zoom button").click();
+  click("atlas","heroes");
+  assert.equal(get(".atlas").children.length,94);
+  click("close");click("new");
+  assert.equal(get("#roster").querySelectorAll(".portrait").length,94);
 });

@@ -1,5 +1,8 @@
 """Generate an unpacked MV3 extension and a standalone offline preview."""
 import json
+import re
+from base64 import b64encode
+from assist_icons import local, sources, valid
 import sqlite3
 from pathlib import Path
 from shutil import copyfile
@@ -13,6 +16,7 @@ DEST = OUT / "tft-assist"
 
 
 def export(db):
+    icons = {uid: "icons/"+local(path).name for uid,path in sources(db)}
     heroes = {}
     for uid, name, cost, role, traits in db.execute("""
         SELECT c.id,c.name,c.buy_cost,c.role,group_concat(t.name,' / ')
@@ -21,7 +25,7 @@ def export(db):
         locked = name in LOCKED or uid in LOCKED
         if name == "阿卡丽":
             name += "·KDA" if "KDA" in uid else "·真实"
-        heroes[name] = dict(cost=cost,role=role,traits=traits,locked=locked)
+        heroes[name] = dict(icon=icons[uid],id=uid,cost=cost,role=role,traits=traits,locked=locked)
     recipes = {}
     for item, component in db.execute("""
         SELECT i.name,c.name FROM recipes r JOIN items i ON r.result=i.id
@@ -29,7 +33,11 @@ def export(db):
         recipes.setdefault(item,[]).append(component)
     if len(heroes) != 94 or len(recipes) != 55 or any(len(v)!=2 for v in recipes.values()):
         raise ValueError("S19 data incomplete")
-    return dict(heroes=heroes,recipes=recipes)
+    augments = [dict(name=name,id=uid,icon=icons[uid])
+                for uid,name in db.execute("SELECT id,name FROM augments ORDER BY name,id")]
+    if len(augments) != 349:
+        raise ValueError("S19 augment list incomplete")
+    return dict(heroes=heroes,recipes=recipes,augments=augments)
 
 
 def benchmark(heroes):
@@ -57,6 +65,21 @@ def build():
     finally:
         db.close()
     benchmark(data["heroes"])
+    paths = {x["icon"] for x in [*data["heroes"].values(), *data["augments"]]}
+    embedded = {}
+    (DEST / "icons").mkdir(exist_ok=True)
+    for name in sorted(paths):
+        raw = (ROOT/"data/raw"/name).read_bytes()
+        if not valid(raw):
+            raise ValueError(name)
+        (DEST/name).write_bytes(raw)
+        embedded[name] = b64encode(raw).decode("ascii")
+    with ZipFile(OUT/"S19-Icons.zip","w",ZIP_DEFLATED) as z:
+        for group, records in (("英雄", data["heroes"].items()),
+                               ("海克斯", ((a["name"],a) for a in data["augments"]))):
+            for label, entry in records:
+                stem = re.sub(r'[\\/:*?"<>|]', "_", label+"__"+entry["id"])
+                z.write(DEST/entry["icon"], f"{group}/{stem}.png")
     script = "const catalog = "+json.dumps(data,ensure_ascii=False).replace("<","\\u003c")+";\n"
     (DEST/"data.js").write_text(script, encoding="utf8")
     names = ["index.html","theme.css","model.js","app.js","manifest.json","open.js"]
@@ -68,9 +91,11 @@ def build():
     for name in ["data.js","model.js","app.js"]:
         html = html.replace(f'<script src="{name}"></script>',
                             "<script>"+(DEST/name).read_text()+"</script>")
+    offline = "<script>globalThis.localArt="+json.dumps(embedded)+";</script>"
+    html = html.replace("<script>const catalog", offline+"<script>const catalog",1)
     (OUT/"TFT-Assist.html").write_text(html, encoding="utf8")
     with ZipFile(OUT/"TFT-Assist-MV3.zip","w",ZIP_DEFLATED) as z:
-        for name in names+["data.js"]:
+        for name in names+["data.js"]+sorted(paths):
             z.write(DEST/name,name)
 
 

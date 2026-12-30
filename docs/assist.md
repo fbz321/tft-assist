@@ -1,4 +1,4 @@
-# TFT Assist · 离线阵容推演 0.1
+# TFT Assist · 离线阵容推演 0.2
 
 ## 体验一局
 
@@ -27,9 +27,16 @@
 准备好 data/S19/tft.sqlite 后，在仓库根目录运行以下命令。DOM 测试另需 jsdom 26。
 
 ```sh
+python3 assist_icons.py
 python3 build_assist.py
 node --test tests/assist.test.js
 node --test tests/assist-ui.test.js
 ```
 
 下一阶段适合把题目改为已结束的对局记录。每个节点只取当时可见信息，对比多个合法选择的代价，再揭示后续掉落与结果。E4–E7 可用于比较不同预算和人口的离线情景，先补齐目标星级、可替补角色和当时的金币经验。战斗收益仍需独立校准。
+
+## S19 图鉴
+
+使用 [CommunityDragon](https://raw.communitydragon.org/latest/cdragon/tft/) 的中文配置路径作为索引，英雄取 tileIcon，海克斯取 icon。首次构建运行 python3 assist_icons.py 下载 354 张 PNG，保存在 data/raw/icons，缓存完整后可以离线重新构建。未将游戏素材提交到仓库。英雄头像按费用着色边框，海克斯原始 RGB 纹理在界面中用 SVG 滤镜统一显示为金色，与稀有度无关。
+
+在图鉴中可以切换 94 个英雄与 349 条强化记录，搜索中文名、英雄羁绊或 ID，点击放大。强化训练题仍保留原来的九个选择。outputs/S19-Icons.zip 按中文名和内部 ID 组织原图，共用图标的记录分别保留文件。图标素材归 Riot Games 所有。
