@@ -13,6 +13,18 @@ class Rules:
 
 
 @dataclass(frozen=True)
+class Effects:
+    pick_gold: int = 0
+    pick_xp: int = 0
+    loss_gold: int = 0
+    loss_rolls: int = 0
+    loss_xp: int = 0
+    win_xp: int = 0
+    pvp_start_gold: int = 0
+    round_rolls: int = 0
+
+
+@dataclass(frozen=True)
 class Account:
     gold: int
     level: int
@@ -33,6 +45,9 @@ class Ledger:
     interest: int
     streak_bonus: int
     end: Account
+    combat_gold: int = 0
+    round_gold: int = 0
+    rolls_used: int = 0
 
 
 def gain_xp(state, amount, rules):
@@ -54,7 +69,7 @@ def income(round_id, cash, streak, rules=Rules()):
     return base, interest, bonus
 
 
-def step(start, round_id, result, actions=(), rules=Rules()):
+def step(start, round_id, result, actions=(), rules=Rules(), effects=Effects()):
     """Settle one stage 2+ planning phase through the next planning start.
 
     round_id is (stage, round). Trade values are externally verified.
@@ -85,11 +100,18 @@ def step(start, round_id, result, actions=(), rules=Rules()):
     if result != "pve":
         direction = 1 if win else -1
         streak = direction * (max(0, direction * streak) + rules.streak_step)
-    cash = state.gold + win
+    combat_gold = effects.loss_gold if result == "loss" else 0
+    combat_rolls = effects.loss_rolls if result == "loss" else 0
+    combat_xp = {"win": effects.win_xp, "loss": effects.loss_xp, "pve": 0}[result]
+    cash = state.gold + win + combat_gold
     next_round = (stage+1, 1) if n == 7 else (stage, 5 if n == 3 else n+1)
     base, interest, bonus = income(next_round, cash, streak, rules)
-    end = gain_xp(replace(state, gold=cash+base+interest+bonus, streak=streak), 2, rules)
-    return Ledger(start.gold-state.gold, win, base, interest, bonus, end)
+    round_gold = effects.pvp_start_gold if next_round[1] != 7 else 0
+    end = replace(state, gold=cash+base+interest+bonus+round_gold, streak=streak,
+                  free_rolls=state.free_rolls+combat_rolls+effects.round_rolls)
+    return Ledger(start.gold-state.gold, win, base, interest, bonus,
+                  gain_xp(end, 2+combat_xp, rules), combat_gold, round_gold,
+                  start.free_rolls-state.free_rolls)
 
 
 if __name__ == "__main__":

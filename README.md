@@ -24,3 +24,5 @@ python3 -m unittest discover -s tests -v
 ## 经济系统
 
 运行 `python3 economy.py` 对比存钱、刷新和买经验。[源码调研与实验口径](docs/economy.md)
+
+[经济强化对照实验](docs/augments.md) · 运行 `python3 augments.py`，读取本地 S19 数据库并生成两张 CSV 表。
