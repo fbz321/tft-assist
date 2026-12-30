@@ -26,3 +26,7 @@ python3 -m unittest discover -s tests -v
 运行 `python3 economy.py` 对比存钱、刷新和买经验。[源码调研与实验口径](docs/economy.md)
 
 [经济强化对照实验](docs/augments.md) · 运行 `python3 augments.py`，读取本地 S19 数据库并生成两张 CSV 表。
+
+## E3 共享卡池
+
+[追牌模型与复现说明](docs/shop.md) · [17 组模拟](docs/shop-results.csv) · [升级成本对比](docs/shop-levels.csv)。运行 `python3 shop_experiment.py`，需本地 S19 库。
